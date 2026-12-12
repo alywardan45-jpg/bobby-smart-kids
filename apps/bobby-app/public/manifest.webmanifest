@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "بوبي — مكتبة الأطفال الذكية | Bobby Smart Kids",
+  "short_name": "بوبي الذكية",
+  "description": "منصة تعليمية تفاعلية للأطفال تعمل أوفلاين: قصص مصورة، ألعاب، اختبارات، ومساعد صوتي ذكي.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8F2",
+  "theme_color": "#FF7A59",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["education", "kids", "books"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/bobby-owl.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  min-height: 100vh;
+  background-color: #fff7ed;
+  color: #1f2430;
+  font-family: system-ui, 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.site-shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+}
+.site-main { flex: 1 0 auto; }
+
+
+[dir='rtl'] body {
+  font-family: 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+}
+
+/* Bobby alive layer */
+@keyframes bobbyBob { 0%,100% { transform: translateY(0) rotate(-2deg);} 50% { transform: translateY(-8px) rotate(2deg);} }
+.bobby-bob { animation: bobbyBob 2.8s ease-in-out infinite; }
+@keyframes bobbyPop { 0% { transform: translateX(-50%) scale(.6); opacity:0;} 30% { transform: translateX(-50%) scale(1.08); opacity:1;} 100% { transform: translateX(-50%) scale(1) translateY(-6px); opacity:1;} }
+.bobby-pop { animation: bobbyPop .35s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes burstFly { 0% { transform: translate(0,0) scale(.6) rotate(0deg); opacity:1;} 100% { transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(180deg); opacity:0;} }
+.burst-particle { animation: burstFly .95s cubic-bezier(.17,.67,.35,1) both; text-shadow: 0 2px 8px rgba(124,58,237,.35); }
+.tilt-card { position: relative; }
+.tilt-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.45), transparent 45%);
+}
+.tilt-card:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .bobby-bob, .bobby-pop, .burst-particle { animation: none !important; }
+}
+
+/* ===== Dark comfort theme (default) =====
+   Warm deep background instead of bright cream — easier on the eyes.
+   Overrides the light Tailwind utilities used across the app without
+   changing every component. Brand blues/greens stay for buttons/badges. */
+body {
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(124,58,237,.28), transparent 60%),
+    radial-gradient(900px 480px at -10% 10%, rgba(255,138,0,.14), transparent 55%),
+    linear-gradient(180deg, #171219 0%, #1d161f 45%, #141017 100%);
+  background-attachment: fixed;
+  color: #f3ead9;
+}
+.bg-white, .bg-white\/95 { background-color: #2a2130 !important; }
+.bg-cream { background-color: #332838 !important; }
+.bg-badge { background-color: #4a3419 !important; color: #ffd9a0 !important; }
+.bg-sand { background-color: #6b4d2a !important; }
+.bg-green-50 { background-color: #173526 !important; }
+.bg-red-50 { background-color: #3d1d24 !important; }
+.bg-pink-50 { background-color: #3d2130 !important; }
+.bg-gray-200 { background-color: #3a3240 !important; }
+.bg-green-100 { background-color: #1d4530 !important; }
+.text-gray-500 { color: #b8a894 !important; }
+.text-gray-600 { color: #cfc0a8 !important; }
+.text-gray-300 { color: #57504a !important; }
+.text-ink { color: #f3ead9 !important; }
+.border-sand { border-color: #57415e !important; }
+input, select, textarea {
+  background-color: #241b2a !important;
+  color: #f3ead9 !important;
+  border-color: #57415e !important;
+}
+input::placeholder, textarea::placeholder { color: #8f8271 !important; }
+header { background-color: rgba(23,18,25,.92) !important; border-color: #3a2d42 !important; }
+footer { background-color: #1d161f !important; border-color: #3a2d42 !important; color: #b8a894 !important; }
+.bobby-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.1) !important;
+  background: radial-gradient(520px 240px at 12% 0%, rgba(124,58,237,.2), transparent 72%), linear-gradient(145deg, #211828 0%, #171219 78%) !important;
+  color: #f3ead9 !important;
+}
+.bobby-footer-glow {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -7rem;
+  top: 2rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: rgba(255,138,0,.08);
+  filter: blur(48px);
+  pointer-events: none;
+}
+.bobby-footer-mascot { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.bobby-footer-kicker { color: #f5b86d; }
+.bobby-footer-muted { color: #c7b9c9; }
+.bobby-footer-note { color: #a99bad; }
+.bobby-footer-link { color: #d9cedd !important; text-decoration: none; }
+.bobby-footer-link:hover, .bobby-footer-link.is-current { color: #ffd391 !important; }
+.bobby-footer-link:focus-visible, .bobby-footer-top:focus-visible { outline: 2px solid #ffbf66; outline-offset: 3px; }
+.bobby-footer-cta { background: #ff8a00; color: #25172b !important; box-shadow: 0 8px 22px rgba(255,138,0,.18); }
+.bobby-footer-cta:hover { background: #ffb34d; }
+.bobby-footer-bottom { border-top: 1px solid rgba(255,255,255,.1); color: #aa9caf; }
+.bobby-footer-top { color: #e9dced !important; }
+.bobby-footer-top:hover { background: rgba(255,255,255,.08); color: #ffd391 !important; }
+a { color: inherit; }
+.shadow-\[0_4px_18px_rgba\(0\,0\,0\,0\.12\)\] { box-shadow: 0 4px 18px rgba(0,0,0,.45) !important; }
+
+/* Light mode opt-in (toggle adds .light-mode on <html>) */
+html.light-mode body {
+  background: #fff7ed;
+  color: #1f2430;
+}
+html.light-mode .bg-white, html.light-mode .bg-white\/95 { background-color: #ffffff !important; }
+html.light-mode .bg-cream { background-color: #fff7ed !important; }
+html.light-mode .bg-badge { background-color: #fef3c7 !important; color: inherit !important; }
+html.light-mode .text-gray-500 { color: #6b7280 !important; }
+html.light-mode .text-gray-600 { color: #4b5563 !important; }
+html.light-mode input, html.light-mode select, html.light-mode textarea {
+  background-color: #ffffff !important; color: #1f2430 !important; border-color: #ffd9a0 !important;
+}
+html.light-mode header { background-color: rgba(255,255,255,.95) !important; }
+html.light-mode footer { background-color: #ffffff !important; color: #6b7280 !important; }
+html.light-mode .bobby-footer {
+  border-color: rgba(109,40,217,.14) !important;
+  background: radial-gradient(520px 240px at 12% 0%, rgba(124,58,237,.1), transparent 72%), linear-gradient(145deg, #fffaf2 0%, #f4eaf8 100%) !important;
+  color: #2b2033 !important;
+}
+html.light-mode .bobby-footer-mascot { background: rgba(124,58,237,.08); box-shadow: inset 0 0 0 1px rgba(124,58,237,.1); }
+html.light-mode .bobby-footer-kicker { color: #865316; }
+html.light-mode .bobby-footer-muted { color: #63576a; }
+html.light-mode .bobby-footer-note { color: #766b7a; }
+html.light-mode .bobby-footer-link { color: #51435a !important; }
+html.light-mode .bobby-footer-link:hover, html.light-mode .bobby-footer-link.is-current { color: #6d28d9 !important; }
+html.light-mode .bobby-footer-bottom { border-color: rgba(109,40,217,.14); color: #716677; }
+html.light-mode .bobby-footer-top { color: #51435a !important; }
+html.light-mode .bobby-footer-top:hover { background: rgba(109,40,217,.08); color: #6d28d9 !important; }
+
+/* Responsive safety: never allow horizontal page scroll from decorative layers */
+html, body { overflow-x: hidden; max-width: 100%; }
+img, video, canvas, svg { max-width: 100%; }
+@media (max-width: 640px) {
+  .bobby-pop { font-size: 12px; }
+}

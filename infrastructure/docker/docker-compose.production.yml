@@ -1,0 +1,66 @@
+# Production hardening overlay.
+# Requires managed PostgreSQL/Redis/S3, real secrets in .env.production, and a TLS-terminating proxy.
+# The base compose's local data stores are profile-disabled in production.
+services:
+  postgres:
+    profiles: ["local-only"]
+  redis:
+    profiles: ["local-only"]
+  s3store:
+    profiles: ["local-only"]
+  api:
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NPM_CONFIG_CACHE: /tmp/npm-cache
+      COOKIE_SECURE: "true"
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must point to managed production PostgreSQL with TLS}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET must be set to a real production secret}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET must be set to a real production secret}
+      S3_ENDPOINT: ${S3_ENDPOINT:?S3_ENDPOINT must point to production object storage}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?S3_ACCESS_KEY_ID must be set}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?S3_SECRET_ACCESS_KEY must be set}
+      S3_BUCKET: ${S3_BUCKET:?S3_BUCKET must be set}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL must point to managed production Redis with TLS and authentication}
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS must be set to the public HTTPS origin}
+      NODE_ENV: production
+      SWAGGER_ENABLED: "false"
+      AI_PROVIDER: ${AI_PROVIDER:?AI_PROVIDER must be set to openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?OPENAI_API_KEY must be set for production}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:?OPENAI_BASE_URL must be set}
+      OPENAI_MODEL: ${OPENAI_MODEL:?OPENAI_MODEL must be set}
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    depends_on: !reset []
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  web:
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    build:
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL must use the public HTTPS origin}
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL must use the public HTTPS origin}
+      NEXT_PUBLIC_SHOW_DEMO_HINTS: "false"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6

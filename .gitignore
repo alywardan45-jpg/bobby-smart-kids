@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+src/coverage/
+test-results/
+*.tsbuildinfo
+*.log
+.DS_Store
+.expo/
+postgres_data/
+backups/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example

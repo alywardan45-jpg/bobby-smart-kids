@@ -1,0 +1,29 @@
+{
+  "name": "bobby-smart-kids",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "description": "Bobby Smart Kids Ecosystem — Arabic-first AI educational platform for children (Web + Mobile)",
+  "scripts": {
+    "api:dev": "npm --prefix apps/api run start:dev",
+    "web:dev": "npm --prefix apps/web run dev",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "npm --prefix apps/api run prisma:migrate",
+    "db:seed": "npm --prefix apps/api run prisma:seed",
+    "test:api": "npm --prefix apps/api test",
+    "build:api": "npm --prefix apps/api run build",
+    "build:web": "npm --prefix apps/web run build",
+    "turbo:build": "turbo run build",
+    "turbo:test": "turbo run test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  },
+  "packageManager": "npm@11.0.0"
+}

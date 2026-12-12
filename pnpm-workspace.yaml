@@ -1,0 +1,9 @@
+# Monorepo workspace layout.
+# NOTE (documented decision): apps currently keep their own npm lockfiles
+# (Next.js/Nest/Expo were scaffolded and verified with npm). pnpm-workspace.yaml
+# declares the workspace for incremental pnpm adoption; turbo.json orchestrates
+# per-app scripts regardless of the installer. Do not run a blind bulk pnpm
+# migration without re-verifying Expo/Metro and Next builds.
+packages:
+  - "apps/*"
+  - "packages/*"

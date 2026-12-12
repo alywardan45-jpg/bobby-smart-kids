@@ -1,0 +1,630 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PARENT
+  ADMIN
+  SUPER_ADMIN
+  CONTENT_MANAGER
+  MODERATOR
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+  PENDING_DELETION
+}
+
+enum ChildStatus {
+  ACTIVE
+  PAUSED
+  PENDING_DELETION
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum ModerationActionTaken {
+  ALLOWED
+  REDACTED
+  BLOCKED
+  SAFE_RESPONSE
+}
+
+model User {
+  id                  String     @id @default(uuid())
+  email               String     @unique
+  passwordHash        String
+  displayName         String
+  role                UserRole   @default(PARENT)
+  status              UserStatus @default(ACTIVE)
+  failedLoginAttempts Int        @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  deletedAt           DateTime?
+
+  parentProfile       ParentProfile?
+  family              Family?
+  children            ChildProfile[]
+  deviceTokens        DeviceToken[]
+  feedbacks           Feedback[]
+  parentalSettings    ParentalSettings?
+  refreshTokens       RefreshToken[]
+  consentRecords      ConsentRecord[]
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+
+  @@index([role])
+  @@index([status])
+}
+
+model Family {
+  id        String   @id @default(uuid())
+  name      String
+  ownerId   String   @unique
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ParentalSettings {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyScreenTimeMinutes Int     @default(60)
+  aiChatDefaultAllowed  Boolean  @default(true)
+  weeklyReport          Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model ParentProfile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  locale    String   @default("ar")
+  timezone  String   @default("Africa/Cairo")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ChildProfile {
+  id                     String      @id @default(uuid())
+  parentUserId           String
+  parent                 User        @relation(fields: [parentUserId], references: [id], onDelete: Cascade)
+  displayName            String
+  dateOfBirth            DateTime
+  preferredLanguage      String      @default("ar")
+  avatarEmoji            String      @default("🦉")
+  readingLevel           Int         @default(1)
+  learningLevel          Int         @default(1)
+  interests              String[]    @default([])
+  favoriteSubjects       String[]    @default([])
+  dailyUsageLimitMinutes Int         @default(60)
+  restrictions           Json        @default("{}")
+  status                 ChildStatus @default(ACTIVE)
+  aiChatAllowed          Boolean     @default(true)
+  xpPoints               Int         @default(0)
+  level                  Int         @default(1)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+  deletedAt              DateTime?
+
+  consentRecords   ConsentRecord[]
+  favorites        Favorite[]
+  readingProgress  ReadingProgress[]
+  quizAttempts     QuizAttempt[]
+  gameSessions     GameSession[]
+  activities       LearningActivity[]
+  rewards          Reward[]
+  achievements     ChildAchievement[]
+  conversations    AIConversation[]
+  aiUsages         AIUsage[]
+  moderationEvents ModerationEvent[]
+  skillProgress    ChildSkillProgress[]
+
+  @@index([parentUserId])
+  @@index([status])
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ConsentRecord {
+  id        String       @id @default(uuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  childId   String?
+  child     ChildProfile? @relation(fields: [childId], references: [id], onDelete: Cascade)
+  type      String       // e.g. PARENTAL_CONSENT_AI, DATA_PROCESSING
+  granted   Boolean
+  grantedAt DateTime?
+  createdAt DateTime     @default(now())
+
+  @@index([userId])
+  @@index([childId])
+}
+
+model Story {
+  id                String        @id @default(uuid())
+  title             String
+  description       String
+  coverEmoji        String        @default("📖")
+  coverUrl          String?
+  language          String        @default("ar")
+  ageMin            Int
+  ageMax            Int
+  readingLevel      Int           @default(1)
+  category          String
+  // Ordered paragraphs: [{ "heading": "...", "text": "..." }]
+  content           Json
+  moralLesson       String        @default("")
+  estimatedMinutes  Int           @default(5)
+  status            ContentStatus @default(PUBLISHED)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  deletedAt         DateTime?
+
+  favorites         Favorite[]
+  readingProgress   ReadingProgress[]
+  chapters          StoryChapter[]
+
+  @@index([status, language])
+  @@index([category])
+}
+
+model Book {
+  id              String        @id @default(uuid())
+  title           String
+  author          String
+  description     String
+  coverEmoji      String        @default("📚")
+  coverUrl        String?
+  category        String
+  ageMin          Int
+  ageMax          Int
+  readingLevel    Int           @default(1)
+  language        String        @default("ar")
+  isbn13          String?
+  publicationYear Int?
+  subjects        String[]      @default([])
+  sourceName      String        @default("Bobby Smart Kids")
+  sourceId        String?       @unique
+  sourceUrl       String?
+  license         String?
+  // Ordered reader sections: [{ "heading": "...", "text": "..." }].
+  // Keep this out of catalog-list queries; fetch it only on the book detail route.
+  content         Json?
+  status          ContentStatus @default(PUBLISHED)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  deletedAt       DateTime?
+
+  favorites       Favorite[]
+  readingProgress ReadingProgress[]
+
+  @@index([status, language, title, id])
+  @@index([status, language, ageMin, ageMax])
+  @@index([category])
+  @@index([isbn13])
+  @@index([sourceName])
+}
+
+model Favorite {
+  id        String        @id @default(uuid())
+  childId   String
+  child     ChildProfile  @relation(fields: [childId], references: [id], onDelete: Cascade)
+  storyId   String?
+  story     Story?        @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  bookId    String?
+  book      Book?         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  createdAt DateTime      @default(now())
+
+  @@unique([childId, storyId])
+  @@unique([childId, bookId])
+  @@index([childId])
+}
+
+model ReadingProgress {
+  id               String        @id @default(uuid())
+  childId          String
+  child            ChildProfile  @relation(fields: [childId], references: [id], onDelete: Cascade)
+  storyId          String?
+  story            Story?        @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  bookId           String?
+  book             Book?         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  progressPercent  Int           @default(0)
+  currentPartIndex Int           @default(0)
+  completed        Boolean       @default(false)
+  completedAt      DateTime?
+  updatedAt        DateTime      @updatedAt
+  createdAt        DateTime      @default(now())
+
+  @@unique([childId, storyId])
+  @@unique([childId, bookId])
+  @@index([childId])
+}
+
+model Quiz {
+  id         String        @id @default(uuid())
+  title      String
+  topic      String
+  language   String        @default("ar")
+  ageMin     Int
+  ageMax     Int
+  difficulty Int           @default(1)
+  status     ContentStatus @default(PUBLISHED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt  DateTime?
+
+  questions  Question[]
+  attempts   QuizAttempt[]
+
+  @@index([status, language])
+  @@index([topic])
+}
+
+model Question {
+  id            String   @id @default(uuid())
+  quizId        String
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  text          String
+  type          String   @default("SINGLE_CHOICE") // SINGLE_CHOICE | TRUE_FALSE | FILL_BLANK | IMAGE_CHOICE | AUDIO_CHOICE | DRAG_DROP
+  mediaUrl      String?
+  mediaEmoji    String?
+  acceptedAnswers Json?  // FILL_BLANK: accepted normalized answers
+  options       Json     // string[]
+  correctIndex  Int      @default(0)
+  explanation   String?
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  answers       QuizAnswer[]
+
+  @@index([quizId])
+}
+
+model QuizAttempt {
+  id            String       @id @default(uuid())
+  childId       String
+  child         ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  quizId        String
+  quiz          Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score         Int          // server-calculated percent 0..100
+  correctCount  Int
+  totalCount    Int
+  timeSeconds   Int          @default(0)
+  completedAt   DateTime     @default(now())
+
+  answers       QuizAnswer[]
+  rewards       Reward[]
+
+  @@index([childId, completedAt])
+}
+
+model QuizAnswer {
+  id            String      @id @default(uuid())
+  attemptId     String
+  attempt       QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedIndex Int      @default(0)
+  selectedText  String?
+  isCorrect     Boolean
+
+  @@index([attemptId])
+}
+
+model Game {
+  id          String   @id @default(uuid())
+  key         String   @unique // memory-match | word-builder | math-challenge
+  titleAr     String
+  titleEn     String
+  descriptionAr String
+  descriptionEn String
+  createdAt   DateTime @default(now())
+
+  sessions    GameSession[]
+}
+
+model GameSession {
+  id            String       @id @default(uuid())
+  childId       String
+  child         ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  gameId        String
+  game          Game         @relation(fields: [gameId], references: [id])
+  difficulty    Int          @default(1)
+  score         Int          @default(0)
+  moves         Int?
+  durationSeconds Int        @default(0)
+  // Server-kept challenge payload (correct answers for math are stored server-side only)
+  challenge     Json?
+  result        Json?
+  completedAt   DateTime?
+  createdAt     DateTime     @default(now())
+
+  rewards       Reward[]
+
+  @@index([childId, createdAt])
+}
+
+model LearningActivity {
+  id              String       @id @default(uuid())
+  childId         String
+  child           ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  type            String       // STORY_READ | QUIZ_COMPLETED | GAME_PLAYED | AI_CHAT | BOOK_VIEWED ...
+  durationSeconds Int          @default(0)
+  metadata        Json         @default("{}")
+  createdAt       DateTime     @default(now())
+
+  @@index([childId, createdAt])
+}
+
+model Reward {
+  id        String       @id @default(uuid())
+  childId   String
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  xpAmount  Int
+  reason    String
+  sourceType String      // QUIZ | GAME | READING | ACHIEVEMENT
+  sourceId   String?     // attempt/session/story id used for de-duplication
+  quizAttemptId String?
+  quizAttempt   QuizAttempt? @relation(fields: [quizAttemptId], references: [id])
+  gameSessionId String?
+  gameSession   GameSession? @relation(fields: [gameSessionId], references: [id])
+  createdAt DateTime     @default(now())
+
+  @@unique([childId, sourceType, sourceId])
+  @@index([childId, createdAt])
+}
+
+model Achievement {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  titleAr     String
+  titleEn     String
+  descriptionAr String
+  descriptionEn String
+  iconEmoji   String   @default("🏅")
+  xpReward    Int      @default(10)
+  createdAt   DateTime @default(now())
+
+  children    ChildAchievement[]
+}
+
+model ChildAchievement {
+  id            String       @id @default(uuid())
+  childId       String
+  child         ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement  @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  awardedAt     DateTime     @default(now())
+
+  @@unique([childId, achievementId])
+}
+
+model AIConversation {
+  id        String       @id @default(uuid())
+  childId   String
+  child     ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  title     String       @default("محادثة مع بوبي")
+  language  String       @default("ar")
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  messages  AIMessage[]
+  usages    AIUsage[]
+
+  @@index([childId, updatedAt])
+}
+
+model AIMessage {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           MessageRole
+  content        String
+  isMock         Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model AIUsage {
+  id             String          @id @default(uuid())
+  childId        String
+  child          ChildProfile    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  conversationId String?
+  conversation   AIConversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  provider       String
+  model          String
+  isMock         Boolean         @default(false)
+  tokensIn       Int             @default(0)
+  tokensOut      Int             @default(0)
+  capability     String          @default("chat") // chat | story | quiz | recommend
+  createdAt      DateTime        @default(now())
+
+  @@index([childId, createdAt])
+}
+
+model ModerationEvent {
+  id           String       @id @default(uuid())
+  childId      String?
+  child        ChildProfile? @relation(fields: [childId], references: [id], onDelete: Cascade)
+  userId       String?
+  category     String       // PII | INAPPROPRIATE | DANGER | PROMPT_INJECTION | OUTPUT_FLAG
+  severity     String       @default("low") // low | medium | high
+  action       ModerationActionTaken @default(ALLOWED)
+  excerptHash  String       @default("") // hash only — raw child text is not stored in moderation logs
+  createdAt    DateTime     @default(now())
+
+  @@index([createdAt])
+  @@index([category])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+}
+
+model StoryChapter {
+  id        String      @id @default(uuid())
+  storyId   String
+  story     Story       @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  title     String
+  order     Int         @default(0)
+  createdAt DateTime    @default(now())
+  pages     StoryPage[]
+
+  @@unique([storyId, order])
+  @@index([storyId])
+}
+
+model StoryPage {
+  id        String       @id @default(uuid())
+  chapterId String
+  chapter   StoryChapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  text      String
+  imageEmoji String      @default("📖")
+  order     Int          @default(0)
+  createdAt DateTime     @default(now())
+
+  @@unique([chapterId, order])
+  @@index([chapterId])
+}
+
+model Skill {
+  id        String   @id @default(uuid())
+  key       String   @unique // reading | math | vocabulary | science
+  titleAr   String
+  titleEn   String
+  createdAt DateTime @default(now())
+  progress  ChildSkillProgress[]
+}
+
+model ChildSkillProgress {
+  id             String       @id @default(uuid())
+  childId        String
+  child          ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+  skillId        String
+  skill          Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  attempts       Int          @default(0)
+  correctAnswers Int          @default(0)
+  scorePercent   Int          @default(0)
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([childId, skillId])
+}
+
+model LearningPath {
+  id        String          @id @default(uuid())
+  titleAr   String
+  titleEn   String
+  ageMin    Int             @default(4)
+  ageMax    Int             @default(12)
+  createdAt DateTime        @default(now())
+  lessons   LearningLesson[]
+}
+
+model LearningLesson {
+  id       String       @id @default(uuid())
+  pathId   String
+  path     LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  kind     String       // STORY | QUIZ | GAME
+  refId    String
+  titleAr  String
+  order    Int          @default(0)
+
+  @@index([pathId])
+}
+
+model Feedback {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  childId   String?
+  category  String   @default("GENERAL")
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  platform  String   @default("unknown")
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model UploadedFile {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  mimeType  String
+  sizeBytes Int      @default(0)
+  purpose   String   @default("story-cover")
+  uploadedBy String?
+  createdAt DateTime @default(now())
+}
+
+model SystemSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
