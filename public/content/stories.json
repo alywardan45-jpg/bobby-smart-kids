@@ -1,0 +1,375 @@
+[
+ {
+  "id": "story-tortoise-hare",
+  "titleAr": "السلحفاة والأرنب",
+  "titleEn": "The Tortoise and the Hare",
+  "descriptionAr": "قصة عن الصبر والمثابرة وأن الفوز لمن لا يستسلم.",
+  "descriptionEn": "A tale about patience, effort, and never giving up.",
+  "coverEmoji": "🐢",
+  "ageGroup": "4-6",
+  "readingLevel": "beginner",
+  "language": "both",
+  "category": "قصص الحيوانات",
+  "tags": [
+   "الحيوانات",
+   "المثابرة"
+  ],
+  "rewardPoints": 30,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-tortoise-hare-c1",
+    "titleAr": "الجزء الأول: التحدي",
+    "titleEn": "Part 1: The Challenge",
+    "pages": [
+     {
+      "id": "story-tortoise-hare-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "🐇🐢",
+      "textAr": "كان الأرنب يتباهى بسرعته أمام الجميع. ابتسمت السلحفاة وقالت: هيا نتسابق! ضحك الأرنب كثيرًا، لكنه وافق.",
+      "textEn": "The hare loved to brag about his speed. The tortoise smiled and said, Let's race! The hare laughed, but he agreed."
+     }
+    ]
+   },
+   {
+    "id": "story-tortoise-hare-c2",
+    "titleAr": "الجزء الثاني: الأرنب ينام",
+    "titleEn": "Part 2: The Hare Naps",
+    "pages": [
+     {
+      "id": "story-tortoise-hare-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "😴🌳",
+      "textAr": "انطلق الأرنب كالبرق وسبق السلحفاة بمسافة كبيرة. فقال لنفسه: لدي وقت كثير، سأنام قليلًا. أما السلحفاة فمشت بهدوء ولم تتوقف.",
+      "textEn": "The hare zoomed far ahead. He thought, I have plenty of time, I'll nap. But the tortoise kept walking, slow and steady."
+     }
+    ]
+   },
+   {
+    "id": "story-tortoise-hare-c3",
+    "titleAr": "الجزء الثالث: الفوز",
+    "titleEn": "Part 3: The Finish",
+    "pages": [
+     {
+      "id": "story-tortoise-hare-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "🏁🏆",
+      "textAr": "استيقظ الأرنب فرأى السلحفاة تقترب من خط النهاية! ركض بسرعة لكنه تأخر. فازت السلحفاة، وتعلم الجميع: الصبر والاجتهاد يصنعان الفرق.",
+      "textEn": "The hare woke up and saw the tortoise nearly at the finish line! He ran, but too late. The tortoise won. Patience and effort make all the difference."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story-crow-pitcher",
+  "titleAr": "الغراب والجرة",
+  "titleEn": "The Crow and the Pitcher",
+  "descriptionAr": "قصة ذكية عن التفكير الإبداعي وحل المشكلات.",
+  "descriptionEn": "A clever story about creative thinking and solving problems.",
+  "coverEmoji": "🐦‍⬛",
+  "ageGroup": "4-6",
+  "readingLevel": "beginner",
+  "language": "both",
+  "category": "قصص الحكمة",
+  "tags": [
+   "الذكاء",
+   "حل المشكلات"
+  ],
+  "rewardPoints": 30,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-crow-pitcher-c1",
+    "titleAr": "الجزء الأول: العطش",
+    "titleEn": "Part 1: So Thirsty",
+    "pages": [
+     {
+      "id": "story-crow-pitcher-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "☀️🐦‍⬛",
+      "textAr": "في يوم حار جدًا، كان غراب عطشان يبحث عن الماء. طار طويلًا حتى وجد جرة فيها قليل من الماء، لكن عنقها ضيق فلم يصل منقاره إليه.",
+      "textEn": "On a very hot day, a thirsty crow searched for water. At last he found a pitcher with a little water, but his beak could not reach it."
+     }
+    ]
+   },
+   {
+    "id": "story-crow-pitcher-c2",
+    "titleAr": "الجزء الثاني: فكرة ذكية",
+    "titleEn": "Part 2: A Clever Idea",
+    "pages": [
+     {
+      "id": "story-crow-pitcher-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "💡🪨",
+      "textAr": "فكر الغراب قليلًا، ثم رأى حصى صغيرة حوله. فأخذ يلقيها في الجرة حصاة بعد حصاة.",
+      "textEn": "The crow thought hard, then noticed small pebbles nearby. One by one, he dropped them into the pitcher."
+     }
+    ]
+   },
+   {
+    "id": "story-crow-pitcher-c3",
+    "titleAr": "الجزء الثالث: الماء يرتفع",
+    "titleEn": "Part 3: Water Rising",
+    "pages": [
+     {
+      "id": "story-crow-pitcher-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "💧😊",
+      "textAr": "ارتفع الماء شيئًا فشيئًا حتى وصل إلى فم الجرة، فشرب الغراب وشكر الله. والعبرة: بالتفكير نجد الحل.",
+      "textEn": "The water rose little by little until the crow could drink. The lesson: with thinking, we can solve any problem."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story-ant-grasshopper",
+  "titleAr": "النملة والصرصور",
+  "titleEn": "The Ant and the Grasshopper",
+  "descriptionAr": "قصة عن العمل والتخطيط والاستعداد للمستقبل.",
+  "descriptionEn": "A story about hard work, planning, and being ready for tomorrow.",
+  "coverEmoji": "🐜",
+  "ageGroup": "7-9",
+  "readingLevel": "intermediate",
+  "language": "both",
+  "category": "قصص الحكمة",
+  "tags": [
+   "العمل",
+   "التخطيط"
+  ],
+  "rewardPoints": 35,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-ant-grasshopper-c1",
+    "titleAr": "الجزء الأول: الصيف",
+    "titleEn": "Part 1: Summer",
+    "pages": [
+     {
+      "id": "story-ant-grasshopper-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "🌞🎻",
+      "textAr": "في الصيف كانت النملة تجمع الطعام بجد، بينما كان الصرصور يغني ويلعب. قال لها: تعالي والعبي معي! فقالت: أجمع طعامي لفصل الشتاء.",
+      "textEn": "In summer the ant gathered food while the grasshopper sang and played. Come play with me! he said. I'm storing food for winter, she replied."
+     }
+    ]
+   },
+   {
+    "id": "story-ant-grasshopper-c2",
+    "titleAr": "الجزء الثاني: الشتاء",
+    "titleEn": "Part 2: Winter",
+    "pages": [
+     {
+      "id": "story-ant-grasshopper-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "❄️🥶",
+      "textAr": "جاء الشتاء بردًا وثلجًا، ولم يجد الصرصور طعامًا ولا بيتًا دافئًا. فذهب إلى النملة وهو يرتجف من الجوع.",
+      "textEn": "Winter came with cold and snow. The grasshopper had no food and no warm home. Shivering and hungry, he went to the ant."
+     }
+    ]
+   },
+   {
+    "id": "story-ant-grasshopper-c3",
+    "titleAr": "الجزء الثالث: درس جميل",
+    "titleEn": "Part 3: A Lesson Learned",
+    "pages": [
+     {
+      "id": "story-ant-grasshopper-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "🏠🤝",
+      "textAr": "أشفقت النملة عليه وأعطته بعض الطعام. ووعد الصرصور أن يعمل في الصيف القادم. وتعلم أن للعمل وقتًا وللعب وقتًا.",
+      "textEn": "The ant felt kind and shared her food. The grasshopper promised to work next summer. He learned there is a time to work and a time to play."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story-boy-wolf",
+  "titleAr": "الراعي والذئب",
+  "titleEn": "The Boy Who Cried Wolf",
+  "descriptionAr": "قصة عن الصدق وأهمية أن يثق الناس بكلامنا.",
+  "descriptionEn": "A story about honesty and why people must be able to trust our words.",
+  "coverEmoji": "🐺",
+  "ageGroup": "7-9",
+  "readingLevel": "intermediate",
+  "language": "both",
+  "category": "قصص الأخلاق",
+  "tags": [
+   "الصدق",
+   "الأخلاق"
+  ],
+  "rewardPoints": 35,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-boy-wolf-c1",
+    "titleAr": "الجزء الأول: مزحة",
+    "titleEn": "Part 1: A Joke",
+    "pages": [
+     {
+      "id": "story-boy-wolf-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "🐑😜",
+      "textAr": "كان راعٍ صغير يرعى الأغنام على التل. وفي يوم شعر بالملل فصرخ: الذئب! الذئب! فركض أهل القرية لمساعدته، فضحك منهم.",
+      "textEn": "A shepherd boy watched sheep on a hill. Feeling bored, he shouted, Wolf! Wolf! The villagers rushed to help, and he laughed at them."
+     }
+    ]
+   },
+   {
+    "id": "story-boy-wolf-c2",
+    "titleAr": "الجزء الثاني: مرة أخرى",
+    "titleEn": "Part 2: Again",
+    "pages": [
+     {
+      "id": "story-boy-wolf-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "😠🏃",
+      "textAr": "كرر الراعي مزحته مرة ثانية، وجاء الناس مرة أخرى وغضبوا منه وقالوا: الكذب شيء سيئ.",
+      "textEn": "He played the same trick again. The villagers came again, and they were upset. Lying is wrong, they said."
+     }
+    ]
+   },
+   {
+    "id": "story-boy-wolf-c3",
+    "titleAr": "الجزء الثالث: الذئب الحقيقي",
+    "titleEn": "Part 3: The Real Wolf",
+    "pages": [
+     {
+      "id": "story-boy-wolf-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "🐺😢",
+      "textAr": "وفي يوم ظهر ذئب حقيقي! صرخ الراعي بأعلى صوته، لكن لم يصدقه أحد. وتعلم أن الكاذب لا يُصدَّق حتى لو قال الحقيقة.",
+      "textEn": "One day a real wolf came! The boy cried out, but no one believed him. He learned that liars are not trusted even when they tell the truth."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story-fox-grapes",
+  "titleAr": "الثعلب والعنب",
+  "titleEn": "The Fox and the Grapes",
+  "descriptionAr": "قصة عن الرضا وعدم الاستسلام لأعذار الفشل.",
+  "descriptionEn": "A story about contentment and not blaming excuses for our failures.",
+  "coverEmoji": "🦊",
+  "ageGroup": "4-6",
+  "readingLevel": "beginner",
+  "language": "both",
+  "category": "قصص الحيوانات",
+  "tags": [
+   "الحيوانات",
+   "الصدق مع النفس"
+  ],
+  "rewardPoints": 30,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-fox-grapes-c1",
+    "titleAr": "الجزء الأول: عناقيد عالية",
+    "titleEn": "Part 1: High Grapes",
+    "pages": [
+     {
+      "id": "story-fox-grapes-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "🍇🦊",
+      "textAr": "رأى ثعلب جائع عناقيد عنب لذيذة معلقة فوق شجرة عالية. فقال: ما أجملها! سآكلها كلها.",
+      "textEn": "A hungry fox saw delicious grapes hanging high on a vine. How lovely! I'll eat them all, he said."
+     }
+    ]
+   },
+   {
+    "id": "story-fox-grapes-c2",
+    "titleAr": "الجزء الثاني: محاولات",
+    "titleEn": "Part 2: Trying",
+    "pages": [
+     {
+      "id": "story-fox-grapes-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "🦘💦",
+      "textAr": "قفز الثعلب مرة وثانية وثالثة، لكن العنب كان عاليًا جدًا ولم يصل إليه مهما حاول.",
+      "textEn": "The fox jumped once, twice, three times, but the grapes were too high to reach."
+     }
+    ]
+   },
+   {
+    "id": "story-fox-grapes-c3",
+    "titleAr": "الجزء الثالث: العذر",
+    "titleEn": "Part 3: The Excuse",
+    "pages": [
+     {
+      "id": "story-fox-grapes-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "🙄🍂",
+      "textAr": "تعب الثعلب ومشى بعيدًا وقال: إنه عنب حامض على أي حال! والعبرة: لا نلوم الأشياء على فشلنا، بل نتعلم ونحاول بطريقة جديدة.",
+      "textEn": "Tired, the fox walked away saying, Those grapes are probably sour anyway! Lesson: don't blame things for our failure; learn and try a new way."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story-bobby-star",
+  "titleAr": "بوبي والنجمة الصغيرة",
+  "titleEn": "Bobby and the Little Star",
+  "descriptionAr": "مغامرة بوبي في السماء مع نجمة صغيرة فقدت لمعانها.",
+  "descriptionEn": "Bobby's sky adventure with a little star who lost her sparkle.",
+  "coverEmoji": "⭐",
+  "ageGroup": "7-9",
+  "readingLevel": "intermediate",
+  "language": "both",
+  "category": "مغامرات بوبي",
+  "tags": [
+   "الفضاء",
+   "اللطف",
+   "الخيال"
+  ],
+  "rewardPoints": 40,
+  "createdAt": 1760000000000,
+  "chapters": [
+   {
+    "id": "story-bobby-star-c1",
+    "titleAr": "الجزء الأول: نجمة حزينة",
+    "titleEn": "Part 1: A Sad Star",
+    "pages": [
+     {
+      "id": "story-bobby-star-p1",
+      "pageNumber": 1,
+      "illustrationEmoji": "🦉🌙",
+      "textAr": "في ليلة هادئة طار بوبي البومة فوق الغابة، فرأى نجمة صغيرة تبكي. قالت: فقدت لمعاني ولا أستطيع إنارة الطريق للمسافرين.",
+      "textEn": "On a quiet night, Bobby the owl flew above the forest and saw a little star crying. I lost my sparkle and can't light the way for travelers, she said."
+     }
+    ]
+   },
+   {
+    "id": "story-bobby-star-c2",
+    "titleAr": "الجزء الثاني: رحلة البحث",
+    "titleEn": "Part 2: The Search",
+    "pages": [
+     {
+      "id": "story-bobby-star-p2",
+      "pageNumber": 2,
+      "illustrationEmoji": "🚀✨",
+      "textAr": "قرر بوبي مساعدتها. سأل القمر، فقال: اللمعان يعود حين تفعل خيرًا. فطارا معًا وساعدا فراشة ضائعة وأرنبًا خائفًا في الظلام.",
+      "textEn": "Bobby decided to help. The Moon said, Sparkle returns when you do good. They flew together and helped a lost butterfly and a rabbit afraid of the dark."
+     }
+    ]
+   },
+   {
+    "id": "story-bobby-star-c3",
+    "titleAr": "الجزء الثالث: لمعان جديد",
+    "titleEn": "Part 3: A New Sparkle",
+    "pages": [
+     {
+      "id": "story-bobby-star-p3",
+      "pageNumber": 3,
+      "illustrationEmoji": "🌟🦉",
+      "textAr": "كلما ساعدا أحدًا ازداد ضوء النجمة حتى أضاءت السماء كلها! ابتسم بوبي وقال: اللطف هو أجمل نور في العالم.",
+      "textEn": "With every kindness the star glowed brighter until she lit the whole sky! Bobby smiled and said, Kindness is the brightest light in the world."
+     }
+    ]
+   }
+  ]
+ }
+]

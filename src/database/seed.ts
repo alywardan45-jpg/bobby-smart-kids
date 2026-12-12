@@ -310,6 +310,7 @@ export async function ensureSeeded(): Promise<void> {
       }
     }
   }
+  await syncRemoteStories();
   const bookCount = await db.books.count();
   if (bookCount === 0) {
     await db.books.bulkAdd(INITIAL_BOOKS);
@@ -317,5 +318,23 @@ export async function ensureSeeded(): Promise<void> {
   const quizCount = await db.quizzes.count();
   if (quizCount === 0) {
     await db.quizzes.bulkAdd(INITIAL_QUIZZES);
+  }
+}
+
+// Dynamic content: stories listed in ./content/stories.json are merged into the library
+// (new ids only, so edits/archives made by the parent are never overwritten).
+export async function syncRemoteStories(): Promise<void> {
+  try {
+    const res = await fetch('./content/stories.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const list = (await res.json()) as Story[];
+    if (!Array.isArray(list)) return;
+    for (const st of list) {
+      if (!st?.id || !Array.isArray(st.chapters)) continue;
+      const existing = await db.stories.get(st.id);
+      if (!existing) await db.stories.add(st);
+    }
+  } catch {
+    /* offline or missing file: keep local library */
   }
 }

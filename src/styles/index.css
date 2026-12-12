@@ -15,3 +15,38 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Bobby soul: warm, playful motion ===== */
+:root { --bobby-orange: #ff7a59; --bobby-peach: #fff8f2; }
+body {
+  background:
+    radial-gradient(circle at 12% 8%, #ffe9d6 0, transparent 38%),
+    radial-gradient(circle at 88% 4%, #e8f1ff 0, transparent 34%),
+    radial-gradient(circle at 50% 100%, #fff0f6 0, transparent 40%),
+    var(--bobby-peach);
+  background-attachment: fixed;
+}
+body::before, body::after {
+  content: '⭐'; position: fixed; z-index: 0; pointer-events: none; opacity: .5;
+  font-size: 22px; animation: bobby-float 7s ease-in-out infinite;
+}
+body::before { top: 22%; inset-inline-start: 4%; }
+body::after { content: '☁️'; top: 60%; inset-inline-end: 3%; font-size: 30px; animation-duration: 9s; }
+#root > div { position: relative; z-index: 1; }
+.min-h-screen.bg-\[\#FFF8F2\] { background: transparent; }
+
+header img { animation: bobby-wiggle 4s ease-in-out infinite; transform-origin: 50% 80%; }
+header .text-orange-600 { background: linear-gradient(90deg,#ff7a59,#f5a524,#ff5d8f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+main > * { animation: bobby-rise .55s cubic-bezier(.2,.8,.2,1) both; }
+main > *:nth-child(2) { animation-delay: .08s; } main > *:nth-child(3) { animation-delay: .16s; }
+
+button, [role="button"], a { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+button:not(:disabled):hover { transform: translateY(-2px); }
+button:not(:disabled):active { transform: scale(.96); }
+button:focus-visible { outline: 3px solid #ffb59f; outline-offset: 2px; }
+main .rounded-2xl.bg-white, main .rounded-3xl.bg-white { transition: transform .25s ease, box-shadow .25s ease; }
+main .rounded-2xl.bg-white:hover, main .rounded-3xl.bg-white:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgba(255,122,89,.35); }
+
+@keyframes bobby-float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(8deg); } }
+@keyframes bobby-wiggle { 0%,86%,100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 94% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
+@keyframes bobby-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
