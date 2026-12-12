@@ -1,7 +1,10 @@
 import { db } from '../../database/db';
 import { checkChildSafetyText, getCrisisSupportMessage } from './safety';
 
-export const DEFAULT_TOKEN_BROKER_URL = 'http://127.0.0.1:4001';
+export const DEFAULT_TOKEN_BROKER_URL =
+  typeof window !== 'undefined' && window.location.protocol.startsWith('http')
+    ? window.location.origin
+    : 'http://127.0.0.1:4001';
 
 export type VoiceStatus =
   | 'idle'

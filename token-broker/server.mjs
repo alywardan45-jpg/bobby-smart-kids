@@ -1,9 +1,29 @@
+import fs from 'node:fs';
 import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = path.resolve(__dirname, '../dist');
 
 const PORT = Number(process.env.PORT ?? 4001);
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY ?? '';
 const DEFAULT_MODEL = process.env.GEMINI_LIVE_MODEL ?? 'gemini-3.8-live';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN ?? '*';
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.wav': 'audio/wav',
+};
 
 const rateMap = new Map();
 
@@ -30,13 +50,15 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.url === '/health' && req.method === 'GET') {
+  const reqPath = (req.url ?? '/').split('?')[0];
+
+  if (reqPath === '/health' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: true, configured: Boolean(GEMINI_API_KEY), model: DEFAULT_MODEL }));
     return;
   }
 
-  if (req.url === '/api/gemini-ephemeral-token' && req.method === 'POST') {
+  if (reqPath === '/api/gemini-ephemeral-token' && req.method === 'POST') {
     const ip = req.socket.remoteAddress ?? 'unknown';
     if (!checkRateLimit(ip)) {
       res.writeHead(429, { 'Content-Type': 'application/json' });
@@ -90,10 +112,23 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Serve built static PWA (dist/) when available
+  if (req.method === 'GET' && fs.existsSync(DIST_DIR)) {
+    const safeRel = path.normalize(reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, ''));
+    let target = path.join(DIST_DIR, safeRel);
+    if (!target.startsWith(DIST_DIR) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+      target = path.join(DIST_DIR, 'index.html');
+    }
+    const ext = path.extname(target).toLowerCase();
+    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream' });
+    fs.createReadStream(target).pipe(res);
+    return;
+  }
+
   res.writeHead(404, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ error: 'Not found' }));
 });
 
-server.listen(PORT, () => {
-  console.log(`Bobby Ephemeral Token Broker listening on http://127.0.0.1:${PORT}`);
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`Bobby Web App & Token Broker listening on http://127.0.0.1:${PORT}`);
 });
