@@ -23,9 +23,10 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # NOTE: no API keys are injected at build time. Build-time injection (VITE_*)
+      # embeds secrets into the public JS bundle where anyone can read them.
+      # The Gemini key lives only on the token-broker server (GEMINI_API_KEY env var).
       - run: npm run build
-        env:
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
