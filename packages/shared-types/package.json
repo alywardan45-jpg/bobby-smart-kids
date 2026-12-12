@@ -1,8 +1,0 @@
-{
-  "name": "@bobby/shared-types",
-  "version": "1.0.0",
-  "private": true,
-  "main": "index.ts",
-  "types": "index.ts",
-  "description": "Canonical shared contract types for Bobby Smart Kids (mirrors apps/api DTOs)."
-}

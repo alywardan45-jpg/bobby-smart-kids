@@ -1,8 +1,0 @@
-{
-  "name": "@bobby/api-client",
-  "version": "1.0.0",
-  "private": true,
-  "main": "index.ts",
-  "types": "index.ts",
-  "description": "Minimal typed fetch client for the Bobby API. Web (apps/web/lib/api.ts) and Mobile (apps/mobile/App.tsx) currently use local adapters built on the same contract; this package is the canonical shared implementation for future consolidation."
-}

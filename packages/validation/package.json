@@ -1,8 +1,0 @@
-{
-  "name": "@bobby/validation",
-  "version": "1.0.0",
-  "private": true,
-  "main": "index.ts",
-  "types": "index.ts",
-  "description": "Shared client-side validation helpers (server DTO validation in apps/api remains authoritative)."
-}

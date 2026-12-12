@@ -1,29 +1,37 @@
 {
-  "name": "bobby-smart-kids",
+  "name": "bobby-smart-kids-offline",
   "private": true,
   "version": "1.0.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "description": "Bobby Smart Kids Ecosystem — Arabic-first AI educational platform for children (Web + Mobile)",
+  "type": "module",
+  "description": "Bobby Smart Kids — Complete Offline-First Educational Web App with IndexedDB & Gemini Live Voice",
   "scripts": {
-    "api:dev": "npm --prefix apps/api run start:dev",
-    "web:dev": "npm --prefix apps/web run dev",
-    "db:up": "docker compose up -d postgres",
-    "db:migrate": "npm --prefix apps/api run prisma:migrate",
-    "db:seed": "npm --prefix apps/api run prisma:seed",
-    "test:api": "npm --prefix apps/api test",
-    "build:api": "npm --prefix apps/api run build",
-    "build:web": "npm --prefix apps/web run build",
-    "turbo:build": "turbo run build",
-    "turbo:test": "turbo run test"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
-  "engines": {
-    "node": ">=20"
+  "dependencies": {
+    "dexie": "^4.0.11",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "turbo": "^2.11.14"
-  },
-  "packageManager": "npm@11.0.0"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.0.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
 }
