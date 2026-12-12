@@ -8,7 +8,7 @@ import { useAppStore } from '../../store/useAppStore';
 import type { AgeGroup, ChildProfile } from '../../types/models';
 
 export default function ParentDashboardView() {
-  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init } = useAppStore();
+  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setGeminiApiKey } = useAppStore();
   const ar = lang === 'ar';
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState('');
@@ -17,6 +17,7 @@ export default function ParentDashboardView() {
   const [children, setChildren] = useState<ChildProfile[]>([]);
   const [statusMsg, setStatusMsg] = useState('');
   const [storageMb, setStorageMb] = useState('0');
+  const [keyDraft, setKeyDraft] = useState(geminiApiKey);
 
   const [newName, setNewName] = useState('');
   const [newAge, setNewAge] = useState<AgeGroup>('7-9');
@@ -294,15 +295,15 @@ export default function ParentDashboardView() {
 
       {/* Parental Controls */}
       <div className="space-y-3 rounded-3xl bg-white p-6 shadow-sm">
-        <h3 className="font-extrabold text-slate-900">🛡️ {ar ? 'الرقابة الأسرية وإعدادات Gemini' : 'Parental Controls & Gemini Settings'}</h3>
+        <h3 className="font-extrabold text-slate-900">🛡️ {ar ? 'الرقابة الأسرية وإعدادات المساعد الصوتي' : 'Parental Controls & Voice Assistant Settings'}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex items-center gap-2 text-sm font-semibold">
             <input type="checkbox" checked={geminiEnabled} onChange={(e) => setGeminiEnabled(e.target.checked)} />
-            <span>{ar ? 'تفعيل المساعد الصوتي (Gemini)' : 'Enable Gemini Voice Assistant'}</span>
+            <span>{ar ? 'تفعيل المساعد الصوتي' : 'Enable Voice Assistant'}</span>
           </label>
           <label className="flex items-center gap-2 text-sm font-semibold">
             <input type="checkbox" checked={geminiConsent} onChange={(e) => setGeminiConsent(e.target.checked)} />
-            <span>{ar ? 'موافقة ولي الأمر على إرسال الصوت لـ Google' : 'Parental consent to send audio to Google'}</span>
+            <span>{ar ? 'موافقة ولي الأمر على إرسال الصوت للخدمة السحابية' : 'Parental consent to send audio to the cloud service'}</span>
           </label>
           <label className="flex items-center gap-2 text-sm font-semibold">
             <input type="checkbox" checked={fcEnabled} onChange={(e) => setFcEnabled(e.target.checked)} />
@@ -311,8 +312,13 @@ export default function ParentDashboardView() {
         </div>
         <div className="grid gap-3 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'موديل Gemini Live' : 'Gemini Model ID'}</label>
-            <input value={geminiModel} onChange={(e) => setGeminiModel(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            <label className="block text-xs font-bold text-slate-600">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
+            <input
+              value={tokenBrokerUrl}
+              onChange={(e) => setTokenBrokerUrl(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              spellCheck={false}
+            />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-600">{ar ? 'مدة الجلسة (دقيقة)' : 'Voice Max (min)'}</label>
@@ -327,6 +333,51 @@ export default function ParentDashboardView() {
             <input value={helpline} onChange={(e) => setHelpline(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
         </div>
+
+        {/* Optional fallback key — visible to parents only, held in memory, never written to disk */}
+        <div className="rounded-2xl bg-slate-50 p-3">
+          <label className="block text-xs font-bold text-slate-600">
+            {ar ? 'مفتاح بديل (اختياري — يُستخدم فقط إذا تعذر الوصول إلى الخادم)' : 'Fallback key (optional — used only if the server is unreachable)'}
+          </label>
+          <p className="mt-0.5 text-[11px] text-slate-500">
+            {ar
+              ? 'يُحفظ في ذاكرة المتصفح المؤقتة فقط ولا يُكتب على القرص ولا يُرسل لأي جهة غير الخدمة نفسها، ويُمسح تلقائيًا عند إغلاق الصفحة. الطريقة الأكثر أمانًا هي وضعه في متغير GEMINI_API_KEY على الخادم.'
+              : 'Held in browser memory only — never written to disk, never sent anywhere except the service itself, and wiped when the page closes. The most secure option is setting GEMINI_API_KEY on the server.'}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <input
+              type="password"
+              value={keyDraft}
+              onChange={(e) => setKeyDraft(e.target.value)}
+              placeholder={ar ? 'مفتاح اختياري…' : 'Optional key…'}
+              className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setGeminiApiKey(keyDraft.trim());
+                setStatusMsg(keyDraft.trim() ? (ar ? 'تم تخزين المفتاح البديل في الذاكرة ✅' : 'Fallback key held in memory ✅') : ar ? 'تم مسح المفتاح 🧹' : 'Key cleared 🧹');
+              }}
+              className="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white"
+            >
+              {ar ? 'تطبيق' : 'Apply'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setKeyDraft('');
+                setGeminiApiKey('');
+                setStatusMsg(ar ? 'تم مسح المفتاح من الذاكرة 🧹' : 'Key cleared from memory 🧹');
+              }}
+              className="rounded-xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-600"
+            >
+              {ar ? 'مسح' : 'Clear'}
+            </button>
+          </div>
+        </div>
+
         <button type="button" onClick={handleSaveSettings} className="rounded-xl bg-purple-600 px-5 py-2 text-sm font-bold text-white">
           {ar ? 'حفظ الإعدادات' : 'Save Settings'}
         </button>

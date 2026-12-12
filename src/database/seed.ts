@@ -171,6 +171,69 @@ export const INITIAL_STORIES: Story[] = [
       },
     ],
   },
+
+
+
+  {
+    id: 'story-ant-dove',
+    titleAr: 'النملة والحمامة',
+    titleEn: 'The Ant and the Dove',
+    descriptionAr: 'قصة عن معروف صغير يرد بمكافأة كبيرة، وأن الطيبات تعود لصاحبها.',
+    descriptionEn: 'A small kindness returns as a big favor — goodness finds its way back.',
+    coverEmoji: '🕊️',
+    ageGroup: '7-9',
+    readingLevel: 'intermediate',
+    language: 'both',
+    category: 'القيم والأخلاق',
+    tags: ['التعاون', 'الوفاء', 'الحيوانات'],
+    rewardPoints: 30,
+    createdAt: Date.now() - 60000,
+    chapters: [
+      {
+        id: 'ch-ad-1',
+        titleAr: 'الجزء الأول: النملة في الخطر',
+        titleEn: 'Part 1: The Ant in Danger',
+        pages: [
+          {
+            id: 'p-ad-1',
+            pageNumber: 1,
+            illustrationEmoji: '🐜🌊',
+            textAr: 'ذهبت نملة صغيرة لتشرب من النهر، فانزلقت قدمها وسقطت في الماء الجاري! صرخت النملة خائفة وهي تحاول الإمساك بعيدان صغير.',
+            textEn: 'A little ant went to drink from the river, but slipped and fell into the flowing water! She cried out in fear, grabbing at a tiny straw.',
+          },
+        ],
+      },
+      {
+        id: 'ch-ad-2',
+        titleAr: 'الجزء الثاني: ورقة تنقذ حياة',
+        titleEn: 'Part 2: A Life-Saving Leaf',
+        pages: [
+          {
+            id: 'p-ad-2',
+            pageNumber: 2,
+            illustrationEmoji: '🕊️🍃',
+            textAr: 'رأت حمامة على الشجرة ما حدث، فقطعت ورقة شجر كبيرة وألقتها فوق النملة، فتسلقها النملة ووصلت إلى الشاطئ سالمة. قالت النملة: شكرًا يا حمامة، سأنسى معروفك أبدًا.',
+            textEn: 'A dove on the tree saw what happened. She plucked a large leaf and dropped it over the ant, who climbed on and reached the shore safely. "Thank you, dove! I will never forget your kindness," said the ant.',
+          },
+        ],
+      },
+      {
+        id: 'ch-ad-3',
+        titleAr: 'الجزء الثالث: الوفاء يرد الجميل',
+        titleEn: 'Part 3: Kindness Returns',
+        pages: [
+          {
+            id: 'p-ad-3',
+            pageNumber: 3,
+            illustrationEmoji: '🏹🕊️🐜💪',
+            textAr: 'بعد أيام، اقترب صياد خبيث ليصطاد الحمامة بشبكة. عضّته النملة في قدمه بقوة، فصرخ الصياد وأفلت الشبكة، وطارَت الحمامة بعيدًا. والعبرة: المعروف لا يضيع أبدًا.',
+            textEn: 'Days later, a sneaky hunter crept up to catch the dove with a net. The ant bit his foot hard; he yelled and dropped the net, and the dove flew away. Moral: A good deed is never lost.',
+          },
+        ],
+      },
+    ],
+  },
+
 ];
 
 export const INITIAL_BOOKS: Book[] = [
@@ -288,6 +351,114 @@ export const INITIAL_QUIZZES: Quiz[] = [
       },
     ],
   },
+  {
+    id: 'quiz-tortoise-hare',
+    titleAr: 'اختبار الأرنب والسلحفاة',
+    titleEn: 'The Tortoise and the Hare Quiz',
+    storyId: 'story-tortoise-hare',
+    ageGroup: '4-6',
+    difficulty: 'easy',
+    rewardPoints: 25,
+    createdAt: Date.now() - 90000,
+    questions: [
+      {
+        id: 'q-th-1',
+        type: 'mcq',
+        promptAr: 'من وصل إلى الشجرة الكبيرة أولًا في السباق؟',
+        promptEn: 'Who reached the big tree first in the race?',
+        optionsAr: ['🐢 السلحفاة الثابتة', '🐇 الأرنب السريع', '🦊 الثعلب الذكي'],
+        optionsEn: ['🐢 The steady tortoise', '🐇 The fast rabbit', '🦊 The clever fox'],
+        correctAnswer: '🐢 السلحفاة الثابتة',
+        explanationAr: 'أحسنت! السلحفاة وصلت أولًا لأنها لم تتوقف، بينما نام الأرنب.',
+        explanationEn: 'Great job! The tortoise arrived first because she never stopped, while the rabbit slept.',
+        skill: 'reading-comprehension',
+      },
+      {
+        id: 'q-th-2',
+        type: 'true_false',
+        promptAr: 'العبرة من القصة: الثبات والاجتهاد أقوى من الغرور.',
+        promptEn: 'The moral: steady effort beats arrogance.',
+        optionsAr: ['صح', 'خطأ'],
+        optionsEn: ['True', 'False'],
+        correctAnswer: 'صح',
+        explanationAr: 'صحيح! بلا تركيز، تفقد السرعة قيمتها.',
+        explanationEn: 'Correct! Without focus, speed alone does not win.',
+        skill: 'values',
+      },
+    ],
+  },
+  {
+    id: 'quiz-crow-pitcher',
+    titleAr: 'اختبار الغراب الذكي',
+    titleEn: 'The Clever Crow Quiz',
+    storyId: 'story-crow-pitcher',
+    ageGroup: '7-9',
+    difficulty: 'medium',
+    rewardPoints: 30,
+    createdAt: Date.now() - 70000,
+    questions: [
+      {
+        id: 'q-cp-1',
+        type: 'mcq',
+        promptAr: 'كيف رفع الغراب مستوى الماء في الجرة؟',
+        promptEn: 'How did the crow raise the water level in the jar?',
+        optionsAr: ['🪨 رمى حصى صغيرة داخلها', '💨 نفخ فيها بكل قوته', '🍞 ألقى فيها قطعة خبز'],
+        optionsEn: ['🪨 He dropped small pebbles in', '💨 He blew into it hard', '🍞 He dropped bread inside'],
+        correctAnswer: '🪨 رمى حصى صغيرة داخلها',
+        explanationAr: 'ممتاز! الحصى تزيح الماء فيرتفع تدريجيًا حتى يقترب من الفم.',
+        explanationEn: 'Excellent! Pebbles displace the water, so it rises bit by bit.',
+        skill: 'science',
+      },
+      {
+        id: 'q-cp-2',
+        type: 'true_false',
+        promptAr: 'الذكاء والصبر قد يحلان مشكلة تعجز عنها القوة.',
+        promptEn: 'Cleverness and patience can solve what strength cannot.',
+        optionsAr: ['صح', 'خطأ'],
+        optionsEn: ['True', 'False'],
+        correctAnswer: 'صح',
+        explanationAr: 'صحيح! فكرة بسيطة أنقذت حياة الغراب.',
+        explanationEn: 'Correct! One simple idea saved the crow.',
+        skill: 'critical-thinking',
+      },
+    ],
+  },
+  {
+    id: 'quiz-boy-wolf',
+    titleAr: 'اختبار الراعي الصغير',
+    titleEn: 'The Shepherd Boy Quiz',
+    storyId: 'story-boy-wolf',
+    ageGroup: '7-9',
+    difficulty: 'medium',
+    rewardPoints: 30,
+    createdAt: Date.now() - 50000,
+    questions: [
+      {
+        id: 'q-bw-1',
+        type: 'mcq',
+        promptAr: 'لماذا لم يأتي أهل القرية لمساعدة الصبي عندما جاء الذئب الحقيقي؟',
+        promptEn: 'Why did the villagers not help when the real wolf came?',
+        optionsAr: ['😡 لأنه كذب عليهم من قبل', '😴 لأنهم كانوا نائمين', '🌧️ لأن الجو كان ممطرًا'],
+        optionsEn: ['😡 Because he had lied before', '😴 Because they were asleep', '🌧️ Because it was raining'],
+        correctAnswer: '😡 لأنه كذب عليهم من قبل',
+        explanationAr: 'أحسنت! فقد الكذب ثقة الناس به حتى حين قال الحقيقة.',
+        explanationEn: 'Great job! Lying made people stop trusting him, even when he told the truth.',
+        skill: 'values',
+      },
+      {
+        id: 'q-bw-2',
+        type: 'true_false',
+        promptAr: 'الصدق أساس ثقة الناس بنا.',
+        promptEn: 'Honesty is the foundation of people\'s trust.',
+        optionsAr: ['صح', 'خطأ'],
+        optionsEn: ['True', 'False'],
+        correctAnswer: 'صح',
+        explanationAr: 'صحيح! من صادق مع الناس صدق الله معه.',
+        explanationEn: 'Correct! Honest people earn lasting trust.',
+        skill: 'values',
+      },
+    ],
+  },
 ];
 
 export async function ensureSeeded(): Promise<void> {
@@ -303,9 +474,13 @@ export async function ensureSeeded(): Promise<void> {
   if (storyCount === 0) {
     await db.stories.bulkAdd(INITIAL_STORIES);
   } else {
+    // Upgrade path: add stories that do not exist yet (existing user data preserved,
+    // stories the user archived/deleted stay untouched).
     for (const s of INITIAL_STORIES) {
       const existing = await db.stories.get(s.id);
-      if (existing && !existing.coverImage && s.coverImage) {
+      if (!existing) {
+        await db.stories.add(s);
+      } else if (!existing.coverImage && s.coverImage) {
         await db.stories.update(s.id, { coverImage: s.coverImage });
       }
     }
@@ -318,6 +493,14 @@ export async function ensureSeeded(): Promise<void> {
   const quizCount = await db.quizzes.count();
   if (quizCount === 0) {
     await db.quizzes.bulkAdd(INITIAL_QUIZZES);
+  } else {
+    // Upgrade path for quizzes added in later releases.
+    for (const q of INITIAL_QUIZZES) {
+      const existing = await db.quizzes.get(q.id);
+      if (!existing) {
+        await db.quizzes.add(q);
+      }
+    }
   }
 }
 

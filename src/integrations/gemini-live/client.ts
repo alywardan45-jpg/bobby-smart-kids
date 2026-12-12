@@ -127,7 +127,7 @@ export class GeminiLiveClient {
     this.lastConfig = config;
 
     if (!config.ephemeralToken && !config.apiKey?.trim()) {
-      this.callbacks.onError('يرجى تشغيل وسيط الرموز الخلفي أو إدخال مفتاح Gemini API');
+      this.callbacks.onError('تعذر الاتصال بخادم بوبي الآمن. اطلب من ولي الأمر تشغيل الخادم أو إضافة المفتاح من لوحة ولي الأمر.');
       this.callbacks.onStatus('error');
       return;
     }

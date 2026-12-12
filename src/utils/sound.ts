@@ -1,6 +1,30 @@
 // Pure Web Audio API offline sound effects (no external audio files required)
 let audioCtx: AudioContext | null = null;
 
+const SOUND_MUTE_KEY = 'bobby-sound-muted';
+
+function isSoundMuted(): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(SOUND_MUTE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function getSoundMuted(): boolean {
+  return isSoundMuted();
+}
+
+export function setSoundMuted(muted: boolean): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(SOUND_MUTE_KEY, muted ? '1' : '0');
+    }
+  } catch {
+    // storage may be unavailable; mute only for this session
+  }
+}
+
 function getCtx(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -13,6 +37,7 @@ function getCtx(): AudioContext | null {
 }
 
 export function playTone(freq: number, duration = 0.12, type: OscillatorType = 'sine', volume = 0.08): void {
+  if (isSoundMuted()) return;
   try {
     const ctx = getCtx();
     if (!ctx) return;
@@ -44,4 +69,9 @@ export function playErrorSound(): void {
 
 export function playClickSound(): void {
   playTone(620, 0.05, 'sine', 0.04);
+}
+
+export function playPageTurnSound(): void {
+  playTone(440, 0.06, 'sine', 0.05);
+  setTimeout(() => playTone(560, 0.05, 'sine', 0.04), 60);
 }

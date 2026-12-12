@@ -4,7 +4,7 @@ import PwaInstallBanner from '../components/common/PwaInstallBanner';
 import { overrideScreenTimeForToday, tickLearningSession } from '../engines/screen-time';
 import { verifyPin } from '../security/pin';
 import { useAppStore, type AppRoute } from '../store/useAppStore';
-import { playClickSound } from '../utils/sound';
+import { getSoundMuted, playClickSound, setSoundMuted } from '../utils/sound';
 import DashboardView from '../features/dashboard/DashboardView';
 import LibraryView from '../features/library/LibraryView';
 import StoriesView from '../features/stories/StoriesView';
@@ -16,23 +16,28 @@ import ParentDashboardView from '../features/parent/ParentDashboardView';
 import ContentManagerView from '../features/content-manager/ContentManagerView';
 
 function AppShell() {
-  const { ready, storageError, route, lang, activeChild, parentSettings, setRoute, setLang, init } = useAppStore();
+  const { ready, storageError, route, lang, activeChild, parentSettings, setRoute, setLang, init, setGeminiApiKey } = useAppStore();
   const ar = lang === 'ar';
   const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
   const [screenTimeLocked, setScreenTimeLocked] = useState(false);
   const [unlockPin, setUnlockPin] = useState('');
+  const [soundOn, setSoundOn] = useState(() => !getSoundMuted());
 
   useEffect(() => {
     void init();
     const on = () => setIsOnline(true);
     const off = () => setIsOnline(false);
+    // defensive: never leave the parent fallback key in memory after the page goes away
+    const onHide = () => setGeminiApiKey('');
     window.addEventListener('online', on);
     window.addEventListener('offline', off);
+    window.addEventListener('pagehide', onHide);
     return () => {
       window.removeEventListener('online', on);
       window.removeEventListener('offline', off);
+      window.removeEventListener('pagehide', onHide);
     };
-  }, [init]);
+  }, [init, setGeminiApiKey]);
 
   // Screen-time session tracking (ticks every 15s while child uses the app)
   useEffect(() => {
@@ -132,7 +137,7 @@ function AppShell() {
             <span>{ar ? 'مكتبة بوبي الذكية' : 'Bobby Smart Kids'}</span>
           </button>
 
-          <nav className="flex flex-wrap items-center gap-1.5" aria-label="Main navigation">
+          <nav className="nav-scroll flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible" aria-label="Main navigation">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -141,7 +146,7 @@ function AppShell() {
                   playClickSound();
                   setRoute(item.id);
                 }}
-                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`min-h-[40px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   route === item.id ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-700 hover:bg-orange-50'
                 }`}
               >
@@ -159,6 +164,19 @@ function AppShell() {
             <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
               {isOnline ? (ar ? 'متصل' : 'Online') : ar ? 'أوفلاين' : 'Offline'}
             </span>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !soundOn;
+                setSoundOn(next);
+                setSoundMuted(!next);
+                if (next) playClickSound();
+              }}
+              title={ar ? (soundOn ? 'كتم الأصوات' : 'تشغيل الأصوات') : soundOn ? 'Mute sounds' : 'Unmute sounds'}
+              className="rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            >
+              {soundOn ? '🔊' : '🔇'}
+            </button>
             <button
               type="button"
               onClick={() => setLang(ar ? 'en' : 'ar')}

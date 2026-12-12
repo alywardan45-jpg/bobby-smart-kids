@@ -1,9 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { db } from '../../database/db';
 import { awardPointsAndCheckAchievements } from '../../engines/rewards';
+import { Narrator } from '../../utils/narrator';
 import { useAppStore } from '../../store/useAppStore';
-import { playClickSound, playSuccessChime } from '../../utils/sound';
+import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
 import type { Story } from '../../types/models';
+
+interface FlatPage {
+  chIdx: number;
+  pgIdx: number;
+  text: string;
+}
+
+interface WordToken {
+  text: string;
+  start: number;
+  end: number;
+}
+
+function tokenize(text: string): WordToken[] {
+  const out: WordToken[] = [];
+  const re = /\S+/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    out.push({ text: m[0], start: m.index, end: m.index + m[0].length });
+  }
+  return out;
+}
 
 export default function StoriesView() {
   const { lang, activeChild, selectedStoryId, refreshChild, openQuiz } = useAppStore();
@@ -13,13 +36,21 @@ export default function StoriesView() {
   const [chapterIdx, setChapterIdx] = useState(0);
   const [pageIdx, setPageIdx] = useState(0);
   const [fontSize, setFontSize] = useState(19);
-  const [lineHeight, setLineHeight] = useState(1.8);
+  const [lineHeight, setLineHeight] = useState(1.9);
   const [favorite, setFavorite] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [volume, setVolume] = useState(0.8);
+  const [volume, setVolume] = useState(0.9);
   const [completedMsg, setCompletedMsg] = useState('');
+  const [celebrate, setCelebrate] = useState(false);
+  const [narrState, setNarrState] = useState<'idle' | 'playing' | 'paused' | 'unsupported'>('idle');
+  const [activeChar, setActiveChar] = useState(-1);
+  const ttsSupported = useMemo(() => Narrator.isSupported(), []);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const narratorRef = useRef<Narrator | null>(null);
+  const lastModeRef = useRef<'page' | 'all'>('page');
+  const completedRef = useRef(false);
 
+  // ---- load stories & restore progress ----
   useEffect(() => {
     db.stories.toArray().then(async (list) => {
       const visible = list.filter((s) => !s.archived);
@@ -27,36 +58,46 @@ export default function StoriesView() {
       const found = selectedStoryId ? visible.find((s) => s.id === selectedStoryId) : visible[0];
       if (found) {
         setActiveStory(found);
+        setChapterIdx(0);
+        setPageIdx(0);
+        completedRef.current = false;
+        setCompletedMsg('');
+        setCelebrate(false);
         if (activeChild) {
           const prog = await db.readingProgress.get(`${activeChild.id}_story_${found.id}`);
           if (prog) {
             setChapterIdx(Math.min(prog.currentChapterIndex, Math.max(0, found.chapters.length - 1)));
             setPageIdx(prog.currentPageIndex);
             setFavorite(prog.favorite);
+            completedRef.current = prog.completed;
           }
         }
       }
     });
   }, [selectedStoryId, activeChild]);
 
-  const stopAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  };
+  const currentChapter = activeStory?.chapters[chapterIdx];
+  const currentPage = currentChapter?.pages[pageIdx];
 
-  useEffect(() => () => stopAudio(), []);
+  const flatPages: FlatPage[] = useMemo(() => {
+    if (!activeStory) return [];
+    const out: FlatPage[] = [];
+    activeStory.chapters.forEach((ch, ci) => {
+      ch.pages.forEach((pg, pi) => {
+        out.push({ chIdx: ci, pgIdx: pi, text: ar ? pg.textAr : pg.textEn });
+      });
+    });
+    return out;
+  }, [activeStory, ar]);
 
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
-      audioRef.current.volume = volume;
-    }
-  }, [speed, volume]);
+  const currentFlatIdx = useMemo(() => {
+    return Math.max(
+      0,
+      flatPages.findIndex((p) => p.chIdx === chapterIdx && p.pgIdx === pageIdx),
+    );
+  }, [flatPages, chapterIdx, pageIdx]);
+
+  const words = useMemo(() => tokenize(currentPage ? (ar ? currentPage.textAr : currentPage.textEn) : ''), [currentPage, ar]);
 
   const savePosition = async (story: Story, ch: number, pg: number, fav = favorite) => {
     if (!activeChild) return;
@@ -75,34 +116,43 @@ export default function StoriesView() {
     });
   };
 
-  const currentChapter = activeStory?.chapters[chapterIdx];
-  const currentPage = currentChapter?.pages[pageIdx];
-
-  const playAudio = () => {
-    if (!currentPage) return;
-    stopAudio();
-    if (currentPage.audioUrl && audioRef.current) {
-      audioRef.current.src = currentPage.audioUrl;
-      audioRef.current.playbackRate = speed;
-      audioRef.current.volume = volume;
-      audioRef.current.play().catch(() => undefined);
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const text = ar ? currentPage.textAr : currentPage.textEn;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = ar ? 'ar-SA' : 'en-US';
-      utter.rate = speed;
-      utter.volume = volume;
-      window.speechSynthesis.speak(utter);
+  // ---- audio fallback (only used when speech synthesis is unavailable) ----
+  const stopAudioEl = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
   };
 
-  const toggleFavorite = async () => {
-    if (!activeStory) return;
-    const next = !favorite;
-    setFavorite(next);
-    await savePosition(activeStory, chapterIdx, pageIdx, next);
+  const stopNarration = () => {
+    narratorRef.current?.stop();
+    stopAudioEl();
+    setActiveChar(-1);
   };
+
+  // full stop on unmount — never leave TTS running in the background
+  useEffect(() => {
+    return () => {
+      narratorRef.current?.stop();
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      stopAudioEl();
+    };
+  }, []);
+
+  useEffect(() => {
+    narratorRef.current?.setRate(speed);
+  }, [speed]);
+
+  useEffect(() => {
+    narratorRef.current?.setVolume(volume);
+  }, [volume]);
+
+  // keep narration volume in sync with the wav fallback too
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
 
   const handleCompleteStory = async () => {
     if (!activeStory || !activeChild) return;
@@ -124,12 +174,125 @@ export default function StoriesView() {
       await refreshChild();
     }
     playSuccessChime();
-    setCompletedMsg(ar ? `أحسنت! حصلت على ${activeStory.rewardPoints} نقطة 🎉` : `Great job! You earned ${activeStory.rewardPoints} points 🎉`);
+    setCelebrate(true);
+    setCompletedMsg(
+      ar ? `أحسنت! حصلت على ${activeStory.rewardPoints} نقطة 🎉` : `Great job! You earned ${activeStory.rewardPoints} points 🎉`,
+    );
+    setTimeout(() => setCelebrate(false), 2600);
   };
+
+  // keep latest completion handler available to narrator callbacks without stale closures
+  const completeRef = useRef(handleCompleteStory);
+  completeRef.current = handleCompleteStory;
+
+  // fresh read-model for narrator callbacks (avoids stale closure over flatPages/activeStory)
+  const liveRef = useRef({ flatPages, activeStory });
+  liveRef.current = { flatPages, activeStory };
+
+  const ensureNarrator = () => {
+    if (!narratorRef.current) {
+      narratorRef.current = new Narrator({
+        onPageChange: (flatIdx) => {
+          const { flatPages: pages, activeStory: story } = liveRef.current;
+          const target = pages[flatIdx];
+          if (target && story) {
+            setChapterIdx(target.chIdx);
+            setPageIdx(target.pgIdx);
+            setActiveChar(-1);
+            void savePosition(story, target.chIdx, target.pgIdx);
+          }
+        },
+        onWord: (_pageIdx, charStart) => setActiveChar(charStart),
+        onState: (s) => setNarrState(s),
+        onFinish: () => {
+          setActiveChar(-1);
+          if (lastModeRef.current === 'all' && !completedRef.current) {
+            completedRef.current = true;
+            void completeRef.current();
+          }
+        },
+      });
+    }
+    return narratorRef.current;
+  };
+
+  const playPage = () => {
+    if (!currentPage) return;
+    playClickSound();
+    if (!ttsSupported) {
+      // legacy wav fallback only
+      stopAudioEl();
+      if (currentPage.audioUrl && audioRef.current) {
+        audioRef.current.src = currentPage.audioUrl;
+        audioRef.current.play().catch(() => undefined);
+      }
+      return;
+    }
+    const narrator = ensureNarrator();
+    narrator.setRate(speed);
+    narrator.setVolume(volume);
+    narrator.setLang(ar ? 'ar' : 'en');
+    lastModeRef.current = 'page';
+    narrator.play(flatPages, currentFlatIdx, 'page');
+  };
+
+  const playWholeStory = () => {
+    if (!activeStory || flatPages.length === 0) return;
+    playClickSound();
+    if (!ttsSupported) {
+      playPage();
+      return;
+    }
+    const narrator = ensureNarrator();
+    narrator.setRate(speed);
+    narrator.setVolume(volume);
+    narrator.setLang(ar ? 'ar' : 'en');
+    lastModeRef.current = 'all';
+    narrator.play(flatPages, currentFlatIdx, 'all');
+  };
+
+  const togglePause = () => {
+    const narrator = narratorRef.current;
+    if (!narrator) return;
+    narrator.togglePause();
+  };
+
+  const goToPage = (nextCh: number, nextPg: number) => {
+    if (!activeStory) return;
+    stopNarration();
+    playPageTurnSound();
+    setChapterIdx(nextCh);
+    setPageIdx(nextPg);
+    void savePosition(activeStory, nextCh, nextPg);
+  };
+
+  const goPrev = () => {
+    if (!currentChapter) return;
+    if (pageIdx > 0) goToPage(chapterIdx, pageIdx - 1);
+    else if (chapterIdx > 0) goToPage(chapterIdx - 1, 0);
+  };
+
+  const goNext = () => {
+    if (!currentChapter || !activeStory) return;
+    if (pageIdx < currentChapter.pages.length - 1) goToPage(chapterIdx, pageIdx + 1);
+    else if (chapterIdx < activeStory.chapters.length - 1) goToPage(chapterIdx + 1, 0);
+  };
+
+  const toggleFavorite = async () => {
+    if (!activeStory) return;
+    const next = !favorite;
+    setFavorite(next);
+    await savePosition(activeStory, chapterIdx, pageIdx, next);
+  };
+
+  const activeWordIdx = activeChar >= 0 ? words.findIndex((w) => activeChar >= w.start && activeChar < w.end) : -1;
+  const totalPageCount = flatPages.length || 1;
 
   return (
     <div className="space-y-6">
       <audio ref={audioRef} className="hidden" />
+
+      {/* story picker */}
       <div className="flex flex-wrap gap-2">
         {stories.map((s) => (
           <button
@@ -137,14 +300,17 @@ export default function StoriesView() {
             type="button"
             onClick={() => {
               playClickSound();
-              stopAudio();
+              stopNarration();
               setActiveStory(s);
               setChapterIdx(0);
               setPageIdx(0);
               setCompletedMsg('');
+              setCelebrate(false);
+              setFavorite(false);
+              completedRef.current = false;
             }}
             className={`rounded-2xl px-4 py-2 text-sm font-bold transition ${
-              activeStory?.id === s.id ? 'bg-orange-500 text-white shadow' : 'bg-white text-slate-700 hover:bg-orange-50'
+              activeStory?.id === s.id ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-700 hover:bg-orange-50'
             }`}
           >
             {s.coverEmoji} {ar ? s.titleAr : s.titleEn}
@@ -153,32 +319,58 @@ export default function StoriesView() {
       </div>
 
       {activeStory && currentChapter && currentPage && (
-        <div className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm">
-          {activeStory.coverImage && (
-            <div className="h-52 w-full overflow-hidden bg-amber-50 sm:h-64">
-              <img
-                src={activeStory.coverImage}
-                alt={ar ? activeStory.titleAr : activeStory.titleEn}
-                className="h-full w-full object-cover"
-              />
+        <div className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-md animate-fade-up">
+          {/* cover hero */}
+          <div className="relative h-52 w-full overflow-hidden sm:h-64">
+            {activeStory.coverImage ? (
+              <img src={activeStory.coverImage} alt={ar ? activeStory.titleAr : activeStory.titleEn} className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-100 to-sky-100 text-7xl">
+                {activeStory.coverEmoji}
+              </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+            <div className="absolute bottom-0 w-full p-5 text-white">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span className="rounded-full bg-white/25 px-2.5 py-0.5 backdrop-blur">{activeStory.category}</span>
+                <span className="rounded-full bg-white/25 px-2.5 py-0.5 backdrop-blur">👶 {activeStory.ageGroup}</span>
+                {activeStory.tags.slice(0, 2).map((t) => (
+                  <span key={t} className="rounded-full bg-white/25 px-2.5 py-0.5 backdrop-blur">
+                    #{t}
+                  </span>
+                ))}
+              </div>
+              <h2 className="mt-1 text-2xl font-black drop-shadow sm:text-3xl">
+                {activeStory.coverEmoji} {ar ? activeStory.titleAr : activeStory.titleEn}
+              </h2>
             </div>
-          )}
+          </div>
 
-          <div className="p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          {/* reading progress */}
+          <div className="h-1.5 w-full bg-orange-50">
+            <div
+              className="h-full rounded-e-full bg-gradient-to-r from-orange-400 to-amber-400 transition-all duration-500"
+              style={{ width: `${((currentFlatIdx + 1) / totalPageCount) * 100}%` }}
+            />
+          </div>
+
+          <div className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-900">
-                  {activeStory.coverEmoji} {ar ? activeStory.titleAr : activeStory.titleEn}
-                </h2>
-                <p className="text-sm font-semibold text-purple-600">
+                <p className="text-sm font-extrabold text-purple-600">
                   {ar ? currentChapter.titleAr : currentChapter.titleEn} ({chapterIdx + 1}/{activeStory.chapters.length})
+                </p>
+                <p className="text-xs text-slate-500">
+                  {ar ? `صفحة ${currentFlatIdx + 1} من ${totalPageCount}` : `Page ${currentFlatIdx + 1} of ${totalPageCount}`}
+                  {narrState === 'playing' && (ar ? ' — جاري السرد 🔊' : ' — narrating 🔊')}
+                  {narrState === 'paused' && (ar ? ' — متوقف مؤقتًا ⏸' : ' — paused ⏸')}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={toggleFavorite}
-                  className={`rounded-xl px-3 py-1.5 text-sm font-bold ${favorite ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 text-slate-600'}`}
+                  className={`rounded-xl px-3 py-1.5 text-sm font-bold transition hover:scale-105 ${favorite ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 text-slate-600'}`}
                 >
                   {favorite ? '❤️' : '🤍'}
                 </button>
@@ -190,21 +382,81 @@ export default function StoriesView() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLineHeight((lh) => (lh === 1.8 ? 2.2 : 1.8))}
+                  onClick={() => setLineHeight((lh) => (lh === 1.9 ? 2.3 : 1.9))}
                   className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold"
                 >
                   ↕️
                 </button>
-                <select
-                  value={speed}
-                  onChange={(e) => setSpeed(Number(e.target.value))}
-                  className="rounded-xl bg-slate-100 px-2 py-1.5 text-xs font-bold"
-                  aria-label="Speed"
-                >
-                  <option value={0.75}>0.75x</option>
-                  <option value={1}>1x</option>
-                  <option value={1.25}>1.25x</option>
-                </select>
+              </div>
+            </div>
+
+            {/* story text with karaoke highlight */}
+            <div className="relative my-5 overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50/80 to-orange-50/60 p-6 text-center shadow-inner sm:p-8">
+              {currentPage.illustrationEmoji && (
+                <div key={`${chapterIdx}-${pageIdx}`} className="mb-4 text-6xl animate-pop drop-shadow">
+                  {currentPage.illustrationEmoji}
+                </div>
+              )}
+              <p dir={ar ? 'rtl' : 'ltr'} style={{ fontSize, lineHeight }} className="text-slate-800">
+                {words.map((w, i) => (
+                  <span
+                    key={`${w.start}`}
+                    className={`transition-colors duration-150 ${
+                      i === activeWordIdx ? 'rounded-lg bg-amber-300/90 px-1 text-slate-900' : ''
+                    }`}
+                  >
+                    {w.text}{' '}
+                  </span>
+                ))}
+              </p>
+            </div>
+
+            {/* narration controls */}
+            <div className="mb-5 flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-slate-50 p-3">
+              <button
+                type="button"
+                onClick={playWholeStory}
+                disabled={narrState === 'playing' || narrState === 'paused'}
+                className="rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 px-5 py-2.5 text-sm font-extrabold text-white shadow transition hover:scale-105 disabled:opacity-40"
+              >
+                📖 {ar ? 'اقرأ لي القصة' : 'Read Whole Story'}
+              </button>
+              <button
+                type="button"
+                onClick={playPage}
+                disabled={narrState === 'playing' || narrState === 'paused'}
+                className="rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-purple-700 shadow-sm ring-1 ring-purple-200 transition hover:bg-purple-50 disabled:opacity-40"
+              >
+                🔊 {ar ? 'هذه الصفحة' : 'This Page'}
+              </button>
+              {narrState === 'playing' && (
+                <button type="button" onClick={togglePause} className="rounded-2xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-white shadow">
+                  ⏸ {ar ? 'إيقاف مؤقت' : 'Pause'}
+                </button>
+              )}
+              {narrState === 'paused' && (
+                <button type="button" onClick={togglePause} className="rounded-2xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-white shadow">
+                  ▶️ {ar ? 'استكمال' : 'Resume'}
+                </button>
+              )}
+              {(narrState === 'playing' || narrState === 'paused') && (
+                <button type="button" onClick={stopNarration} className="rounded-2xl bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700">
+                  ⏹️ {ar ? 'توقف' : 'Stop'}
+                </button>
+              )}
+              <select
+                value={speed}
+                onChange={(e) => setSpeed(Number(e.target.value))}
+                className="rounded-xl bg-white px-2 py-2 text-xs font-bold ring-1 ring-slate-200"
+                aria-label={ar ? 'السرعة' : 'Speed'}
+              >
+                <option value={0.75}>🐢 0.75x</option>
+                <option value={1}>🙂 1x</option>
+                <option value={1.25}>🐇 1.25x</option>
+                <option value={1.5}>🚀 1.5x</option>
+              </select>
+              <div className="flex items-center gap-1.5" title={ar ? 'مستوى الصوت' : 'Volume'}>
+                <span className="text-sm">{volume === 0 ? '🔇' : volume < 0.5 ? '🔉' : '🔊'}</span>
                 <input
                   type="range"
                   min={0}
@@ -212,91 +464,71 @@ export default function StoriesView() {
                   step={0.1}
                   value={volume}
                   onChange={(e) => setVolume(Number(e.target.value))}
-                  className="w-16"
-                  aria-label="Volume"
+                  className="w-20"
+                  aria-label={ar ? 'مستوى الصوت' : 'Volume'}
                 />
-                <button
-                  type="button"
-                  onClick={playAudio}
-                  className="rounded-xl bg-purple-600 px-4 py-1.5 text-sm font-bold text-white shadow-sm hover:bg-purple-700"
-                >
-                  🔊 {ar ? 'استمع' : 'Listen'}
-                </button>
-                <button
-                  type="button"
-                  onClick={stopAudio}
-                  className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700"
-                >
-                  ⏹️
-                </button>
               </div>
             </div>
 
-            <div className="my-6 rounded-2xl bg-amber-50/70 p-6 text-center">
-              {currentPage.illustrationEmoji && <div className="mb-4 text-5xl">{currentPage.illustrationEmoji}</div>}
-              <p style={{ fontSize, lineHeight }} className="text-slate-800">
-                {ar ? currentPage.textAr : currentPage.textEn}
-              </p>
-            </div>
-
-            {completedMsg && (
-              <div className="mb-4 rounded-2xl bg-emerald-50 p-3 text-center font-bold text-emerald-700">
-                {completedMsg}
+            {!ttsSupported && (
+              <div className="mb-4 rounded-2xl bg-amber-50 p-3 text-center text-xs font-bold text-amber-800">
+                {ar
+                  ? 'متصفحك لا يدعم السرد الصوتي — سيتم تشغيل المقاطع الصوتية المرفقة بدلًا منه.'
+                  : 'Your browser does not support speech narration — attached audio clips will play instead.'}
               </div>
             )}
 
+            {celebrate && (
+              <div className="pointer-events-none fixed inset-x-0 top-1/3 z-40 flex justify-center gap-3 text-4xl">
+                <span className="animate-float">🎉</span>
+                <span className="animate-float-delayed">⭐</span>
+                <span className="animate-float">🎊</span>
+              </div>
+            )}
+
+            {completedMsg && (
+              <div className="mb-4 rounded-2xl bg-emerald-50 p-3 text-center font-bold text-emerald-700">{completedMsg}</div>
+            )}
+
+            {/* navigation */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex gap-2">
                 <button
                   type="button"
                   disabled={chapterIdx === 0 && pageIdx === 0}
-                  onClick={() => {
-                    playClickSound();
-                    stopAudio();
-                    let nextCh = chapterIdx;
-                    let nextPg = pageIdx;
-                    if (pageIdx > 0) nextPg = pageIdx - 1;
-                    else if (chapterIdx > 0) {
-                      nextCh = chapterIdx - 1;
-                      nextPg = 0;
-                    }
-                    setChapterIdx(nextCh);
-                    setPageIdx(nextPg);
-                    void savePosition(activeStory, nextCh, nextPg);
-                  }}
-                  className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold disabled:opacity-40"
+                  onClick={goPrev}
+                  className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold transition hover:bg-slate-200 disabled:opacity-40"
                 >
-                  {ar ? 'السابق' : 'Previous'}
+                  {ar ? '← السابق' : '← Previous'}
                 </button>
                 <button
                   type="button"
                   disabled={chapterIdx === activeStory.chapters.length - 1 && pageIdx === currentChapter.pages.length - 1}
-                  onClick={() => {
-                    playClickSound();
-                    stopAudio();
-                    let nextCh = chapterIdx;
-                    let nextPg = pageIdx;
-                    if (pageIdx < currentChapter.pages.length - 1) nextPg = pageIdx + 1;
-                    else if (chapterIdx < activeStory.chapters.length - 1) {
-                      nextCh = chapterIdx + 1;
-                      nextPg = 0;
-                    }
-                    setChapterIdx(nextCh);
-                    setPageIdx(nextPg);
-                    void savePosition(activeStory, nextCh, nextPg);
-                  }}
-                  className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
+                  onClick={goNext}
+                  className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-600 disabled:opacity-40"
                 >
-                  {ar ? 'التالي' : 'Next'}
+                  {ar ? 'التالي →' : 'Next →'}
                 </button>
               </div>
 
               <div className="flex gap-2">
-                <button type="button" onClick={handleCompleteStory} className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-white">
+                <button
+                  type="button"
+                  onClick={handleCompleteStory}
+                  className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-600"
+                >
                   ✅ {ar ? 'أنهيت القصة' : 'Complete Story'}
                 </button>
                 {activeStory.quizId && (
-                  <button type="button" onClick={() => openQuiz(activeStory.quizId!)} className="rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playClickSound();
+                      stopNarration();
+                      openQuiz(activeStory.quizId!);
+                    }}
+                    className="rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-purple-700"
+                  >
                     ❓ {ar ? 'اختبار القصة' : 'Story Quiz'}
                   </button>
                 )}

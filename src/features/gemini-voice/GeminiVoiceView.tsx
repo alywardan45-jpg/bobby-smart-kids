@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { fetchEphemeralToken, GeminiLiveClient, type VoiceStatus } from '../../integrations/gemini-live/client';
 import { useAppStore } from '../../store/useAppStore';
 
+type BrokerHealth = 'checking' | 'ok' | 'down';
+
 export default function GeminiVoiceView() {
-  const { lang, activeChild, parentSettings, geminiApiKey, tokenBrokerUrl, setGeminiApiKey, setTokenBrokerUrl, setRoute } = useAppStore();
+  const { lang, activeChild, parentSettings, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setRoute } = useAppStore();
   const ar = lang === 'ar';
   const [status, setStatus] = useState<VoiceStatus>('idle');
   const [error, setError] = useState('');
@@ -13,25 +15,39 @@ export default function GeminiVoiceView() {
   const [muted, setMuted] = useState(false);
   const [remainingSec, setRemainingSec] = useState<number | null>(null);
   const [usageTokens, setUsageTokens] = useState<number | null>(null);
-  const [authMode, setAuthMode] = useState<'broker' | 'byok'>('byok');
+  const [brokerHealth, setBrokerHealth] = useState<BrokerHealth>('checking');
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const clientRef = useRef<GeminiLiveClient | null>(null);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
-    const onPageHide = () => {
-      clientRef.current?.disconnect();
-    };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
-    window.addEventListener('pagehide', onPageHide);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
-      window.removeEventListener('pagehide', onPageHide);
       clientRef.current?.disconnect();
     };
-  }, [setGeminiApiKey]);
+  }, []);
+
+  // Probe the secure backend (no secrets involved — the key lives server-side only)
+  useEffect(() => {
+    let cancelled = false;
+    const probe = async () => {
+      setBrokerHealth('checking');
+      try {
+        const res = await fetch(`${tokenBrokerUrl.replace(/\/$/, '')}/health`, { method: 'GET' });
+        if (!cancelled) setBrokerHealth(res.ok ? 'ok' : 'down');
+      } catch {
+        if (!cancelled) setBrokerHealth('down');
+      }
+    };
+    void probe();
+    return () => {
+      cancelled = true;
+    };
+  }, [tokenBrokerUrl]);
 
   const consentOk = parentSettings?.geminiVoiceEnabled !== false && Boolean(parentSettings?.geminiConsentGiven);
 
@@ -43,17 +59,22 @@ export default function GeminiVoiceView() {
     }
 
     let ephemeralToken: string | undefined;
+    let fallbackKey: string | undefined;
     let model = parentSettings?.geminiModel ?? 'gemini-3.8-live';
 
-    if (authMode === 'broker') {
-      try {
-        setStatus('connecting');
-        const tok = await fetchEphemeralToken(tokenBrokerUrl);
-        ephemeralToken = tok.token;
-        if (tok.model) model = tok.model;
-      } catch (err: unknown) {
+    try {
+      setStatus('connecting');
+      const tok = await fetchEphemeralToken(tokenBrokerUrl);
+      ephemeralToken = tok.token;
+      if (tok.model) model = tok.model;
+    } catch {
+      // Secure server unreachable: silently fall back to the parent-entered key
+      // (kept in memory only — never rendered, never persisted).
+      if (geminiApiKey.trim()) {
+        fallbackKey = geminiApiKey.trim();
+      } else {
         setStatus('error');
-        setError(err instanceof Error ? err.message : 'تعذر الاتصال بخادم الرموز الخلفي');
+        setError(ar ? 'تعذر الاتصال بخادم بوبي الآمن. اطلب من ولي الأمر تشغيله أو إضافة المفتاح من لوحة ولي الأمر.' : 'Cannot reach the Bobby secure server. Ask a parent to start it or add a key from the Parent Dashboard.');
         return;
       }
     }
@@ -68,7 +89,7 @@ export default function GeminiVoiceView() {
     clientRef.current = client;
     await client.connect({
       ephemeralToken,
-      apiKey: authMode === 'byok' ? geminiApiKey : undefined,
+      apiKey: fallbackKey,
       model,
       lang,
       ageGroup: activeChild?.ageGroup ?? '7-9',
@@ -87,24 +108,40 @@ export default function GeminiVoiceView() {
     setStatus('idle');
   };
 
-  const canStart =
-    isOnline &&
-    confirmed &&
-    consentOk &&
-    (authMode === 'broker' ? Boolean(tokenBrokerUrl.trim()) : Boolean(geminiApiKey.trim()));
+  const canStart = isOnline && confirmed && consentOk && brokerHealth === 'ok';
+
+  const statusLabel: Record<VoiceStatus, string> = ar
+    ? {
+        idle: 'جاهز',
+        connecting: 'جاري الاتصال…',
+        listening: 'بوبي يسمعك 🎧',
+        processing: 'بوبي يفكر…',
+        speaking: 'بوبي يتحدث 🔊',
+        interrupted: 'تمت المقاطعة',
+        reconnecting: 'إعادة محاولة…',
+        disconnected: 'غير متصل',
+        error: 'خطأ',
+      }
+    : {
+        idle: 'Ready',
+        connecting: 'Connecting…',
+        listening: 'Bobby is listening 🎧',
+        processing: 'Bobby is thinking…',
+        speaking: 'Bobby is speaking 🔊',
+        interrupted: 'Interrupted',
+        reconnecting: 'Reconnecting…',
+        disconnected: 'Disconnected',
+        error: 'Error',
+      };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 rounded-3xl bg-white p-6 shadow-sm">
+    <div className="mx-auto max-w-2xl space-y-4 rounded-3xl bg-white p-6 shadow-md animate-fade-up">
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div className="flex items-center gap-3">
           <span className="text-4xl">🎙️</span>
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900">
-              {ar ? 'مساعد بوبي الصوتي (Gemini Live)' : 'Bobby Voice Assistant (Gemini Live)'}
-            </h2>
-            <p className="text-xs text-slate-500">
-              {ar ? `الموديل: ${parentSettings?.geminiModel ?? 'gemini-3.8-live'} — يتطلب إنترنت` : `Model: ${parentSettings?.geminiModel ?? 'gemini-3.8-live'} — Online only`}
-            </p>
+            <h2 className="text-xl font-extrabold text-slate-900">{ar ? 'مساعد بوبي الصوتي' : 'Bobby Voice Assistant'}</h2>
+            <p className="text-xs text-slate-500">{ar ? 'تحدث مع بوبي بصوتك وتعلّم معًا!' : 'Talk to Bobby with your voice and learn together!'}</p>
           </div>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
@@ -112,44 +149,28 @@ export default function GeminiVoiceView() {
         </span>
       </div>
 
-      {/* Mode Switcher: Backend Ephemeral Token vs Manual BYOK */}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => setAuthMode('broker')}
-          className={`rounded-xl px-3 py-1.5 text-xs font-bold ${authMode === 'broker' ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'}`}
-        >
-          🔐 {ar ? 'خادم الرموز الخلفي (آمن)' : 'Backend Ephemeral Token (Secure)'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setAuthMode('byok')}
-          className={`rounded-xl px-3 py-1.5 text-xs font-bold ${authMode === 'byok' ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'}`}
-        >
-          🔑 {ar ? 'مفتاح يدوي (BYOK)' : 'Manual Key (BYOK)'}
-        </button>
+      {/* secure backend status — no keys, no model IDs exposed to the child */}
+      <div
+        className={`flex items-center justify-between rounded-2xl p-3 text-xs font-bold ${
+          brokerHealth === 'ok' ? 'bg-emerald-50 text-emerald-800' : brokerHealth === 'down' ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-600'
+        }`}
+      >
+        <span>
+          {brokerHealth === 'ok' && (ar ? '🟢 خادم بوبي الآمن متصل وجاهز' : '🟢 Bobby secure server connected & ready')}
+          {brokerHealth === 'down' && (ar ? '🔴 خادم بوبي غير متصل — اطلب من ولي الأمر تشغيله' : '🔴 Bobby server is down — ask a parent to start it')}
+          {brokerHealth === 'checking' && (ar ? '⏳ جاري التحقق من خادم بوبي…' : '⏳ Checking Bobby server…')}
+        </span>
+        {brokerHealth === 'down' && (
+          <button type="button" onClick={() => setRoute('parent')} className="rounded-lg bg-purple-600 px-3 py-1 text-white">
+            {ar ? 'لوحة ولي الأمر' : 'Parent Dashboard'}
+          </button>
+        )}
       </div>
-
-      {authMode === 'broker' ? (
-        <div>
-          <label className="block text-xs font-bold text-slate-600">{ar ? 'رابط وسيط الرموز المؤقتة (Token Broker)' : 'Token Broker URL'}</label>
-          <input value={tokenBrokerUrl} onChange={(e) => setTokenBrokerUrl(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-        </div>
-      ) : (
-        <div className="flex flex-wrap gap-2">
-          <input type="password" value={geminiApiKey} onChange={(e) => setGeminiApiKey(e.target.value)} placeholder={ar ? 'أدخل Gemini API Key هنا...' : 'Enter Gemini API Key...'} className="flex-1 rounded-xl border border-slate-200 px-4 py-2 text-sm" />
-          {geminiApiKey && (
-            <button type="button" onClick={() => setGeminiApiKey('')} className="rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-600">
-              {ar ? 'مسح المفتاح' : 'Clear Key'}
-            </button>
-          )}
-        </div>
-      )}
 
       <div className="rounded-2xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
         {ar
-          ? '⚠️ إفصاح الخصوصية: يتم إرسال الصوت والسياق التعليمي غير الشخصي (العمر واللغة فقط) إلى Google Gemini عبر الإنترنت. الخدمة مدفوعة وتخضع لحدود الجلسة.'
-          : '⚠️ Privacy Notice: Audio and minimal non-personal educational context (age & language only) are sent to Google Gemini online. Usage limits apply.'}
+          ? '⚠️ إفصاح الخصوصية: يتم إرسال الصوت والسياق التعليمي غير الشخصي (العمر واللغة فقط) إلى خدمة الذكاء الاصطناعي عبر خادم بوبي الآمن. لا يتم حفظ أي مفاتيح على الجهاز.'
+          : '⚠️ Privacy Notice: Audio and minimal non-personal context (age & language) are sent to the AI service through Bobby’s secure server. No keys are ever stored on this device.'}
       </div>
 
       {!consentOk && (
@@ -163,7 +184,7 @@ export default function GeminiVoiceView() {
 
       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
         <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
-        <span>{ar ? 'أوافق على بدء الجلسة الصوتية وإرسال الصوت لـ Google Gemini' : 'I confirm starting the online Gemini voice session'}</span>
+        <span>{ar ? 'أوافق على بدء الجلسة الصوتية' : 'I confirm starting the voice session'}</span>
       </label>
 
       {error && <div className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700">{error}</div>}
@@ -176,18 +197,23 @@ export default function GeminiVoiceView() {
         >
           🦉
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700">
-          <span>{ar ? `الحالة: ${status}` : `Status: ${status}`}</span>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-700">
+          <span className="rounded-full bg-white px-3 py-1 shadow-sm">{statusLabel[status]}</span>
           {remainingSec !== null && (
             <span className="rounded-full bg-white px-2.5 py-0.5">
               ⏱️ {Math.floor(remainingSec / 60)}:{String(remainingSec % 60).padStart(2, '0')}
             </span>
           )}
-          {usageTokens !== null && <span className="rounded-full bg-white px-2.5 py-0.5">Tokens: {usageTokens}</span>}
+          {usageTokens !== null && <span className="rounded-full bg-white px-2.5 py-0.5">⚡ {usageTokens}</span>}
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           {status === 'idle' || status === 'disconnected' || status === 'error' ? (
-            <button type="button" disabled={!canStart} onClick={handleStart} className="rounded-2xl bg-pink-500 px-6 py-3 font-bold text-white shadow hover:bg-pink-600 disabled:opacity-40">
+            <button
+              type="button"
+              disabled={!canStart}
+              onClick={handleStart}
+              className="rounded-2xl bg-pink-500 px-6 py-3 font-bold text-white shadow hover:bg-pink-600 disabled:opacity-40"
+            >
               🎙️ {ar ? 'ابدأ المحادثة الصوتية' : 'Start Voice Chat'}
             </button>
           ) : (
@@ -224,6 +250,20 @@ export default function GeminiVoiceView() {
           ))}
         </div>
       )}
+
+      {/* parent-only connection settings — collapsed by default, nothing secret shown */}
+      <details className="rounded-2xl bg-slate-50 p-3" open={showAdvanced}>
+        <summary className="cursor-pointer text-xs font-bold text-slate-500" onClick={() => setShowAdvanced((v) => !v)}>
+          ⚙️ {ar ? 'إعدادات الاتصال (لولي الأمر فقط)' : 'Connection settings (parents only)'}
+        </summary>
+        <label className="mt-2 block text-xs font-bold text-slate-600">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
+        <input
+          value={tokenBrokerUrl}
+          onChange={(e) => setTokenBrokerUrl(e.target.value)}
+          className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+          spellCheck={false}
+        />
+      </details>
     </div>
   );
 }

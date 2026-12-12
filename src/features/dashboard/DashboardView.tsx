@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { db } from '../../database/db';
 import { useAppStore } from '../../store/useAppStore';
 import { playClickSound } from '../../utils/sound';
@@ -19,16 +19,28 @@ export default function DashboardView() {
     }
   }, [activeChild]);
 
+  // Story of the Day — deterministic per calendar day so all siblings see the same pick
+  const storyOfTheDay = useMemo(() => {
+    if (stories.length === 0) return null;
+    const dayIndex = Math.floor(Date.now() / 86_400_000);
+    return stories[dayIndex % stories.length];
+  }, [stories]);
+
+  const restStories = stories.filter((s) => s.id !== storyOfTheDay?.id).slice(0, 3);
+
   return (
     <div className="space-y-6">
       {/* Hero Banner matching visual showcase */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-amber-200 via-amber-100 to-sky-200 p-6 shadow-md sm:p-8">
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/40 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 right-1/3 h-44 w-44 rounded-full bg-sky-300/30 blur-2xl" />
+        <div className="pointer-events-none absolute right-6 top-6 h-16 w-16 rounded-full bg-orange-300/40 blur-xl" />
+        <div className="relative flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-4">
             <img
               src="./assets/icons/bobby-owl.svg"
               alt="Bobby"
-              className="h-20 w-20 shrink-0 rounded-2xl bg-white p-1.5 shadow-md"
+              className="h-20 w-20 shrink-0 rounded-2xl bg-white p-1.5 shadow-md animate-float"
             />
             <div>
               <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">
@@ -68,10 +80,59 @@ export default function DashboardView() {
         </div>
       </section>
 
-      {/* 4 Vibrant Quick-Action Cards */}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {/* Story of the Day */}
+      {storyOfTheDay && (
+        <section>
+          <div className="mb-3 flex items-center gap-2">
+            <h3 className="text-lg font-extrabold text-slate-800">🌟 {ar ? 'قصة اليوم' : 'Story of the Day'}</h3>
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
+              {ar ? 'مختارة لكل الأبطال اليوم' : 'picked for every hero today'}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              openStory(storyOfTheDay.id);
+            }}
+            className="group relative flex w-full flex-col items-stretch overflow-hidden rounded-3xl bg-white text-start shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row"
+          >
+            <div className="h-44 w-full overflow-hidden bg-amber-50 sm:h-auto sm:w-72">
+              {storyOfTheDay.coverImage ? (
+                <img
+                  src={storyOfTheDay.coverImage}
+                  alt={ar ? storyOfTheDay.titleAr : storyOfTheDay.titleEn}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-100 to-sky-100 text-6xl">
+                  {storyOfTheDay.coverEmoji}
+                </div>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col justify-center gap-2 p-5">
+              <h4 className="text-xl font-black text-slate-900">
+                {storyOfTheDay.coverEmoji} {ar ? storyOfTheDay.titleAr : storyOfTheDay.titleEn}
+              </h4>
+              <p className="text-sm text-slate-600">{ar ? storyOfTheDay.descriptionAr : storyOfTheDay.descriptionEn}</p>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-purple-700">{storyOfTheDay.category}</span>
+                <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-sky-700">👶 {storyOfTheDay.ageGroup}</span>
+                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-700">⭐ {storyOfTheDay.rewardPoints}</span>
+              </div>
+              <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-1.5 text-xs font-extrabold text-white shadow">
+                {ar ? '🎧 اقرأ واستمع الآن' : '🎧 Read & Listen Now'}
+              </span>
+            </div>
+          </button>
+        </section>
+      )}
+
+      {/* 5 Vibrant Quick-Action Cards */}
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { route: 'stories' as const, icon: '📖', label: ar ? 'القصص' : 'Stories', bg: 'from-orange-500 to-amber-500' },
+          { route: 'library' as const, icon: '📚', label: ar ? 'المكتبة' : 'Library', bg: 'from-teal-500 to-emerald-600' },
           { route: 'games' as const, icon: '🎮', label: ar ? 'الألعاب' : 'Games', bg: 'from-sky-500 to-blue-600' },
           { route: 'quizzes' as const, icon: '❓', label: ar ? 'الاختبارات' : 'Quizzes', bg: 'from-emerald-400 to-teal-600' },
           { route: 'voice' as const, icon: '🎙️', label: ar ? 'المساعد الصوتي' : 'Voice AI', bg: 'from-purple-600 to-pink-500' },
@@ -104,7 +165,7 @@ export default function DashboardView() {
           </button>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
-          {stories.slice(0, 3).map((s) => (
+          {restStories.map((s) => (
             <button
               key={s.id}
               type="button"
@@ -123,7 +184,7 @@ export default function DashboardView() {
                   />
                 </div>
               ) : (
-                <div className="flex h-40 w-full items-center justify-center bg-amber-50 text-5xl">{s.coverEmoji}</div>
+                <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-amber-50 to-sky-50 text-5xl">{s.coverEmoji}</div>
               )}
               <div className="p-4">
                 <div className="flex items-center justify-between gap-2">
