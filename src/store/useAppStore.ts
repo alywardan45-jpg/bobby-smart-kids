@@ -1,3 +1,4 @@
+import { BUILTIN_GEMINI_API_KEY } from '../config/gemini';
 import { create } from 'zustand';
 import { db } from '../database/db';
 import { ensureSeeded } from '../database/seed';
@@ -46,7 +47,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   lang: 'ar',
   activeChild: null,
   parentSettings: null,
-  geminiApiKey: '',
+  geminiApiKey: BUILTIN_GEMINI_API_KEY,
   tokenBrokerUrl: DEFAULT_TOKEN_BROKER_URL,
   selectedStoryId: null,
   selectedQuizId: null,

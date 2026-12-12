@@ -13,14 +13,13 @@ export default function GeminiVoiceView() {
   const [muted, setMuted] = useState(false);
   const [remainingSec, setRemainingSec] = useState<number | null>(null);
   const [usageTokens, setUsageTokens] = useState<number | null>(null);
-  const [authMode, setAuthMode] = useState<'broker' | 'byok'>('broker');
+  const [authMode, setAuthMode] = useState<'broker' | 'byok'>('byok');
   const clientRef = useRef<GeminiLiveClient | null>(null);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
     const onPageHide = () => {
-      setGeminiApiKey('');
       clientRef.current?.disconnect();
     };
     window.addEventListener('online', onOnline);
@@ -85,7 +84,6 @@ export default function GeminiVoiceView() {
     clientRef.current?.disconnect();
     clientRef.current = null;
     setRemainingSec(null);
-    if (authMode === 'byok') setGeminiApiKey('');
     setStatus('idle');
   };
 
