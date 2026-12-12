@@ -108,7 +108,8 @@ export default function GeminiVoiceView() {
     setStatus('idle');
   };
 
-  const canStart = isOnline && confirmed && consentOk && brokerHealth === 'ok';
+  const hasFallbackKey = Boolean(geminiApiKey.trim());
+  const canStart = isOnline && confirmed && consentOk && (brokerHealth === 'ok' || hasFallbackKey);
 
   const statusLabel: Record<VoiceStatus, string> = ar
     ? {
@@ -152,15 +153,22 @@ export default function GeminiVoiceView() {
       {/* secure backend status — no keys, no model IDs exposed to the child */}
       <div
         className={`flex items-center justify-between rounded-2xl p-3 text-xs font-bold ${
-          brokerHealth === 'ok' ? 'bg-emerald-50 text-emerald-800' : brokerHealth === 'down' ? 'bg-rose-50 text-rose-700' : 'bg-slate-50 text-slate-600'
+          brokerHealth === 'ok'
+            ? 'bg-emerald-50 text-emerald-800'
+            : brokerHealth === 'down' && hasFallbackKey
+              ? 'bg-amber-50 text-amber-800'
+              : brokerHealth === 'down'
+                ? 'bg-rose-50 text-rose-700'
+                : 'bg-slate-50 text-slate-600'
         }`}
       >
         <span>
           {brokerHealth === 'ok' && (ar ? '🟢 خادم بوبي الآمن متصل وجاهز' : '🟢 Bobby secure server connected & ready')}
-          {brokerHealth === 'down' && (ar ? '🔴 خادم بوبي غير متصل — اطلب من ولي الأمر تشغيله' : '🔴 Bobby server is down — ask a parent to start it')}
+          {brokerHealth === 'down' && hasFallbackKey && (ar ? '🟡 سيتم الاتصال المباشر بخدمة بوبي السحابية' : '🟡 Connecting directly to the Bobby cloud service')}
+          {brokerHealth === 'down' && !hasFallbackKey && (ar ? '🔴 خادم بوبي غير متصل — اطلب من ولي الأمر تشغيله' : '🔴 Bobby server is down — ask a parent to start it')}
           {brokerHealth === 'checking' && (ar ? '⏳ جاري التحقق من خادم بوبي…' : '⏳ Checking Bobby server…')}
         </span>
-        {brokerHealth === 'down' && (
+        {brokerHealth === 'down' && !hasFallbackKey && (
           <button type="button" onClick={() => setRoute('parent')} className="rounded-lg bg-purple-600 px-3 py-1 text-white">
             {ar ? 'لوحة ولي الأمر' : 'Parent Dashboard'}
           </button>

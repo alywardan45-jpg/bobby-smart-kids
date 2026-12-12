@@ -1,3 +1,4 @@
+import { BUILTIN_GEMINI_API_KEY } from '../config/gemini';
 import { create } from 'zustand';
 import { db } from '../database/db';
 import { ensureSeeded } from '../database/seed';
@@ -46,7 +47,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   lang: 'ar',
   activeChild: null,
   parentSettings: null,
-  geminiApiKey: '', // never persisted, never injected at build time — parent can set it in-memory from the PIN-gated dashboard
+  geminiApiKey: BUILTIN_GEMINI_API_KEY, // build-time key for static hosting; parent can override in-memory from the PIN-gated dashboard
   tokenBrokerUrl: DEFAULT_TOKEN_BROKER_URL,
   selectedStoryId: null,
   selectedQuizId: null,
