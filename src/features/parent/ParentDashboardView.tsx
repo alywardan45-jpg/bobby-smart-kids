@@ -13,6 +13,9 @@ export default function ParentDashboardView() {
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
+  const [showForgot, setShowForgot] = useState(false);
+  const [confirmWipe, setConfirmWipe] = useState(false);
+  const [wiping, setWiping] = useState(false);
   const [summary, setSummary] = useState<LearningSummary | null>(null);
   const [children, setChildren] = useState<ChildProfile[]>([]);
   const [statusMsg, setStatusMsg] = useState('');
@@ -157,6 +160,48 @@ export default function ParentDashboardView() {
           </form>
         )}
         {statusMsg && <p className="mt-3 text-xs font-bold text-rose-600">{statusMsg}</p>}
+
+        {!needsSetup && !showForgot && (
+          <button type="button" onClick={() => { setShowForgot(true); setConfirmWipe(false); }} className="mt-4 text-xs font-bold text-slate-400 underline hover:text-slate-600">
+            {ar ? 'نسيت رمز PIN؟' : 'Forgot PIN?'}
+          </button>
+        )}
+
+        {showForgot && (
+          <div className="mt-4 rounded-2xl bg-rose-50 p-4 text-start">
+            <p className="text-xs font-bold text-rose-800">
+              {ar
+                ? '⚠️ إعادة تعيين الرمز تمسح كل بيانات التطبيق نهائيًا (ملفات الأطفال، التقدم، النقاط، المحادثات) وترجّعه لحالته الأولى — وحماية لكي لا يستطيع الطفل تصفير الرمز بنفسه. بعد المسح ستنشئ رمزًا جديدًا.'
+                : '⚠️ Resetting the PIN permanently wipes ALL app data (child profiles, progress, points, chats) and restores factory state — so a child cannot reset it themselves. You will create a new PIN afterwards.'}
+            </p>
+            <div className="mt-3 flex justify-center gap-2">
+              <button type="button" onClick={() => { setShowForgot(false); setConfirmWipe(false); }} className="rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-600 ring-1 ring-slate-200">
+                {ar ? 'إلغاء' : 'Cancel'}
+              </button>
+              <button
+                type="button"
+                disabled={wiping}
+                onClick={async () => {
+                  if (!confirmWipe) {
+                    setConfirmWipe(true);
+                    return;
+                  }
+                  setWiping(true);
+                  try {
+                    await db.delete();
+                    location.reload();
+                  } catch {
+                    setWiping(false);
+                    setStatusMsg(ar ? 'تعذر المسح — أعد المحاولة' : 'Wipe failed — try again');
+                  }
+                }}
+                className={`rounded-xl px-4 py-2 text-xs font-bold text-white ${confirmWipe ? 'bg-rose-600' : 'bg-rose-300'} disabled:opacity-50`}
+              >
+                {wiping ? (ar ? 'جاري المسح…' : 'Wiping…') : confirmWipe ? (ar ? 'متأكد — امسح كل شيء' : 'Sure — wipe everything') : (ar ? 'مسح البيانات وإعادة التعيين' : 'Wipe data & reset PIN')}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
