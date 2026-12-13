@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { db } from '../../database/db';
 import { awardPointsAndCheckAchievements } from '../../engines/rewards';
+import {
+  MYSTERY_STORY_ID,
+  MYSTERY_UNLOCK_COUNT,
+  countCompletedStories,
+  getFunFactForStory,
+  isMysteryUnlocked,
+} from '../../engines/teasers';
 import { Narrator } from '../../utils/narrator';
 import { useAppStore } from '../../store/useAppStore';
 import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
@@ -44,6 +51,9 @@ export default function StoriesView() {
   const [celebrate, setCelebrate] = useState(false);
   const [narrState, setNarrState] = useState<'idle' | 'playing' | 'paused' | 'unsupported'>('idle');
   const [activeChar, setActiveChar] = useState(-1);
+  const [mysteryUnlocked, setMysteryUnlocked] = useState(false);
+  const [completedCount, setCompletedCount] = useState(0);
+  const [funFact, setFunFact] = useState<{ ar: string; en: string } | null>(null);
   const ttsSupported = useMemo(() => Narrator.isSupported(), []);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const narratorRef = useRef<Narrator | null>(null);
@@ -53,9 +63,19 @@ export default function StoriesView() {
   // ---- load stories & restore progress ----
   useEffect(() => {
     db.stories.toArray().then(async (list) => {
-      const visible = list.filter((s) => !s.archived);
+      let done = 0;
+      let unlocked = false;
+      if (activeChild) {
+        done = await countCompletedStories(activeChild.id);
+        unlocked = await isMysteryUnlocked(activeChild.id);
+      }
+      setCompletedCount(done);
+      setMysteryUnlocked(unlocked);
+      // the mystery story stays hidden behind its teaser card until earned
+      const visible = list.filter((s) => !s.archived && (s.id !== MYSTERY_STORY_ID || unlocked));
       setStories(visible);
-      const found = selectedStoryId ? visible.find((s) => s.id === selectedStoryId) : visible[0];
+      const requested = selectedStoryId && visible.some((s) => s.id === selectedStoryId) ? selectedStoryId : visible[0]?.id;
+      const found = requested ? visible.find((s) => s.id === requested) : undefined;
       if (found) {
         setActiveStory(found);
         setChapterIdx(0);
@@ -63,6 +83,7 @@ export default function StoriesView() {
         completedRef.current = false;
         setCompletedMsg('');
         setCelebrate(false);
+        setFunFact(null);
         if (activeChild) {
           const prog = await db.readingProgress.get(`${activeChild.id}_story_${found.id}`);
           if (prog) {
@@ -175,6 +196,15 @@ export default function StoriesView() {
     }
     playSuccessChime();
     setCelebrate(true);
+    setFunFact(getFunFactForStory(activeStory.id));
+    const newDone = await countCompletedStories(activeChild.id);
+    setCompletedCount(newDone);
+    if (!mysteryUnlocked && newDone >= MYSTERY_UNLOCK_COUNT) {
+      setMysteryUnlocked(true);
+      db.stories.get(MYSTERY_STORY_ID).then((ms) => {
+        if (ms) setStories((prev) => [...prev, ms]);
+      });
+    }
     setCompletedMsg(
       ar ? `أحسنت! حصلت على ${activeStory.rewardPoints} نقطة 🎉` : `Great job! You earned ${activeStory.rewardPoints} points 🎉`,
     );
@@ -307,16 +337,57 @@ export default function StoriesView() {
               setCompletedMsg('');
               setCelebrate(false);
               setFavorite(false);
+              setFunFact(null);
               completedRef.current = false;
             }}
-            className={`rounded-2xl px-4 py-2 text-sm font-bold transition ${
+            className={`relative rounded-2xl px-4 py-2 text-sm font-bold transition ${
               activeStory?.id === s.id ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-700 hover:bg-orange-50'
             }`}
           >
             {s.coverEmoji} {ar ? s.titleAr : s.titleEn}
+            {Date.now() - s.createdAt < 3 * 86_400_000 && (
+              <span className="absolute -top-2 -start-2 rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
+                {ar ? 'جديد!' : 'NEW'}
+              </span>
+            )}
           </button>
         ))}
       </div>
+
+      {/* mystery story teaser — the locked-card hook */}
+      {!mysteryUnlocked && (
+        <div className="relative overflow-hidden rounded-3xl border-2 border-dashed border-purple-300 bg-gradient-to-l from-purple-50 via-white to-amber-50 p-5 shadow-sm">
+          <div className="pointer-events-none absolute -right-6 -top-6 text-8xl opacity-10 blur-[1px]">🗝️</div>
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-purple-100 text-4xl shadow-inner">🔒</div>
+              <div>
+                <h3 className="text-lg font-black text-purple-900">
+                  {ar ? 'قصة سرية مقفولة!' : 'A Secret Locked Story!'}
+                </h3>
+                <p className="text-sm font-semibold text-purple-700">
+                  {ar
+                    ? `فيها كنز بوبي الحقيقي… بتتفتح لما تكمل ${MYSTERY_UNLOCK_COUNT} قصص. كملت ${Math.min(completedCount, MYSTERY_UNLOCK_COUNT)} لحد الآن!`
+                    : `It holds Bobby’s real treasure… unlocks after ${MYSTERY_UNLOCK_COUNT} stories. You finished ${Math.min(completedCount, MYSTERY_UNLOCK_COUNT)} so far!`}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {Array.from({ length: MYSTERY_UNLOCK_COUNT }).map((_, i) => (
+                <span key={i} className={`text-2xl transition ${i < completedCount ? 'animate-pop' : 'grayscale opacity-30'}`}>
+                  📖
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-purple-100">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-400 transition-all duration-700"
+              style={{ width: `${Math.min(100, (completedCount / MYSTERY_UNLOCK_COUNT) * 100)}%` }}
+            />
+          </div>
+        </div>
+      )}
 
       {activeStory && currentChapter && currentPage && (
         <div className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-md animate-fade-up">
@@ -488,6 +559,13 @@ export default function StoriesView() {
 
             {completedMsg && (
               <div className="mb-4 rounded-2xl bg-emerald-50 p-3 text-center font-bold text-emerald-700">{completedMsg}</div>
+            )}
+
+            {funFact && (
+              <div className="mb-4 rounded-2xl border border-sky-100 bg-sky-50 p-4 text-center">
+                <p className="text-sm font-extrabold text-sky-800">💡 {ar ? funFact.ar : funFact.en}</p>
+                <p className="mt-1 text-[11px] font-semibold text-sky-600">{ar ? 'شاركها مع أصدقائك غدًا!' : 'Share it with your friends tomorrow!'}</p>
+              </div>
             )}
 
             {/* navigation */}

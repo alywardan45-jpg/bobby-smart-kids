@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { db } from '../../database/db';
+import { MYSTERY_STORY_ID, MYSTERY_UNLOCK_COUNT, countCompletedStories, getDailyTeaser, isMysteryUnlocked } from '../../engines/teasers';
 import { useAppStore } from '../../store/useAppStore';
 import { playClickSound } from '../../utils/sound';
 import type { Book, ChildAchievement, Story } from '../../types/models';
@@ -10,12 +11,17 @@ export default function DashboardView() {
   const [stories, setStories] = useState<Story[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
   const [achievements, setAchievements] = useState<ChildAchievement[]>([]);
+  const [mysteryUnlocked, setMysteryUnlocked] = useState(false);
+  const [completedCount, setCompletedCount] = useState(0);
+  const teaser = useMemo(() => getDailyTeaser(), []);
 
   useEffect(() => {
     db.stories.toArray().then(setStories);
     db.books.toArray().then(setBooks);
     if (activeChild) {
       db.achievements.where('childId').equals(activeChild.id).toArray().then(setAchievements);
+      void countCompletedStories(activeChild.id).then(setCompletedCount);
+      void isMysteryUnlocked(activeChild.id).then(setMysteryUnlocked);
     }
   }, [activeChild]);
 
@@ -79,6 +85,53 @@ export default function DashboardView() {
           </div>
         </div>
       </section>
+
+      {/* Bobby daily teaser bubble */}
+      <section className="relative flex items-end gap-3">
+        <img src="./assets/icons/bobby-owl.svg" alt="Bobby" className="h-14 w-14 shrink-0 rounded-2xl bg-white p-1 shadow animate-float" />
+        <button
+          type="button"
+          onClick={() => {
+            playClickSound();
+            setRoute(teaser.route);
+          }}
+          className="relative max-w-2xl rounded-3xl rounded-bl-md border border-amber-100 bg-white px-5 py-3 text-start shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+        >
+          <span className="me-2 text-xl">{teaser.icon}</span>
+          <span className="text-sm font-bold text-slate-800">{ar ? teaser.textAr : teaser.textEn}</span>
+          <span className="ms-2 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-extrabold text-orange-600">
+            {ar ? 'يلا نشوف! ←' : 'Take a look! →'}
+          </span>
+        </button>
+      </section>
+
+      {/* Mystery story hook (only while locked) */}
+      {!mysteryUnlocked && (
+        <section>
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              setRoute('stories');
+            }}
+            className="group relative flex w-full items-center gap-4 overflow-hidden rounded-3xl border-2 border-dashed border-purple-300 bg-gradient-to-l from-purple-50 via-white to-amber-50 p-5 text-start shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <div className="pointer-events-none absolute -right-4 -top-8 text-8xl opacity-10 blur-[1px]">🗝️</div>
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-purple-100 text-3xl">🔒</div>
+            <div className="flex-1">
+              <h4 className="font-black text-purple-900">{ar ? 'قصة سرية بتستناك…' : 'A secret story waits for you…'}</h4>
+              <p className="text-xs font-bold text-purple-700">
+                {ar
+                  ? `كمل ${MYSTERY_UNLOCK_COUNT} قصص وبتتفتح لوحدها — كملت ${Math.min(completedCount, MYSTERY_UNLOCK_COUNT)} 👀`
+                  : `Finish ${MYSTERY_UNLOCK_COUNT} stories and it opens by itself — you are at ${Math.min(completedCount, MYSTERY_UNLOCK_COUNT)} 👀`}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-purple-600 px-4 py-1.5 text-xs font-extrabold text-white shadow">
+              {ar ? 'يلا اقرأ قصة' : 'Read a story'}
+            </span>
+          </button>
+        </section>
+      )}
 
       {/* Story of the Day */}
       {storyOfTheDay && (
