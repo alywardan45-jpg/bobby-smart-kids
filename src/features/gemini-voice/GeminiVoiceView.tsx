@@ -60,7 +60,7 @@ export default function GeminiVoiceView() {
 
     let ephemeralToken: string | undefined;
     let fallbackKey: string | undefined;
-    let model = parentSettings?.geminiModel ?? 'gemini-3.8-live';
+    let model = parentSettings?.geminiModel ?? 'gemini-4-live';
 
     try {
       setStatus('connecting');
@@ -92,6 +92,8 @@ export default function GeminiVoiceView() {
       apiKey: fallbackKey,
       model,
       lang,
+      voiceName: parentSettings?.geminiVoice || 'Aoede',
+      languageCode: ar ? 'ar-EG' : 'en-US',
       ageGroup: activeChild?.ageGroup ?? '7-9',
       readingLevel: activeChild?.readingLevel,
       maxSessionMinutes: parentSettings?.geminiMaxSessionMinutes ?? 10,

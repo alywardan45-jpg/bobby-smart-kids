@@ -8,7 +8,7 @@ const DIST_DIR = path.resolve(__dirname, '../dist');
 
 const PORT = Number(process.env.PORT ?? 4001);
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY ?? '';
-const DEFAULT_MODEL = process.env.GEMINI_LIVE_MODEL ?? 'gemini-3.8-live';
+const DEFAULT_MODEL = process.env.GEMINI_LIVE_MODEL ?? 'gemini-4-live';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN ?? '*';
 
 const MIME_TYPES = {

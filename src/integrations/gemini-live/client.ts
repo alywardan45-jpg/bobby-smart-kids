@@ -30,6 +30,11 @@ export interface GeminiLiveConfig {
   apiKey?: string;
   model: string;
   lang: 'ar' | 'en';
+  /** Prebuilt HD voice name (e.g. Aoede, Kore, Puck, Zephyr). */
+  voiceName?: string;
+  /** BCP-47 locale for voice conditioning (e.g. ar-EG, en-US). Without it,
+   * prebuilt voices default to en-US conditioning — Arabic sounds muffled/raspy. */
+  languageCode?: string;
   ageGroup: string;
   readingLevel?: string;
   currentStoryTitle?: string;
@@ -177,7 +182,12 @@ export class GeminiLiveClient {
           model: modelPath,
           generationConfig: {
             responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } },
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: config.voiceName || 'Aoede' } },
+              // Explicit locale conditioning — without it voices speak Arabic with en-US
+              // mouth shape, which reads as hoarse/muffled to the listener.
+              ...(config.languageCode ? { languageCode: config.languageCode } : {}),
+            },
           },
           inputAudioTranscription: {},
           outputAudioTranscription: {},
@@ -255,7 +265,7 @@ export class GeminiLiveClient {
             }
             if (part.inlineData?.data && part.inlineData?.mimeType?.startsWith('audio/pcm')) {
               this.callbacks.onStatus('speaking');
-              this.enqueuePcm24k(part.inlineData.data);
+              this.enqueuePcm(part.inlineData.mimeType, part.inlineData.data);
             }
           }
         }
@@ -358,9 +368,20 @@ export class GeminiLiveClient {
     this.processor.connect(this.inputCtx.destination);
   }
 
-  private enqueuePcm24k(base64: string): void {
-    if (!this.outputCtx) {
-      this.outputCtx = new AudioContext({ sampleRate: 24000 });
+  private enqueuePcm(mimeType: string, base64: string): void {
+    // Trust the stream's declared rate instead of assuming 24 kHz — playing a
+    // 16 kHz stream at 24 kHz is exactly the "chipmunk/raspy" failure mode.
+    const rateMatch = /rate=(\d+)/.exec(mimeType);
+    const rate = rateMatch ? Number(rateMatch[1]) : 24000;
+    if (!this.outputCtx || this.outputCtx.sampleRate !== rate) {
+      if (this.outputCtx) {
+        try {
+          this.outputCtx.close().catch(() => undefined);
+        } catch {
+          // ignore
+        }
+      }
+      this.outputCtx = new AudioContext({ sampleRate: rate });
       this.nextPlayTime = this.outputCtx.currentTime;
     }
     const binary = atob(base64);
@@ -370,7 +391,18 @@ export class GeminiLiveClient {
     const float32 = new Float32Array(pcm16.length);
     for (let i = 0; i < pcm16.length; i++) float32[i] = pcm16[i] / 0x8000;
 
-    const buffer = this.outputCtx.createBuffer(1, float32.length, 24000);
+    // De-click: 5 ms fade in/out at every chunk boundary removes the tiny
+    // discontinuities that make streamed speech sound crackly/hoarse.
+    const fadeLen = Math.min(Math.floor(rate * 0.005), Math.floor(float32.length / 2) || 0);
+    if (fadeLen > 0) {
+      for (let i = 0; i < fadeLen; i++) {
+        const g = i / fadeLen;
+        float32[i] *= g;
+        float32[float32.length - 1 - i] *= g;
+      }
+    }
+
+    const buffer = this.outputCtx.createBuffer(1, float32.length, rate);
     buffer.getChannelData(0).set(float32);
     const src = this.outputCtx.createBufferSource();
     src.buffer = buffer;

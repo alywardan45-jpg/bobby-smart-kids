@@ -27,6 +27,7 @@ export interface ParentSettings {
   geminiVoiceEnabled: boolean;
   geminiConsentGiven: boolean;
   geminiModel: string;
+  geminiVoice?: string; // prebuilt HD voice name (Aoede, Kore, Puck, Zephyr, …)
   geminiMaxSessionMinutes: number;
   functionCallingEnabled: boolean;
   helplineNumber: string;

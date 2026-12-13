@@ -27,7 +27,8 @@ export default function ParentDashboardView() {
 
   const [geminiEnabled, setGeminiEnabled] = useState(parentSettings?.geminiVoiceEnabled ?? true);
   const [geminiConsent, setGeminiConsent] = useState(parentSettings?.geminiConsentGiven ?? false);
-  const [geminiModel, setGeminiModel] = useState(parentSettings?.geminiModel ?? 'gemini-3.8-live');
+  const [geminiModel, setGeminiModel] = useState(parentSettings?.geminiModel ?? 'gemini-4-live');
+  const [geminiVoice, setGeminiVoice] = useState(parentSettings?.geminiVoice ?? 'Aoede');
   const [maxSessionMin, setMaxSessionMin] = useState(parentSettings?.geminiMaxSessionMinutes ?? 10);
   const [screenLimit, setScreenLimit] = useState(parentSettings?.dailyScreenTimeMinutes ?? 60);
   const [fcEnabled, setFcEnabled] = useState(parentSettings?.functionCallingEnabled ?? false);
@@ -237,7 +238,8 @@ export default function ParentDashboardView() {
       dailyScreenTimeMinutes: Math.max(5, screenLimit),
       geminiVoiceEnabled: geminiEnabled,
       geminiConsentGiven: geminiConsent,
-      geminiModel: geminiModel.trim() || 'gemini-3.8-live',
+      geminiModel: geminiModel.trim() || 'gemini-4-live',
+      geminiVoice: geminiVoice.trim() || 'Aoede',
       geminiMaxSessionMinutes: Math.max(1, maxSessionMin),
       functionCallingEnabled: fcEnabled,
       helplineNumber: helpline.trim() || '16000',
@@ -356,6 +358,23 @@ export default function ParentDashboardView() {
           </label>
         </div>
         <div className="grid gap-3 sm:grid-cols-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-600">{ar ? 'الموديل الصوتي' : 'Voice model ID'}</label>
+            <input value={geminiModel} onChange={(e) => setGeminiModel(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" spellCheck={false} />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-600">{ar ? 'اسم الصوت (HD)' : 'HD voice name'}</label>
+            <select value={geminiVoice} onChange={(e) => setGeminiVoice(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option value="Aoede">Aoede (هادئ)</option>
+              <option value="Kore">Kore (واضح/حازم)</option>
+              <option value="Puck">Puck (حيوي)</option>
+              <option value="Zephyr">Zephyr (ناعم)</option>
+              <option value="Charon">Charon (إخباري)</option>
+              <option value="Fenrir">Fenrir (متوسط)</option>
+              <option value="Orus">Orus (واضح)</option>
+              <option value="Leda">Leda (شبابي)</option>
+            </select>
+          </div>
           <div>
             <label className="block text-xs font-bold text-slate-600">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
             <input
