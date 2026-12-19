@@ -1,0 +1,926 @@
+[
+  {
+    "id": "quiz-lion-mouse",
+    "titleAr": "اختبار قصة الأسد والفأر",
+    "titleEn": "The Lion and the Mouse Quiz",
+    "storyId": "story-lion-mouse",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 25,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-lm-1",
+        "type": "mcq",
+        "promptAr": "من أنقذ الأسد من شبكة الصياد؟",
+        "promptEn": "Who saved the lion from the hunter's net?",
+        "optionsAr": [
+          "🐭 الفأر الصغير",
+          "🐘 الفيل الكبير",
+          "🦊 الثعلب المكار"
+        ],
+        "optionsEn": [
+          "🐭 The little mouse",
+          "🐘 The big elephant",
+          "🦊 The sly fox"
+        ],
+        "correctAnswer": "🐭 الفأر الصغير",
+        "explanationAr": "أحسنت! الفأر قضم الحبال بأسنانه الصغيرة حتى سقطت الشبكة.",
+        "explanationEn": "Great job! The little mouse nibbled the ropes until the net fell.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-lm-2",
+        "type": "mcq",
+        "promptAr": "لماذا ترك الأسد الفأر يذهب؟",
+        "promptEn": "Why did the lion let the mouse go?",
+        "optionsAr": [
+          "💛 لأنه رحمه وضحك من وعده",
+          "😨 لأنه خاف منه",
+          "🍽️ لأنه أراد أن يأكله لاحقًا"
+        ],
+        "optionsEn": [
+          "💛 He felt kind and laughed at his promise",
+          "😨 He was afraid of him",
+          "🍽️ He wanted to eat him later"
+        ],
+        "correctAnswer": "💛 لأنه رحمه وضحك من وعده",
+        "explanationAr": "الأسد ضحك أولًا، لكن قلبه كان طيبًا فتركه. والطيب يعود إليه.",
+        "explanationEn": "The lion laughed at first, but his heart was kind. Kindness comes back.",
+        "skill": "values"
+      },
+      {
+        "id": "q-lm-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "لو كنت مكان الفأر ورأيت صديقًا كبيرًا في مشكلة، ماذا تفعل؟",
+        "promptEn": "If you were the mouse and saw a big friend in trouble, what would you do?",
+        "optionsAr": [
+          "🏃 أحاول مساعدته بما أقدر عليه",
+          "🙋 أطلب مساعدة شخص أكبر",
+          "🧠 أفكر أولًا في طريقة آمنة"
+        ],
+        "optionsEn": [
+          "🏃 Try to help with what I can",
+          "🙋 Ask a bigger person for help",
+          "🧠 Think of a safe plan first"
+        ],
+        "correctAnswer": "🏃 أحاول مساعدته بما أقدر عليه",
+        "optionCommentsAr": {
+          "🏃 أحاول مساعدته بما أقدر عليه": "هذا هو القلب الشجاع! المساعدة تبدأ بمحاولة.",
+          "🙋 أطلب مساعدة شخص أكبر": "ذكي! طلب المساعدة أيضًا شجاعة.",
+          "🧠 أفكر أولًا في طريقة آمنة": "عقل جميل! التفكير قبل الحركة يحمي الجميع."
+        },
+        "optionCommentsEn": {
+          "🏃 Try to help with what I can": "That is a brave heart! Helping starts with trying.",
+          "🙋 Ask a bigger person for help": "Clever! Asking for help is brave too.",
+          "🧠 Think of a safe plan first": "Lovely mind! Thinking before acting keeps everyone safe."
+        },
+        "explanationAr": "كل إجابة لطيفة! المهم أن تريد المساعدة وتفكر قبل أن تتحرك.",
+        "explanationEn": "Every answer is kind! What matters is wanting to help and thinking before you act.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-space",
+    "titleAr": "اختبار الفضاء مع بوبي",
+    "titleEn": "Space Quiz with Bobby",
+    "storyId": "story-bobby-space",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 35,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-sp-1",
+        "type": "mcq",
+        "promptAr": "من أين يحصل القمر على ضوئه؟",
+        "promptEn": "Where does the Moon get its light from?",
+        "optionsAr": [
+          "☀️ يعكس ضوء الشمس",
+          "💡 يصنع الضوء بنفسه",
+          "⭐ من النجوم البعيدة"
+        ],
+        "optionsEn": [
+          "☀️ It reflects sunlight",
+          "💡 It makes its own light",
+          "⭐ From distant stars"
+        ],
+        "correctAnswer": "☀️ يعكس ضوء الشمس",
+        "explanationAr": "ممتاز! القمر جسم معتم يعكس ضوء الشمس.",
+        "explanationEn": "Excellent! The Moon is dark and reflects the Sun's light.",
+        "skill": "science"
+      },
+      {
+        "id": "q-sp-2",
+        "type": "mcq",
+        "promptAr": "لماذا يقفز بوبي عاليًا على القمر؟",
+        "promptEn": "Why does Bobby jump so high on the Moon?",
+        "optionsAr": [
+          "🌕 لأن الجاذبية هناك أضعف",
+          "💪 لأن بوبي قوي جدًا",
+          "🎈 لأن القمر خفيف"
+        ],
+        "optionsEn": [
+          "🌕 Because gravity there is weaker",
+          "💪 Because Bobby is very strong",
+          "🎈 Because the Moon is light"
+        ],
+        "correctAnswer": "🌕 لأن الجاذبية هناك أضعف",
+        "explanationAr": "صحيح! بضعف الجاذبية يصبح القفز أسهل وأعلى.",
+        "explanationEn": "Correct! With weaker gravity, jumping is easier and higher.",
+        "skill": "science"
+      },
+      {
+        "id": "q-sp-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "لو سافرت إلى القمر، ما أول شيء تحب أن تكتشفه؟",
+        "promptEn": "If you traveled to the Moon, what would you explore first?",
+        "optionsAr": [
+          "🕳️ الحفر الكبيرة",
+          "🌍 شكل الأرض من الفضاء",
+          "🪨 الصخور القمرية"
+        ],
+        "optionsEn": [
+          "🕳️ The big craters",
+          "🌍 How Earth looks from space",
+          "🪨 Moon rocks"
+        ],
+        "correctAnswer": "🕳️ الحفر الكبيرة",
+        "optionCommentsAr": {
+          "🕳️ الحفر الكبيرة": "رائع! الحفر تحكي قصة اصطدامات قديمة.",
+          "🌍 شكل الأرض من الفضاء": "جميل! رؤية الأرض من بعيد تغيّر نظرتك لها.",
+          "🪨 الصخور القمرية": "ممتع! كل صخرة تحمل سرًا عن تاريخ القمر."
+        },
+        "optionCommentsEn": {
+          "🕳️ The big craters": "Great! Craters tell the story of old impacts.",
+          "🌍 How Earth looks from space": "Beautiful! Seeing Earth from afar changes how you see it.",
+          "🪨 Moon rocks": "Fun! Every rock holds a secret about the Moon's history."
+        },
+        "explanationAr": "كل اختيار فضولي ومفيد! السؤال هو بداية كل اكتشاف.",
+        "explanationEn": "Every choice is curious and useful! A question is the start of every discovery.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-honest-woodcutter",
+    "titleAr": "اختبار الحطاب الأمين",
+    "titleEn": "The Honest Woodcutter Quiz",
+    "storyId": "story-honest-woodcutter",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 35,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-hw-1",
+        "type": "mcq",
+        "promptAr": "ماذا أخرج ملاك النهر أول مرة؟",
+        "promptEn": "What did the river spirit bring up first?",
+        "optionsAr": [
+          "🪓 فأسًا من ذهب",
+          "🪓 فأسًا من فضة",
+          "🪓 فأسًا من حديد"
+        ],
+        "optionsEn": [
+          "🪓 A golden axe",
+          "🪓 A silver axe",
+          "🪓 An iron axe"
+        ],
+        "correctAnswer": "🪓 فأسًا من ذهب",
+        "explanationAr": "صحيح، ثم أخرج الفضة، ثم الحديد.",
+        "explanationEn": "Right, then silver, then iron.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-hw-2",
+        "type": "mcq",
+        "promptAr": "لماذا رفض الحطاب الفأس الذهبية والفضية؟",
+        "promptEn": "Why did the woodcutter refuse the gold and silver axes?",
+        "optionsAr": [
+          "💛 لأنها ليست فأسه، وهو يفضّل الصدق",
+          "✨ لأنه يحب الفضة فقط",
+          "😨 لأنه خاف من الملاك"
+        ],
+        "optionsEn": [
+          "💛 They were not his, and he chose honesty",
+          "✨ He only likes silver",
+          "😨 He was afraid of the spirit"
+        ],
+        "correctAnswer": "💛 لأنها ليست فأسه، وهو يفضّل الصدق",
+        "explanationAr": "أحسنت! الأمانة ليست في اختيار الأغلى، بل في قول الحقيقة.",
+        "explanationEn": "Well done! Honesty is not about the most valuable choice; it is about the truth.",
+        "skill": "values"
+      },
+      {
+        "id": "q-hw-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "وجدت محفظة فيها مال في الشارع، ماذا تفعل؟",
+        "promptEn": "You find a wallet with money in the street. What would you do?",
+        "optionsAr": [
+          "🔎 أبحث عن صاحبها",
+          "👮 أسلمها لمركز الشرطة",
+          "🏠 أسأل الجيران"
+        ],
+        "optionsEn": [
+          "🔎 Look for the owner",
+          "👮 Hand it to the police station",
+          "🏠 Ask the neighbors"
+        ],
+        "correctAnswer": "🔎 أبحث عن صاحبها",
+        "optionCommentsAr": {
+          "🔎 أبحث عن صاحبها": "أمانة رائعة! إعادة الشيء لأصحابه أغلى من المال.",
+          "👮 أسلمها لمركز الشرطة": "مسؤول! الجهة المختصة توصلها لصاحبها.",
+          "🏠 أسأل الجيران": "فكرة طيبة! السؤال قد يوصلها بسرعة."
+        },
+        "optionCommentsEn": {
+          "🔎 Look for the owner": "Wonderful honesty! Returning things matters more than money.",
+          "👮 Hand it to the police station": "Responsible! The right place can return it.",
+          "🏠 Ask the neighbors": "Kind idea! Asking may find the owner quickly."
+        },
+        "explanationAr": "كلها طرق أمينة! الأهم ألا تأخذ ما ليس لك.",
+        "explanationEn": "All are honest ways! What matters is not keeping what is not yours.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-ant-dove",
+    "titleAr": "اختبار النملة والحمامة",
+    "titleEn": "The Ant and the Dove Quiz",
+    "storyId": "story-ant-dove",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-ad-1",
+        "type": "mcq",
+        "promptAr": "كيف ساعدت الحمامة النملة؟",
+        "promptEn": "How did the dove help the ant?",
+        "optionsAr": [
+          "🍃 ألقت لها ورقة شجر",
+          "🌳 حملتها على غصن",
+          "💧 نزلت الماء"
+        ],
+        "optionsEn": [
+          "🍃 She dropped a leaf for her",
+          "🌳 She carried her on a branch",
+          "💧 She lowered the water"
+        ],
+        "correctAnswer": "🍃 ألقت لها ورقة شجر",
+        "explanationAr": "صحيح! الورقة عملت مثل سفينة صغيرة أوصلتها للشاطئ.",
+        "explanationEn": "Right! The leaf worked like a little boat to the shore.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-ad-2",
+        "type": "mcq",
+        "promptAr": "لماذا عضّت النملة الصياد؟",
+        "promptEn": "Why did the ant bite the hunter?",
+        "optionsAr": [
+          "🕊️ لتحمي الحمامة التي أنقذتها",
+          "😡 لأنها كانت غاضبة من العالم",
+          "🎮 لأنها كانت تلعب"
+        ],
+        "optionsEn": [
+          "🕊️ To protect the dove who saved her",
+          "😡 She was angry at everyone",
+          "🎮 She was playing"
+        ],
+        "correctAnswer": "🕊️ لتحمي الحمامة التي أنقذتها",
+        "explanationAr": "أحسنت! المعروف يرد المعروف، حتى من صغير صغير.",
+        "explanationEn": "Well done! Kindness returns kindness, even from someone tiny.",
+        "skill": "values"
+      },
+      {
+        "id": "q-ad-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "صديق ساعدك يومًا في مشكلة، ماذا تفعل؟",
+        "promptEn": "A friend helped you once with a problem. What would you do?",
+        "optionsAr": [
+          "🙏 أشكره وأحفظ المعروف",
+          "🤝 أساعده لو احتاجني",
+          "💬 أحكي لأهلي كيف ساعدني"
+        ],
+        "optionsEn": [
+          "🙏 Thank him and remember it",
+          "🤝 Help him if he needs me",
+          "💬 Tell my family how he helped"
+        ],
+        "correctAnswer": "🙏 أشكره وأحفظ المعروف",
+        "optionCommentsAr": {
+          "🙏 أشكره وأحفظ المعروف": "قلب جميل! الشكر أول ردّ للمعروف.",
+          "🤝 أساعده لو احتاجني": "رائع! المعروف يرد المعروف.",
+          "💬 أحكي لأهلي كيف ساعدني": "حلو! الكلام عن الخير يشجّع غيره."
+        },
+        "optionCommentsEn": {
+          "🙏 Thank him and remember it": "Lovely heart! Thanks is the first return.",
+          "🤝 Help him if he needs me": "Great! Kindness returns kindness.",
+          "💬 Tell my family how he helped": "Nice! Sharing good deeds encourages others."
+        },
+        "explanationAr": "كلها ردود طيبة! اجمع بين الشكر والمساعدة إن قدرت.",
+        "explanationEn": "All are kind! Do both: thank and help when you can.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-bobby-treasure",
+    "titleAr": "اختبار كنز الكلمات السري",
+    "titleEn": "The Secret Word Treasure Quiz",
+    "storyId": "story-bobby-treasure",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-bt-1",
+        "type": "mcq",
+        "promptAr": "على أي أحجار مشى بوبي ليعبر الجسر؟",
+        "promptEn": "Which stones did Bobby step on to cross the bridge?",
+        "optionsAr": [
+          "💎 أحجار المعاني الطيبة",
+          "🏔️ أحجار الجبل العالية",
+          "🪙 أحجار من ذهب خالص"
+        ],
+        "optionsEn": [
+          "💎 Stones of good meanings",
+          "🏔️ Stones of the tall mountain",
+          "🪙 Stones of pure gold"
+        ],
+        "correctAnswer": "💎 أحجار المعاني الطيبة",
+        "explanationAr": "أحسنت! الصدق والأمانة والصبر هي مفاتيح الطريق الصحيح.",
+        "explanationEn": "Well done! Honesty, trust and patience are the keys.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-bt-2",
+        "type": "mcq",
+        "promptAr": "ما الكنز الحقيقي الذي وجده بوبي في الصندوق؟",
+        "promptEn": "What was the real treasure Bobby found in the chest?",
+        "optionsAr": [
+          "📚 الكلمات التي تُقوّي عقله",
+          "🍫 قطع شوكولاتة لذيذة",
+          "💰 أكياس مليئة بالذهب"
+        ],
+        "optionsEn": [
+          "📚 Words that make your mind stronger",
+          "🍫 Delicious chocolate bars",
+          "💰 Bags full of gold"
+        ],
+        "correctAnswer": "📚 الكلمات التي تُقوّي عقله",
+        "explanationAr": "ممتاز! المعرفة كنز لا ينفد أبدًا.",
+        "explanationEn": "Excellent! Knowledge is a treasure that never runs out.",
+        "skill": "values"
+      },
+      {
+        "id": "q-bt-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "لو وجدت خريطة كنز قديمة، ماذا تفعل؟",
+        "promptEn": "If you found an old treasure map, what would you do?",
+        "optionsAr": [
+          "🗺️ أدرس الخريطة جيدًا",
+          "👨‍👩‍👧 أشاركها مع أهلي",
+          "🧭 أجهز حقيبة صغيرة وأبدأ"
+        ],
+        "optionsEn": [
+          "🗺️ Study the map carefully",
+          "👨‍👩‍👧 Share it with my family",
+          "🧭 Pack a small bag and start"
+        ],
+        "correctAnswer": "🗺️ أدرس الخريطة جيدًا",
+        "optionCommentsAr": {
+          "🗺️ أدرس الخريطة جيدًا": "عقل مستكشف! الفهم قبل المغامرة.",
+          "👨‍👩‍👧 أشاركها مع أهلي": "قرار حكيم! المغامرة أحلى مع العائلة.",
+          "🧭 أجهز حقيبة صغيرة وأبدأ": "حماس جميل! جهّز أولًا ثم ابدأ."
+        },
+        "optionCommentsEn": {
+          "🗺️ Study the map carefully": "Explorer mind! Understanding comes before adventure.",
+          "👨‍👩‍👧 Share it with my family": "Wise choice! Adventures are better with family.",
+          "🧭 Pack a small bag and start": "Lovely energy! Prepare first, then go."
+        },
+        "explanationAr": "كل الإجابات مغامرة! المهم أن تبدأ بسؤال وفهم.",
+        "explanationEn": "Every answer is an adventure! Just start with a question and understanding.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-tortoise-hare",
+    "titleAr": "اختبار الأرنب والسلحفاة",
+    "titleEn": "The Tortoise and the Hare Quiz",
+    "storyId": "story-tortoise-hare",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 25,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-th-1",
+        "type": "mcq",
+        "promptAr": "من فاز في السباق؟",
+        "promptEn": "Who won the race?",
+        "optionsAr": [
+          "🐢 السلحفاة",
+          "🐇 الأرنب",
+          "🦊 الثعلب"
+        ],
+        "optionsEn": [
+          "🐢 The tortoise",
+          "🐇 The hare",
+          "🦊 The fox"
+        ],
+        "correctAnswer": "🐢 السلحفاة",
+        "explanationAr": "أحسنت! السلحفاة لم تتوقف، والأرنب نام.",
+        "explanationEn": "Great job! The tortoise never stopped, and the hare slept.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-th-2",
+        "type": "mcq",
+        "promptAr": "لماذا خسر الأرنب مع أنه الأسرع؟",
+        "optionsAr": [
+          "😴 لأنه تكبّر ونام",
+          "🐌 لأن السلحفاة كانت أسرع",
+          "🌧️ لأن المطر أوقفه"
+        ],
+        "optionsEn": [
+          "😴 He bragged and slept",
+          "🐌 The tortoise was faster",
+          "🌧️ The rain stopped him"
+        ],
+        "promptEn": "Why did the hare lose even though he was faster?",
+        "correctAnswer": "😴 لأنه تكبّر ونام",
+        "explanationAr": "السرعة وحدها لا تكفي؛ المثابرة تصنع الفرق.",
+        "explanationEn": "Speed alone is not enough; persistence makes the difference.",
+        "skill": "values"
+      },
+      {
+        "id": "q-th-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "لو خسرت سباقًا، ماذا تفعل؟",
+        "promptEn": "If you lost a race, what would you do?",
+        "optionsAr": [
+          "💪 أتدرب وأحاول مرة أخرى",
+          "🙂 أهنئ الفائز",
+          "🤔 أفكر فيما تعلّمته"
+        ],
+        "optionsEn": [
+          "💪 Practice and try again",
+          "🙂 Congratulate the winner",
+          "🤔 Think about what I learned"
+        ],
+        "correctAnswer": "💪 أتدرب وأحاول مرة أخرى",
+        "optionCommentsAr": {
+          "💪 أتدرب وأحاول مرة أخرى": "هذا روح الأبطال! المحاولة تصنع الفرق.",
+          "🙂 أهنئ الفائز": "قلب كبير! الاحترام أغلى من الفوز.",
+          "🤔 أفكر فيما تعلّمته": "عقل ذكي! التفكير يجعلك أفضل."
+        },
+        "optionCommentsEn": {
+          "💪 Practice and try again": "That is a champion's spirit! Trying makes the difference.",
+          "🙂 Congratulate the winner": "Big heart! Respect matters more than winning.",
+          "🤔 Think about what I learned": "Smart mind! Thinking makes you better."
+        },
+        "explanationAr": "كلها إجابات رائعة! الخسارة درس لا نهاية.",
+        "explanationEn": "All are great! Losing is a lesson, not an end.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-crow-pitcher",
+    "titleAr": "اختبار الغراب الذكي",
+    "titleEn": "The Clever Crow Quiz",
+    "storyId": "story-crow-pitcher",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 25,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-cp-1",
+        "type": "mcq",
+        "promptAr": "كيف رفع الغراب الماء في الجرة؟",
+        "promptEn": "How did the crow raise the water in the pitcher?",
+        "optionsAr": [
+          "🪨 رمى حصى صغيرة داخلها",
+          "💨 نفخ فيها بقوة",
+          "🍞 ألقى قطعة خبز"
+        ],
+        "optionsEn": [
+          "🪨 He dropped small pebbles in",
+          "💨 He blew into it hard",
+          "🍞 He dropped bread inside"
+        ],
+        "correctAnswer": "🪨 رمى حصى صغيرة داخلها",
+        "explanationAr": "ممتاز! الحصى تزيح الماء فيرتفع.",
+        "explanationEn": "Excellent! The pebbles push the water up.",
+        "skill": "science"
+      },
+      {
+        "id": "q-cp-2",
+        "type": "mcq",
+        "promptAr": "لماذا لم يستسلم الغراب؟",
+        "promptEn": "Why did the crow not give up?",
+        "optionsAr": [
+          "🧠 لأنه فكّر وحاول حلًا جديدًا",
+          "😡 لأنه كان غاضبًا",
+          "🎵 لأنه أراد أن يغني"
+        ],
+        "optionsEn": [
+          "🧠 He thought and tried a new idea",
+          "😡 He was angry",
+          "🎵 He wanted to sing"
+        ],
+        "correctAnswer": "🧠 لأنه فكّر وحاول حلًا جديدًا",
+        "explanationAr": "الذكاء والصبر قد يحلان مشكلة تعجز عنها القوة.",
+        "explanationEn": "Cleverness and patience can solve what strength cannot.",
+        "skill": "values"
+      },
+      {
+        "id": "q-cp-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "لعبة صعبة لم تعرف حلها، ماذا تفعل؟",
+        "promptEn": "A hard game you cannot solve: what would you do?",
+        "optionsAr": [
+          "🧩 أجرّب طريقة مختلفة",
+          "🙋 أسأل شخصًا أكبر",
+          "☕ أرتاح قليلًا ثم أعود"
+        ],
+        "optionsEn": [
+          "🧩 Try a different way",
+          "🙋 Ask someone older",
+          "☕ Rest a bit and come back"
+        ],
+        "correctAnswer": "🧩 أجرّب طريقة مختلفة",
+        "optionCommentsAr": {
+          "🧩 أجرّب طريقة مختلفة": "مثل الغراب! طريقة جديدة = حل جديد.",
+          "🙋 أسأل شخصًا أكبر": "ذكي! السؤال يفتح أبوابًا.",
+          "☕ أرتاح قليلًا ثم أعود": "فكرة جيدة! العقل المرتاح يرى أوضح."
+        },
+        "optionCommentsEn": {
+          "🧩 Try a different way": "Like the crow! A new way means a new solution.",
+          "🙋 Ask someone older": "Clever! Asking opens doors.",
+          "☕ Rest a bit and come back": "Good idea! A rested mind sees better."
+        },
+        "explanationAr": "كلها طرق ذكية! لا تستسلم، وغيّر طريقتك.",
+        "explanationEn": "All are smart! Do not give up; change your approach.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-ant-grasshopper",
+    "titleAr": "اختبار النملة والصرصور",
+    "titleEn": "The Ant and the Grasshopper Quiz",
+    "storyId": "story-ant-grasshopper",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-ag-1",
+        "type": "mcq",
+        "promptAr": "ماذا كان الصرصور يفعل في الصيف؟",
+        "promptEn": "What was the grasshopper doing in summer?",
+        "optionsAr": [
+          "🎻 يغني ويلعب",
+          "🌾 يجمع الطعام",
+          "🏠 يبني بيتًا"
+        ],
+        "optionsEn": [
+          "🎻 Singing and playing",
+          "🌾 Storing food",
+          "🏠 Building a house"
+        ],
+        "correctAnswer": "🎻 يغني ويلعب",
+        "explanationAr": "صحيح، بينما كانت النملة تجمع الطعام.",
+        "explanationEn": "Right, while the ant stored food.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-ag-2",
+        "type": "mcq",
+        "promptAr": "لماذا احتاج الصرصور مساعدة النملة في الشتاء؟",
+        "promptEn": "Why did the grasshopper need the ant's help in winter?",
+        "optionsAr": [
+          "🥶 لأنه لم يجهّز طعامًا ولا بيتًا دافئًا",
+          "😴 لأنه كان نائمًا",
+          "🎨 لأنه أراد أن يرسم"
+        ],
+        "optionsEn": [
+          "🥶 He had no food or warm home",
+          "😴 He was sleeping",
+          "🎨 He wanted to draw"
+        ],
+        "correctAnswer": "🥶 لأنه لم يجهّز طعامًا ولا بيتًا دافئًا",
+        "explanationAr": "العمل في وقته يجعل الراحة ممكنة.",
+        "explanationEn": "Working at the right time makes rest possible.",
+        "skill": "values"
+      },
+      {
+        "id": "q-ag-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "عندك وقت فراغ، ماذا تفعل؟",
+        "promptEn": "You have free time: what would you do?",
+        "optionsAr": [
+          "🎮 ألعب قليلًا",
+          "📚 أقرأ أو أتعلم شيئًا",
+          "🧹 أساعد في البيت"
+        ],
+        "optionsEn": [
+          "🎮 Play a little",
+          "📚 Read or learn something",
+          "🧹 Help at home"
+        ],
+        "correctAnswer": "🎮 ألعب قليلًا",
+        "optionCommentsAr": {
+          "🎮 ألعب قليلًا": "اللعب مهم! وله وقت.",
+          "📚 أقرأ أو أتعلم شيئًا": "رائع! التعلم في وقت الفراغ كنز.",
+          "🧹 أساعد في البيت": "قلب طيب! المساعدة تجعل البيت أسعد."
+        },
+        "optionCommentsEn": {
+          "🎮 Play a little": "Play matters! It has its time.",
+          "📚 Read or learn something": "Great! Learning in free time is a treasure.",
+          "🧹 Help at home": "Kind heart! Helping makes home happier."
+        },
+        "explanationAr": "كلها جميلة! وازن بين اللعب والتعلم والمساعدة.",
+        "explanationEn": "All are lovely! Balance play, learning and helping.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-boy-wolf",
+    "titleAr": "اختبار الراعي الصغير",
+    "titleEn": "The Shepherd Boy Quiz",
+    "storyId": "story-boy-wolf",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-bw-1",
+        "type": "mcq",
+        "promptAr": "لماذا لم يأتِ أهل القرية لمساعدة الراعي عندما جاء الذئب الحقيقي؟",
+        "promptEn": "Why did the villagers not help when the real wolf came?",
+        "optionsAr": [
+          "😡 لأنهم تعبوا من كذبه",
+          "😴 لأنهم كانوا نائمين",
+          "🌧️ لأن الجو كان ممطرًا"
+        ],
+        "optionsEn": [
+          "😡 They were tired of his lies",
+          "😴 They were asleep",
+          "🌧️ It was raining"
+        ],
+        "correctAnswer": "😡 لأنهم تعبوا من كذبه",
+        "explanationAr": "أحسنت! الكذب يفقد الثقة، حتى حين تقول الحقيقة.",
+        "explanationEn": "Well done! Lying loses trust, even when you tell the truth.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-bw-2",
+        "type": "mcq",
+        "promptAr": "لماذا كذب الراعي أول مرة؟",
+        "promptEn": "Why did the shepherd lie the first time?",
+        "optionsAr": [
+          "😜 لأنه ملّ وأراد أن يضحك",
+          "🐺 لأنه رأى ذئبًا صغيرًا",
+          "😨 لأنه كان خائفًا"
+        ],
+        "optionsEn": [
+          "😜 He was bored and wanted to laugh",
+          "🐺 He saw a small wolf",
+          "😨 He was scared"
+        ],
+        "correctAnswer": "😜 لأنه ملّ وأراد أن يضحك",
+        "explanationAr": "الملل لا يبرر إزعاج الآخرين؛ هناك طرق أحلى للعب.",
+        "explanationEn": "Boredom is no excuse to bother others; there are nicer ways to play.",
+        "skill": "values"
+      },
+      {
+        "id": "q-bw-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "قلت كذبة صغيرة واكتشفوها، ماذا تفعل؟",
+        "promptEn": "You told a small lie and they found out. What would you do?",
+        "optionsAr": [
+          "🙇 أعتذر وأقول الحقيقة",
+          "🤐 أسكت ولا أكررها",
+          "💬 أشرح لماذا كذبت"
+        ],
+        "optionsEn": [
+          "🙇 Apologize and tell the truth",
+          "🤐 Stay quiet and never repeat it",
+          "💬 Explain why I lied"
+        ],
+        "correctAnswer": "🙇 أعتذر وأقول الحقيقة",
+        "optionCommentsAr": {
+          "🙇 أعتذر وأقول الحقيقة": "شجاعة! الاعتذار يعيد الثقة.",
+          "🤐 أسكت ولا أكررها": "توبة صامتة! الأهم ألا تتكرر.",
+          "💬 أشرح لماذا كذبت": "مفيد! الشرح يساعد لكنه لا يكفي وحده."
+        },
+        "optionCommentsEn": {
+          "🙇 Apologize and tell the truth": "Brave! Apologizing rebuilds trust.",
+          "🤐 Stay quiet and never repeat it": "Quiet change! The key is not repeating it.",
+          "💬 Explain why I lied": "Useful! Explaining helps, but it is not enough alone."
+        },
+        "explanationAr": "أفضل شيء: اعتذار + حقيقة + عدم تكرار.",
+        "explanationEn": "Best: apologize, tell the truth, and do not repeat it.",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-fox-grapes",
+    "titleAr": "اختبار الثعلب والعنب",
+    "titleEn": "The Fox and the Grapes Quiz",
+    "storyId": "story-fox-grapes",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 25,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-fg-1",
+        "type": "mcq",
+        "promptAr": "هل أكل الثعلب العنب؟",
+        "promptEn": "Did the fox eat the grapes?",
+        "optionsAr": [
+          "🙅 لا، لم يصل إليها",
+          "😋 نعم، أكلها كلها",
+          "🍇 نعم، أكل واحدة"
+        ],
+        "optionsEn": [
+          "🙅 No, he could not reach them",
+          "😋 Yes, he ate them all",
+          "🍇 Yes, one grape"
+        ],
+        "correctAnswer": "🙅 لا، لم يصل إليها",
+        "explanationAr": "صحيح، العنب كان عاليًا جدًا.",
+        "explanationEn": "Right, the grapes were too high.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-fg-2",
+        "type": "mcq",
+        "promptAr": "لماذا قال الثعلب إن العنب حامض؟",
+        "promptEn": "Why did the fox say the grapes were sour?",
+        "optionsAr": [
+          "😔 لأنه لم يقدر أن يصل إليها",
+          "😖 لأنه ذاقها وكانت حامضة",
+          "🍋 لأنه لا يحب العنب"
+        ],
+        "optionsEn": [
+          "😔 He could not reach them",
+          "😖 He tasted them and they were sour",
+          "🍋 He does not like grapes"
+        ],
+        "correctAnswer": "😔 لأنه لم يقدر أن يصل إليها",
+        "explanationAr": "أحيانًا نلوم الأشياء حين نفشل، لكن الأفضل أن نحاول بطريقة أخرى.",
+        "explanationEn": "Sometimes we blame things when we fail; better to try another way.",
+        "skill": "values"
+      },
+      {
+        "id": "q-fg-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "حاولت لعبة وفشلت، ماذا تقول؟",
+        "promptEn": "You tried a game and failed. What do you say?",
+        "optionsAr": [
+          "🔁 سأحاول بطريقة جديدة",
+          "🙂 سأطلب من صديق أن يلعب معي",
+          "⏸️ سأرتاح ثم أعود"
+        ],
+        "optionsEn": [
+          "🔁 I will try a new way",
+          "🙂 I will ask a friend to play with me",
+          "⏸️ I will rest and come back"
+        ],
+        "correctAnswer": "🔁 سأحاول بطريقة جديدة",
+        "optionCommentsAr": {
+          "🔁 سأحاول بطريقة جديدة": "هذا عكس خطأ الثعلب! حاول بأسلوب مختلف.",
+          "🙂 سأطلب من صديق أن يلعب معي": "فكرة حلوة! اللعب مع صديق أحلى وأسهل.",
+          "⏸️ سأرتاح ثم أعود": "ذكي! الراحة تجعل العقل أنشط."
+        },
+        "optionCommentsEn": {
+          "🔁 I will try a new way": "That is the fox's opposite! Try differently.",
+          "🙂 I will ask a friend to play with me": "Sweet idea! Playing with a friend is easier and fun.",
+          "⏸️ I will rest and come back": "Smart! Rest makes the mind fresh."
+        },
+        "explanationAr": "كلها أفضل من قول «لا أريده»!",
+        "explanationEn": "All are better than saying “I don't want it anyway”!",
+        "skill": "values"
+      }
+    ]
+  },
+  {
+    "id": "quiz-bobby-star",
+    "titleAr": "اختبار بوبي والنجمة الصغيرة",
+    "titleEn": "Bobby and the Little Star Quiz",
+    "storyId": "story-bobby-star",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1700000000000,
+    "questions": [
+      {
+        "id": "q-bs-1",
+        "type": "mcq",
+        "promptAr": "لماذا فقدت النجمة لمعانها؟",
+        "promptEn": "Why did the star lose her sparkle?",
+        "optionsAr": [
+          "🌟 لأنها نسيت أن تفعل شيئًا لغيرها",
+          "😴 لأنها كانت نائمة",
+          "☁️ لأن الغيوم غطتها"
+        ],
+        "optionsEn": [
+          "🌟 She forgot to do things for others",
+          "😴 She was asleep",
+          "☁️ Clouds covered her"
+        ],
+        "correctAnswer": "🌟 لأنها نسيت أن تفعل شيئًا لغيرها",
+        "explanationAr": "صحيح، اللمعان عاد عندما ساعدت غيرها.",
+        "explanationEn": "Right, her sparkle returned when she helped others.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-bs-2",
+        "type": "mcq",
+        "promptAr": "كيف عاد لمعان النجمة؟",
+        "promptEn": "How did the star get her sparkle back?",
+        "optionsAr": [
+          "💛 بمساعدة الآخرين",
+          "🔋 بشحنها مثل البطارية",
+          "🎨 بطلاء جديد"
+        ],
+        "optionsEn": [
+          "💛 By helping others",
+          "🔋 By charging like a battery",
+          "🎨 With new paint"
+        ],
+        "correctAnswer": "💛 بمساعدة الآخرين",
+        "explanationAr": "اللطف يضيء القلب قبل السماء.",
+        "explanationEn": "Kindness lights the heart before the sky.",
+        "skill": "values"
+      },
+      {
+        "id": "q-bs-3",
+        "type": "mcq",
+        "acceptAny": true,
+        "promptAr": "صديقك حزين اليوم، ماذا تفعل؟",
+        "promptEn": "Your friend is sad today. What would you do?",
+        "optionsAr": [
+          "👂 أسمعه وأسأله ماذا حدث",
+          "🎲 ألعبه لعبة يحبها",
+          "🤗 أبقى معه بصمت"
+        ],
+        "optionsEn": [
+          "👂 Listen and ask what happened",
+          "🎲 Play a game he likes",
+          "🤗 Stay quietly with him"
+        ],
+        "correctAnswer": "👂 أسمعه وأسأله ماذا حدث",
+        "optionCommentsAr": {
+          "👂 أسمعه وأسأله ماذا حدث": "أذن صبورة! الاستماع أول مساعدة.",
+          "🎲 ألعبه لعبة يحبها": "جميل! اللعب يغيّر المزاج.",
+          "🤗 أبقى معه بصمت": "حضورك يكفي أحيانًا."
+        },
+        "optionCommentsEn": {
+          "👂 Listen and ask what happened": "Patient ear! Listening is the first help.",
+          "🎲 Play a game he likes": "Nice! Play changes the mood.",
+          "🤗 Stay quietly with him": "Sometimes your presence is enough."
+        },
+        "explanationAr": "كلها لطف! جرّب أن تسأل أولًا ثم تختار.",
+        "explanationEn": "All are kind! Try asking first, then choose.",
+        "skill": "values"
+      }
+    ]
+  }
+]

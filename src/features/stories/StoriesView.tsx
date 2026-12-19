@@ -600,7 +600,7 @@ export default function StoriesView() {
                 >
                   ✅ {ar ? 'أنهيت القصة' : 'Complete Story'}
                 </button>
-                {activeStory.quizId && (
+                {activeStory.quizId && currentFlatIdx === totalPageCount - 1 && (
                   <button
                     type="button"
                     onClick={() => {

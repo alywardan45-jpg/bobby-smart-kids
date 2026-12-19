@@ -109,7 +109,8 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-tortoise-hare"
   },
   {
     "id": "story-crow-pitcher",
@@ -221,7 +222,8 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-crow-pitcher"
   },
   {
     "id": "story-ant-grasshopper",
@@ -333,7 +335,8 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-ant-grasshopper"
   },
   {
     "id": "story-boy-wolf",
@@ -445,7 +448,8 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-boy-wolf"
   },
   {
     "id": "story-fox-grapes",
@@ -557,7 +561,8 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-fox-grapes"
   },
   {
     "id": "story-bobby-star",
@@ -670,6 +675,7 @@
         ]
       }
     ],
-    "contentVersion": 3
+    "contentVersion": 4,
+    "quizId": "quiz-bobby-star"
   }
 ]

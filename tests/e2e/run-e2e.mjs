@@ -13,6 +13,22 @@ try {
   process.exit(2);
 }
 
+// CI points CHROMIUM_PATH at the browser it installed; locally we use the system one.
+const CHROMIUM_PATH = process.env.CHROMIUM_PATH || '/usr/bin/chromium';
+
+// Full E2E suite: `node tests/e2e/run-e2e.mjs` runs it after the smoke flow;
+// `--smoke` keeps the old quick behavior.
+const SUITE = [
+  'reader-rtl',
+  'reader-speech',
+  'completion',
+  'offline',
+  'children',
+  'a11y',
+  'parent-gate',
+  'stories',
+];
+
 const outDir = path.resolve('test-results/e2e-screenshots');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -23,7 +39,7 @@ async function main() {
   await new Promise((r) => setTimeout(r, 2500));
 
   const browser = await chromium.launch({
-    executablePath: '/usr/bin/google-chrome',
+    executablePath: CHROMIUM_PATH,
     args: ['--no-sandbox'],
   });
 
@@ -93,6 +109,23 @@ async function main() {
   } finally {
     await browser.close();
     srv.kill('SIGKILL');
+  }
+
+  if (!process.argv.includes('--smoke')) {
+    const failed = [];
+    for (const name of SUITE) {
+      console.log(`\n===== ${name} =====`);
+      const code = await new Promise((resolve) => {
+        const child = spawn(process.execPath, [`tests/e2e/${name}.mjs`], { stdio: 'inherit' });
+        child.on('exit', (exitCode) => resolve(exitCode ?? 1));
+      });
+      if (code !== 0) failed.push(name);
+    }
+    if (failed.length > 0) {
+      console.error(`\nE2E suite failed: ${failed.join(', ')}`);
+      process.exit(1);
+    }
+    console.log('\nE2E suite passed.');
   }
   process.exit(0);
 }

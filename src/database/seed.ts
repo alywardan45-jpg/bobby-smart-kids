@@ -51,7 +51,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الحيوانات', 'الأخلاق', 'التعاون'],
     quizId: 'quiz-lion-mouse',
     rewardPoints: 30,
-    contentVersion: 3,
+    contentVersion: 4,
     createdAt: Date.now() - 300000,
     chapters: [
       {
@@ -165,7 +165,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الفضاء', 'العلوم', 'بوبي'],
     quizId: 'quiz-space',
     rewardPoints: 40,
-    contentVersion: 3,
+    contentVersion: 4,
     createdAt: Date.now() - 200000,
     chapters: [
       {
@@ -267,8 +267,9 @@ export const INITIAL_STORIES: Story[] = [
     language: 'both',
     category: 'القيم والأخلاق',
     tags: ['الصدق', 'الأمانة'],
+    quizId: 'quiz-honest-woodcutter',
     rewardPoints: 45,
-    contentVersion: 3,
+    contentVersion: 4,
     createdAt: Date.now() - 100000,
     chapters: [
       {
@@ -379,8 +380,9 @@ export const INITIAL_STORIES: Story[] = [
     language: 'both',
     category: 'القيم والأخلاق',
     tags: ['التعاون', 'الوفاء', 'الحيوانات'],
+    quizId: 'quiz-ant-dove',
     rewardPoints: 30,
-    contentVersion: 3,
+    contentVersion: 4,
     createdAt: Date.now() - 60000,
     chapters: [
       {
@@ -491,7 +493,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['مغامرة', 'ألغاز', 'بوبي'],
     quizId: 'quiz-bobby-treasure',
     rewardPoints: 60,
-    contentVersion: 3,
+    contentVersion: 4,
     createdAt: Date.now() - 10000,
     chapters: [
       {
@@ -861,6 +863,7 @@ export async function ensureSeeded(): Promise<void> {
     }
   }
   await syncRemoteStories();
+  await syncRemoteQuizzes();
   const seedMeta = await db.meta.get('seedVersion');
   if (seedMeta?.value !== String(SEED_VERSION)) {
     const initialBooks = await loadInitialBooks();
@@ -918,5 +921,26 @@ export async function syncRemoteStories(): Promise<void> {
     }
   } catch {
     /* offline or missing file: keep local library */
+  }
+}
+
+// Dynamic quizzes: ./content/quizzes.json is upserted by quiz id, and only when its
+// contentVersion is newer. quizAttempts live in another table and are never touched,
+// so a child's history survives every content update.
+export async function syncRemoteQuizzes(): Promise<void> {
+  try {
+    const res = await fetch('./content/quizzes.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const list = (await res.json()) as Quiz[];
+    if (!Array.isArray(list)) return;
+    for (const quiz of list) {
+      if (!quiz?.id || !Array.isArray(quiz.questions)) continue;
+      const existing = await db.quizzes.get(quiz.id);
+      if (!existing || (existing.contentVersion ?? 0) < (quiz.contentVersion ?? 0)) {
+        await db.quizzes.put(quiz);
+      }
+    }
+  } catch {
+    /* offline or missing file: keep local quizzes */
   }
 }

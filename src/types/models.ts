@@ -137,6 +137,11 @@ export interface Question {
   explanationAr: string;
   explanationEn: string;
   skill: string;
+  /** Reflection question: every option is accepted and counts as correct. */
+  acceptAny?: boolean;
+  /** Friendly feedback per option (keyed by the option text) for acceptAny questions. */
+  optionCommentsAr?: Record<string, string>;
+  optionCommentsEn?: Record<string, string>;
 }
 
 export interface Quiz {
@@ -148,6 +153,8 @@ export interface Quiz {
   difficulty: 'easy' | 'medium' | 'hard';
   questions: Question[];
   rewardPoints: number;
+  /** Bumped when the quiz content changes, so installed apps refresh it safely. */
+  contentVersion?: number;
   createdAt: number;
 }
 

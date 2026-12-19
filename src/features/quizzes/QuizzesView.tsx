@@ -31,7 +31,13 @@ export default function QuizzesView() {
 
   const handleSubmit = async () => {
     if (!activeQuiz || !activeChild) return;
-    const res = await submitQuizAttempt(activeChild.id, activeQuiz, answers);
+    // Reflection questions (acceptAny) take every option as correct: score them
+    // with the stored key, while the UI still shows the option the child picked.
+    const scoringAnswers = { ...answers };
+    for (const q of activeQuiz.questions) {
+      if (q.acceptAny && answers[q.id]) scoringAnswers[q.id] = q.correctAnswer;
+    }
+    const res = await submitQuizAttempt(activeChild.id, activeQuiz, scoringAnswers);
     setAttempt(res);
     if (res.score >= 50) playSuccessChime();
     else playErrorSound();
@@ -76,12 +82,23 @@ export default function QuizzesView() {
             const opts = ar ? q.optionsAr ?? [] : q.optionsEn ?? [];
             const selected = answers[q.id] ?? '';
             const isCorrect = attempt && selected.trim() === q.correctAnswer.trim();
+            const reflectionComment = q.acceptAny
+              ? ar
+                ? q.optionCommentsAr?.[selected]
+                : q.optionCommentsEn?.[selected]
+              : undefined;
 
             return (
               <div key={q.id} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
                 <p className="font-bold text-slate-800">
                   {idx + 1}. {ar ? q.promptAr : q.promptEn}
                 </p>
+
+                {q.acceptAny && (
+                  <p className="mt-1 text-xs font-bold text-purple-600">
+                    {ar ? 'كل الإجابات مقبولة — اختر ما يناسبك 💬' : 'Every answer is welcome — pick what fits you 💬'}
+                  </p>
+                )}
 
                 {q.type === 'fill_blank' ? (
                   <input
@@ -113,9 +130,13 @@ export default function QuizzesView() {
                 )}
 
                 {attempt && (
-                  <p className={`mt-2 text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {isCorrect ? '✅ ' : '❌ '}
-                    {ar ? q.explanationAr : q.explanationEn}
+                  <p
+                    className={`mt-2 text-xs font-bold ${
+                      q.acceptAny ? 'text-purple-600' : isCorrect ? 'text-emerald-600' : 'text-rose-600'
+                    }`}
+                  >
+                    {q.acceptAny ? '💬 ' : isCorrect ? '✅ ' : '❌ '}
+                    {reflectionComment ?? (ar ? q.explanationAr : q.explanationEn)}
                   </p>
                 )}
               </div>
