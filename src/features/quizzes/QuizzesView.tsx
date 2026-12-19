@@ -46,7 +46,7 @@ export default function QuizzesView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="quiz-view space-y-6">
       <div className="flex flex-wrap gap-2">
         {quizzes.map((q) => (
           <button
@@ -59,7 +59,7 @@ export default function QuizzesView() {
               setAttempt(null);
             }}
             className={`rounded-2xl px-4 py-2 text-sm font-bold ${
-              activeQuiz?.id === q.id ? 'bg-emerald-500 text-white shadow' : 'bg-white text-slate-700'
+              activeQuiz?.id === q.id ? 'bg-emerald-700 text-white shadow' : 'bg-white text-slate-700'
             }`}
           >
             ❓ {ar ? q.titleAr : q.titleEn}
@@ -147,7 +147,7 @@ export default function QuizzesView() {
             <button
               type="button"
               onClick={handleSubmit}
-              className="rounded-2xl bg-emerald-500 px-6 py-3 font-bold text-white shadow hover:bg-emerald-600"
+              className="rounded-2xl bg-emerald-700 px-6 py-3 font-bold text-white shadow hover:bg-emerald-800"
             >
               {ar ? 'تحقق من الإجابات' : 'Submit Answers'}
             </button>

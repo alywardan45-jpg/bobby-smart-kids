@@ -143,6 +143,73 @@ try {
   await page.waitForTimeout(600);
   await both('parent-dashboard-ar');
 
+  // Stories: reader, lesson page and quiz (light), then night mode.
+  const storyShelf = () =>
+    page.locator('section').filter({ has: page.getByRole('heading', { name: /القصص المصورة/ }) });
+  const openStory = async (index) => {
+    await page.getByRole('navigation', { name: 'التنقل السفلي' }).getByRole('button', { name: 'المكتبة' }).click();
+    await page.getByRole('heading', { name: /القصص المصورة/ }).waitFor({ timeout: 15000 });
+    await storyShelf().getByRole('button').nth(index).click();
+    await page.getByRole('button', { name: 'التالي →' }).waitFor({ timeout: 15000 });
+  };
+  const goToLastStoryPage = async () => {
+    for (let i = 0; i < 15; i += 1) {
+      const next = page.getByRole('button', { name: 'التالي →' });
+      if (await next.isDisabled()) return;
+      const before = Number((await page.locator('body').innerText()).match(/صفحة (\d+) من/)?.[1] ?? 0);
+      await next.click();
+      await page.waitForFunction((previous) => {
+        const match = document.body.innerText.match(/صفحة (\d+) من/);
+        return match && Number(match[1]) > previous;
+      }, before);
+    }
+  };
+
+  await openStory(0);
+  await both('stories-ar');
+  await goToLastStoryPage();
+  await both('story-lesson-ar');
+  await page.getByRole('button', { name: 'اختبار القصة' }).click();
+  await page.getByRole('button', { name: 'تحقق من الإجابات' }).waitFor({ timeout: 15000 });
+  await both('story-quiz-ar');
+
+  // Night mode through the parent dashboard, then a fresh story in the dark theme.
+  await page.getByRole('navigation', { name: 'التنقل السفلي' }).getByRole('button', { name: 'الأهل' }).click();
+  const nightGate = page.getByRole('dialog', { name: 'بوابة الأهل' });
+  await nightGate.waitFor({ timeout: 15000 });
+  await solveMathChallenge(page, nightGate);
+  await page.getByRole('heading', { name: /لوحة تحكم ولي الأمر/ }).waitFor({ timeout: 15000 });
+  await page.getByRole('button', { name: 'ليلي' }).click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'night');
+
+  await openStory(1);
+  await both('stories-night-ar');
+  await goToLastStoryPage();
+  await both('story-lesson-night-ar');
+
+  // English in the same night theme, then back to light for the styleguide.
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await page.waitForFunction(() => document.documentElement.dir === 'ltr');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await both('story-lesson-en');
+  await page.getByRole('navigation', { name: 'Bottom navigation' }).getByRole('button', { name: 'Library' }).click();
+  await page.getByRole('heading', { name: /Illustrated Stories/ }).waitFor({ timeout: 15000 });
+  await page.locator('section').filter({ has: page.getByRole('heading', { name: /Illustrated Stories/ }) }).getByRole('button').nth(2).click();
+  await page.getByRole('button', { name: 'Next →' }).waitFor({ timeout: 15000 });
+  await both('stories-en');
+  await page.getByRole('navigation', { name: 'Bottom navigation' }).getByRole('button', { name: 'Parents' }).click();
+  const enGate = page.getByRole('dialog', { name: 'Parent Gate' });
+  await enGate.waitFor({ timeout: 15000 });
+  await solveMathChallenge(page, enGate);
+  await page.getByRole('heading', { name: /Parent Dashboard/ }).waitFor({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Light' }).click();
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.getByRole('button', { name: 'AR', exact: true }).click();
+  await page.waitForFunction(() => document.documentElement.dir === 'rtl');
+  await page.setViewportSize({ width: 390, height: 844 });
+
   // Styleguide
   await page.goto(`${BASE}/#styleguide`, { waitUntil: 'domcontentloaded' });
   await page.reload({ waitUntil: 'domcontentloaded' });

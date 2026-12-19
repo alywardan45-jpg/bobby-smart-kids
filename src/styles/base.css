@@ -74,3 +74,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Story reader controls: every interactive element keeps the 44px touch floor
+   (the volume slider is only 16px tall by default). */
+.story-reader button,
+.story-reader select,
+.story-reader input[type='range'] {
+  min-height: var(--tap-min);
+}
+.story-reader button {
+  min-width: var(--tap-min);
+}
+
+/* Quiz screen controls keep the 44px touch floor too. */
+.quiz-view button {
+  min-height: var(--tap-min);
+}

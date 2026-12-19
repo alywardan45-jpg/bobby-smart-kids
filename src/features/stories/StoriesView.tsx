@@ -334,7 +334,7 @@ export default function StoriesView() {
   const totalPageCount = flatPages.length || 1;
 
   return (
-    <div className="space-y-6">
+    <div className="story-reader space-y-6">
       <audio ref={audioRef} className="hidden" />
       <Toast open={Boolean(resumeToast)} onClose={() => setResumeToast('')} message={resumeToast} />
 
@@ -357,12 +357,12 @@ export default function StoriesView() {
               completedRef.current = false;
             }}
             className={`relative rounded-2xl px-4 py-2 text-sm font-bold transition ${
-              activeStory?.id === s.id ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-700 hover:bg-orange-50'
+              activeStory?.id === s.id ? 'bg-orange-700 text-white shadow-md' : 'bg-white text-slate-700 hover:bg-orange-50'
             }`}
           >
             {s.coverEmoji} {ar ? s.titleAr : s.titleEn}
             {Date.now() - s.createdAt < 3 * 86_400_000 && (
-              <span className="absolute -top-2 -start-2 rounded-full bg-rose-500 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
+              <span className="absolute -top-2 -start-2 rounded-full bg-rose-600 px-1.5 py-0.5 text-[9px] font-black text-white shadow">
                 {ar ? 'جديد!' : 'NEW'}
               </span>
             )}
@@ -461,16 +461,16 @@ export default function StoriesView() {
                 >
                   {favorite ? '❤️' : '🤍'}
                 </button>
-                <button type="button" onClick={() => setFontSize((f) => Math.max(14, f - 2))} className="rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-bold">
+                <button type="button" onClick={() => setFontSize((f) => Math.max(14, f - 2))} className="rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-700">
                   A-
                 </button>
-                <button type="button" onClick={() => setFontSize((f) => Math.min(28, f + 2))} className="rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-bold">
+                <button type="button" onClick={() => setFontSize((f) => Math.min(28, f + 2))} className="rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-700">
                   A+
                 </button>
                 <button
                   type="button"
                   onClick={() => setLineHeight((lh) => (lh === 1.9 ? 2.3 : 1.9))}
-                  className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold"
+                  className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700"
                 >
                   ↕️
                 </button>
@@ -522,7 +522,7 @@ export default function StoriesView() {
                 </button>
               )}
               {narrState === 'paused' && (
-                <button type="button" onClick={togglePause} className="rounded-2xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-white shadow">
+                <button type="button" onClick={togglePause} className="rounded-2xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow">
                   ▶️ {ar ? 'استكمال' : 'Resume'}
                 </button>
               )}
@@ -534,7 +534,7 @@ export default function StoriesView() {
               <select
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="rounded-xl bg-white px-2 py-2 text-xs font-bold ring-1 ring-slate-200"
+                className="rounded-xl bg-white px-2 py-2 text-xs font-bold text-slate-700 ring-1 ring-slate-200"
                 aria-label={ar ? 'السرعة' : 'Speed'}
               >
                 <option value={0.75}>🐢 0.75x</option>
@@ -591,7 +591,7 @@ export default function StoriesView() {
                   type="button"
                   disabled={chapterIdx === 0 && pageIdx === 0}
                   onClick={goPrev}
-                  className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold transition hover:bg-slate-200 disabled:opacity-40"
+                  className="rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-200 disabled:opacity-40"
                 >
                   {ar ? '← السابق' : '← Previous'}
                 </button>
@@ -599,7 +599,7 @@ export default function StoriesView() {
                   type="button"
                   disabled={chapterIdx === activeStory.chapters.length - 1 && pageIdx === currentChapter.pages.length - 1}
                   onClick={goNext}
-                  className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-600 disabled:opacity-40"
+                  className="rounded-xl bg-orange-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-800 disabled:opacity-40"
                 >
                   {ar ? 'التالي →' : 'Next →'}
                 </button>
@@ -609,7 +609,7 @@ export default function StoriesView() {
                 <button
                   type="button"
                   onClick={handleCompleteStory}
-                  className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-600"
+                  className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-800"
                 >
                   ✅ {ar ? 'أنهيت القصة' : 'Complete Story'}
                 </button>

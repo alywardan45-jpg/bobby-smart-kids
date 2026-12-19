@@ -19,6 +19,9 @@ export function BottomNav({ route, lang, items, onNavigate }: BottomNavProps) {
       className="bobby-glass fixed inset-x-0 bottom-0 z-40 flex items-center justify-around lg:hidden"
       style={{
         minHeight: '68px',
+        // Opaque surface (not the translucent glass) so theme contrast is exact
+        // for auditors and low-vision users; the blur added nothing here.
+        backgroundColor: 'var(--surface)',
         paddingBlockStart: 'var(--space-1)',
         paddingBlockEnd: 'calc(var(--space-1) + env(safe-area-inset-bottom))',
         paddingInline: 'var(--space-2)',
