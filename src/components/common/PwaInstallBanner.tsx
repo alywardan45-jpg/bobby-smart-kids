@@ -16,14 +16,6 @@ export default function PwaInstallBanner() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Register Service Worker only in http/https contexts (never fail on file://)
-    if (
-      'serviceWorker' in navigator &&
-      (window.location.protocol === 'https:' || window.location.protocol === 'http:')
-    ) {
-      navigator.serviceWorker.register('./sw.js').catch(() => undefined);
-    }
-
     const isStandalone =
       window.matchMedia?.('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true;

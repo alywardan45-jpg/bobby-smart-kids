@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import PwaInstallBanner from '../components/common/PwaInstallBanner';
+import { BottomNav, BobbyMascot, Button, Toast, TopBar, type NavItem } from '../components/ui';
+import { applyServiceWorkerUpdate, registerServiceWorker } from '../pwa/register';
 import { overrideScreenTimeForToday, tickLearningSession } from '../engines/screen-time';
 import { verifyPin } from '../security/pin';
-import { useAppStore, type AppRoute } from '../store/useAppStore';
-import { getSoundMuted, playClickSound, setSoundMuted } from '../utils/sound';
+import { useAppStore } from '../store/useAppStore';
+import { playClickSound } from '../utils/sound';
 import DashboardView from '../features/dashboard/DashboardView';
 import LibraryView from '../features/library/LibraryView';
 import StoriesView from '../features/stories/StoriesView';
@@ -12,32 +14,123 @@ import QuizzesView from '../features/quizzes/QuizzesView';
 import GamesView from '../features/games/GamesView';
 import BobbyLocalView from '../features/bobby/BobbyLocalView';
 import GeminiVoiceView from '../features/gemini-voice/GeminiVoiceView';
-import ParentDashboardView from '../features/parent/ParentDashboardView';
 import ContentManagerView from '../features/content-manager/ContentManagerView';
 
+// Route-level code splitting: heavy, rarely-first screens load on demand.
+const StyleguideView = lazy(() => import('../features/styleguide/StyleguideView'));
+const ParentDashboardView = lazy(() => import('../features/parent/ParentDashboardView'));
+const FavoritesView = lazy(() => import('../features/favorites/FavoritesView'));
+const AchievementsView = lazy(() => import('../features/achievements/AchievementsView'));
+import WelcomeView from '../features/welcome/WelcomeView';
+
+function AmbientBackground() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(circle at 12% 10%, var(--shelf-50) 0, transparent 42%), radial-gradient(circle at 88% 8%, var(--lav-50) 0, transparent 36%), radial-gradient(circle at 50% 96%, var(--mint-50) 0, transparent 42%), var(--bg)',
+      }}
+    >
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+        style={{ opacity: 0.35 }}
+      >
+        <g className="ambient-drift-a">
+          <path
+            d="M120 140 Q140 110 175 120 Q200 95 235 120 Q260 122 260 145 Q260 165 235 165 L140 165 Q115 165 120 140 Z"
+            fill="var(--white)"
+          />
+        </g>
+        <g className="ambient-drift-b">
+          <path
+            d="M900 180 Q920 155 950 165 Q975 140 1005 165 Q1025 168 1025 186 Q1025 204 1005 204 L915 204 Q895 204 900 180 Z"
+            fill="var(--white)"
+          />
+        </g>
+        <g className="ambient-float-a">
+          <polygon
+            points="180,360 186,374 202,376 190,386 193,402 180,394 167,402 170,386 158,376 174,374"
+            fill="var(--sun)"
+          />
+        </g>
+        <g className="ambient-float-b">
+          <polygon
+            points="1030,480 1035,492 1048,493 1038,502 1041,515 1030,508 1019,515 1022,502 1012,493 1025,492"
+            fill="var(--shelf-300)"
+          />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function AppShell() {
-  const { ready, storageError, route, lang, activeChild, parentSettings, setRoute, setLang, init, setGeminiApiKey } = useAppStore();
+  const {
+    ready,
+    storageError,
+    route,
+    lang,
+    soundMuted,
+    readerOpen,
+    activeChild,
+    parentSettings,
+    setRoute,
+    setLang,
+    setSoundMuted,
+    init,
+    setGeminiApiKey,
+    showWelcome,
+  } = useAppStore();
   const ar = lang === 'ar';
-  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
   const [screenTimeLocked, setScreenTimeLocked] = useState(false);
   const [unlockPin, setUnlockPin] = useState('');
-  const [soundOn, setSoundOn] = useState(() => !getSoundMuted());
+  const [retrying, setRetrying] = useState(false);
+  const [updateReady, setUpdateReady] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  // PWA: register the worker, but only offer updates (never swap silently).
+  useEffect(() => {
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    registerServiceWorker(() => setUpdateReady(true));
+  }, []);
+
+  const retryInit = async () => {
+    setRetrying(true);
+    try {
+      await init();
+    } finally {
+      setRetrying(false);
+    }
+  };
 
   useEffect(() => {
     void init();
-    const on = () => setIsOnline(true);
-    const off = () => setIsOnline(false);
-    // defensive: never leave the parent fallback key in memory after the page goes away
     const onHide = () => setGeminiApiKey('');
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
     window.addEventListener('pagehide', onHide);
     return () => {
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
       window.removeEventListener('pagehide', onHide);
     };
   }, [init, setGeminiApiKey]);
+
+  // Temporary design system preview: open the app at /#styleguide
+  useEffect(() => {
+    if (window.location.hash === '#styleguide') setRoute('styleguide');
+  }, [setRoute]);
+
+  // Move focus to main heading on route change for keyboard/screen-reader accessibility
+  useEffect(() => {
+    if (!ready) return;
+    const h1 = mainRef.current?.querySelector('h1');
+    if (h1 instanceof HTMLElement) {
+      if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }
+  }, [route, ready]);
 
   // Screen-time session tracking (ticks every 15s while child uses the app)
   useEffect(() => {
@@ -54,25 +147,160 @@ function AppShell() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFF8F2]">
-        <div className="text-center">
-          <img src="./assets/icons/bobby-owl.svg" alt="Bobby" className="mx-auto h-16 w-16 animate-bounce" />
-          <p className="mt-3 font-bold text-slate-700">جاري تجهيز مكتبة بوبي...</p>
+      <div
+        className="min-h-dvh"
+        style={{ backgroundColor: 'var(--bg)' }}
+        aria-busy="true"
+      >
+        <p role="status" className="sr-only">
+          جاري تجهيز مكتبة بوبي...
+        </p>
+        <div
+          className="bobby-glass"
+          style={{ height: '72px', borderRadius: '0 0 24px 24px' }}
+        />
+        <div
+          className="mx-auto w-full"
+          style={{ maxWidth: '1200px', padding: 'var(--space-5) var(--space-4)' }}
+        >
+          <div
+            className="bobby-skeleton"
+            style={{ height: '200px', borderRadius: 'var(--radius-lg)' }}
+          />
+          <div
+            className="grid grid-cols-3"
+            style={{ gap: 'var(--space-3)', marginBlockStart: 'var(--space-4)' }}
+          >
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="bobby-skeleton"
+                style={{ height: '72px', borderRadius: 'var(--radius-md)' }}
+              />
+            ))}
+          </div>
+          <div
+            className="grid"
+            style={{
+              gap: 'var(--space-4)',
+              marginBlockStart: 'var(--space-5)',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+            }}
+          >
+            {Array.from({ length: 8 }, (_, i) => (
+              <div
+                key={i}
+                className="bobby-skeleton"
+                style={{ aspectRatio: '3 / 4', borderRadius: 'var(--radius-md)' }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
+  if (storageError && !activeChild) {
+    return (
+      <div
+        className="flex min-h-dvh items-center justify-center p-6 text-center"
+        style={{ backgroundColor: 'var(--bg)', color: 'var(--ink)' }}
+      >
+        <div
+          className="max-w-md"
+          style={{
+            backgroundColor: 'var(--surface)',
+            borderRadius: 'var(--radius-lg)',
+            padding: 'var(--space-6)',
+            boxShadow: 'var(--shadow-lg)',
+            border: '1px solid var(--line)',
+          }}
+        >
+          <BobbyMascot mood="sad" size={120} className="mx-auto" />
+          <h1
+            style={{
+              marginBlockStart: 'var(--space-3)',
+              fontSize: 'var(--fs-lg)',
+              fontWeight: 800,
+              color: 'var(--ink)',
+            }}
+          >
+            حصلت مشكلة في تحميل المكتبة
+          </h1>
+          <p
+            style={{
+              marginBlockStart: 'var(--space-2)',
+              fontSize: 'var(--fs-sm)',
+              color: 'var(--ink-muted)',
+            }}
+          >
+            {storageError}
+          </p>
+          <p
+            style={{
+              marginBlockStart: 'var(--space-1)',
+              fontSize: 'var(--fs-xs)',
+              color: 'var(--ink-muted)',
+            }}
+          >
+            لو أول مرة تفتح التطبيق، اتأكد إن الاتصال بالنت شغال عشان كتب بوبي تتحمّل.
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            className="w-full"
+            style={{ marginBlockStart: 'var(--space-4)' }}
+            onClick={() => void retryInit()}
+            disabled={retrying}
+          >
+            {retrying ? 'بنجرب تاني...' : 'جرّب تاني'}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (showWelcome) {
+    return <WelcomeView />;
+  }
+
   if (screenTimeLocked && route !== 'parent' && activeChild) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFF8F2] p-6 text-center">
-        <div className="max-w-md rounded-3xl bg-white p-8 shadow-lg">
-          <div className="text-5xl">🦉⏰</div>
-          <h2 className="mt-4 text-xl font-extrabold text-slate-900">
+      <div
+        className="flex min-h-dvh items-center justify-center p-6 text-center"
+        style={{ backgroundColor: 'var(--bg)' }}
+      >
+        <div
+          className="max-w-md"
+          style={{
+            backgroundColor: 'var(--surface)',
+            borderRadius: 'var(--radius-lg)',
+            padding: 'var(--space-6)',
+            boxShadow: 'var(--shadow-lg)',
+            border: '1px solid var(--line)',
+          }}
+        >
+          <BobbyMascot mood="sleepy" size={120} className="mx-auto" />
+          <h2
+            style={{
+              marginBlockStart: 'var(--space-3)',
+              fontSize: 'var(--fs-lg)',
+              fontWeight: 800,
+              color: 'var(--ink)',
+            }}
+          >
             {ar ? 'انتهى وقت التعلم اليومي!' : 'Daily Screen Time Reached!'}
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            {ar ? 'أحسنت اليوم يا بطل! حان وقت الراحة واللعب خارج الشاشة.' : 'Great job today! Time to rest your eyes.'}
+          <p
+            style={{
+              marginBlockStart: 'var(--space-2)',
+              fontSize: 'var(--fs-sm)',
+              color: 'var(--ink-muted)',
+            }}
+          >
+            {ar
+              ? 'أحسنت اليوم يا بطل! حان وقت الراحة واللعب خارج الشاشة.'
+              : 'Great job today! Time to rest your eyes.'}
           </p>
           {parentSettings?.pinHash && (
             <div className="mt-4 flex gap-2">
@@ -82,7 +310,15 @@ function AppShell() {
                 value={unlockPin}
                 onChange={(e) => setUnlockPin(e.target.value)}
                 placeholder={ar ? 'رمز ولي الأمر للتمديد' : 'Parent PIN'}
-                className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-center text-sm"
+                className="flex-1 text-center"
+                style={{
+                  minHeight: 'var(--tap-min)',
+                  borderRadius: 'var(--radius-pill)',
+                  border: '1px solid var(--line)',
+                  backgroundColor: 'var(--surface-2)',
+                  paddingInline: 'var(--space-3)',
+                  fontSize: 'var(--fs-sm)',
+                }}
               />
               <button
                 type="button"
@@ -93,7 +329,15 @@ function AppShell() {
                     setUnlockPin('');
                   }
                 }}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white"
+                style={{
+                  minHeight: 'var(--tap-min)',
+                  paddingInline: 'var(--space-4)',
+                  borderRadius: 'var(--radius-pill)',
+                  backgroundColor: 'var(--teal-700)',
+                  color: 'var(--white)',
+                  fontWeight: 800,
+                  fontSize: 'var(--fs-sm)',
+                }}
               >
                 {ar ? 'فتح' : 'Unlock'}
               </button>
@@ -104,102 +348,123 @@ function AppShell() {
     );
   }
 
-  const navItems: { id: AppRoute; icon: string; labelAr: string; labelEn: string }[] = [
-    { id: 'dashboard', icon: '🏠', labelAr: 'الرئيسية', labelEn: 'Home' },
+  const desktopNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
-    { id: 'stories', icon: '📖', labelAr: 'القصص', labelEn: 'Stories' },
-    { id: 'quizzes', icon: '❓', labelAr: 'الاختبارات', labelEn: 'Quizzes' },
-    { id: 'games', icon: '🎮', labelAr: 'الألعاب', labelEn: 'Games' },
-    { id: 'bobby', icon: '💬', labelAr: 'بوبي المحلي', labelEn: 'Bobby Local' },
-    { id: 'voice', icon: '🎙️', labelAr: 'المساعد الصوتي', labelEn: 'Voice AI' },
-    { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'ولي الأمر', labelEn: 'Parent' },
+    { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
+    { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
+    { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'لوحة الأهل', labelEn: 'Parents' },
+  ];
+
+  // Max 4 tabs: Library / Favorites / Achievements / Parents
+  const mobileNavItems: NavItem[] = [
+    { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
+    { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
+    { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
+    { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'الأهل', labelEn: 'Parents' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFF8F2] text-slate-900">
-      {storageError && (
-        <div role="alert" className="bg-rose-600 px-4 py-2 text-center text-xs font-bold text-white">
-          {storageError}
-        </div>
-      )}
+    <div className="relative min-h-dvh" style={{ color: 'var(--ink)' }}>
+      <AmbientBackground />
 
-      <header className="sticky top-0 z-30 border-b border-orange-100 bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => {
-              playClickSound();
-              setRoute('dashboard');
+      <div className="relative z-10 flex min-h-dvh flex-col">
+        {storageError && (
+          <div
+            role="alert"
+            className="text-center font-bold"
+            style={{
+              backgroundColor: 'var(--heart)',
+              color: 'var(--ink)',
+              padding: 'var(--space-2) var(--space-4)',
+              fontSize: 'var(--fs-xs)',
             }}
-            className="flex items-center gap-2 text-lg font-black text-orange-600"
           >
-            <img src="./assets/icons/bobby-owl.svg" alt="" className="h-9 w-9 rounded-xl shadow-sm" />
-            <span>{ar ? 'مكتبة بوبي الذكية' : 'Bobby Smart Kids'}</span>
-          </button>
-
-          <nav className="nav-scroll flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible" aria-label="Main navigation">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  playClickSound();
-                  setRoute(item.id);
-                }}
-                className={`min-h-[40px] shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-                  route === item.id ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-700 hover:bg-orange-50'
-                }`}
-              >
-                {item.icon} {ar ? item.labelAr : item.labelEn}
-              </button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            {activeChild && (
-              <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-800">
-                ⭐ {activeChild.points} | L{activeChild.level}
-              </span>
-            )}
-            <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${isOnline ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
-              {isOnline ? (ar ? 'متصل' : 'Online') : ar ? 'أوفلاين' : 'Offline'}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !soundOn;
-                setSoundOn(next);
-                setSoundMuted(!next);
-                if (next) playClickSound();
-              }}
-              title={ar ? (soundOn ? 'كتم الأصوات' : 'تشغيل الأصوات') : soundOn ? 'Mute sounds' : 'Unmute sounds'}
-              className="rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
-            >
-              {soundOn ? '🔊' : '🔇'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang(ar ? 'en' : 'ar')}
-              className="rounded-xl border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
-            >
-              {ar ? 'EN' : 'عربي'}
-            </button>
+            {storageError}
           </div>
-        </div>
-      </header>
+        )}
 
-      <main className="mx-auto max-w-6xl px-4 py-6">
-        {route === 'dashboard' && <DashboardView />}
-        {route === 'library' && <LibraryView />}
-        {route === 'stories' && <StoriesView />}
-        {route === 'quizzes' && <QuizzesView />}
-        {route === 'games' && <GamesView />}
-        {route === 'bobby' && <BobbyLocalView />}
-        {route === 'voice' && <GeminiVoiceView />}
-        {route === 'parent' && <ParentDashboardView />}
-        {route === 'content' && <ContentManagerView />}
-      </main>
-      <PwaInstallBanner />
+        {!readerOpen && (
+          <TopBar
+            route={route}
+            lang={lang}
+            activeChild={activeChild}
+            soundOn={!soundMuted}
+            navItems={desktopNavItems}
+            onNavigate={setRoute}
+            onToggleLang={setLang}
+            onToggleSound={() => {
+              const nextMuted = !soundMuted;
+              setSoundMuted(nextMuted);
+              if (!nextMuted) playClickSound();
+            }}
+          />
+        )}
+
+        <main
+          ref={mainRef}
+          className="mx-auto w-full flex-1"
+          style={{
+            maxWidth: '1200px',
+            paddingInline: readerOpen ? '0' : 'var(--space-4)',
+            paddingBlockStart: readerOpen ? '0' : 'var(--space-5)',
+            paddingBlockEnd: readerOpen
+              ? '0'
+              : 'calc(68px + env(safe-area-inset-bottom) + var(--space-5))',
+          }}
+        >
+          <Suspense
+            fallback={
+              <div
+                className="flex flex-col items-center justify-center gap-3"
+                style={{ minHeight: '40dvh', color: 'var(--ink)' }}
+                role="status"
+                aria-live="polite"
+              >
+                <BobbyMascot mood="reading" size={96} />
+                <p style={{ fontWeight: 800, fontSize: 'var(--fs-sm)' }}>
+                  {ar ? 'بوبي بيجهّز الصفحة...' : 'Bobby is getting the page ready...'}
+                </p>
+              </div>
+            }
+          >
+            <div key={route} className="bobby-screen-enter">
+              {route === 'dashboard' && <DashboardView />}
+              {route === 'library' && <LibraryView />}
+              {route === 'favorites' && <FavoritesView />}
+              {route === 'achievements' && <AchievementsView />}
+              {route === 'stories' && <StoriesView />}
+              {route === 'quizzes' && <QuizzesView />}
+              {route === 'games' && <GamesView />}
+              {route === 'bobby' && <BobbyLocalView />}
+              {route === 'voice' && <GeminiVoiceView />}
+              {route === 'parent' && <ParentDashboardView />}
+              {route === 'content' && <ContentManagerView />}
+              {route === 'styleguide' && <StyleguideView />}
+            </div>
+          </Suspense>
+        </main>
+
+        {!readerOpen && (
+          <BottomNav
+            route={route}
+            lang={lang}
+            items={mobileNavItems}
+            onNavigate={setRoute}
+          />
+        )}
+
+        <PwaInstallBanner />
+
+        <Toast
+          open={updateReady}
+          duration={0}
+          message={ar ? 'فيه تحديث جديد جاهز للتثبيت' : 'A new update is ready'}
+          action={{
+            label: ar ? 'تحديث' : 'Update',
+            onClick: applyServiceWorkerUpdate,
+          }}
+        />
+      </div>
     </div>
   );
 }

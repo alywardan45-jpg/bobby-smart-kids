@@ -297,59 +297,32 @@ export const INITIAL_STORIES: Story[] = [
   },
 ];
 
-export const INITIAL_BOOKS: Book[] = [
-  {
-    id: 'book-animals-4-6',
-    titleAr: 'أصوات الحيوانات السعيدة',
-    titleEn: 'Happy Animal Sounds',
-    author: 'مكتبة بوبي',
-    descriptionAr: 'كتاب مصور للأطفال الصغار للتعرف على الحيوانات وأصواتها.',
-    descriptionEn: 'A picture book for young kids to learn about animals and their sounds.',
-    coverEmoji: '🐾',
-    ageGroup: '4-6',
-    readingLevel: 'beginner',
-    language: 'both',
-    category: 'حيوانات',
-    pagesCount: 2,
-    contentAr: ['الأسد يزأر في الغابة: زئير قوي!', 'العصفور يغرد فوق الشجرة: زقزقة جميلة!'],
-    contentEn: ['The lion roars in the forest!', 'The little bird chirps in the tree!'],
-    createdAt: Date.now() - 250000,
-  },
-  {
-    id: 'book-space-7-9',
-    titleAr: 'مغامرات الفضاء والكواكب',
-    titleEn: 'Adventures in Space',
-    author: 'بوبي البومة',
-    descriptionAr: 'دليل مبسط عن الشمس والقمر والكواكب الثمانية.',
-    descriptionEn: 'An easy guide to the Sun, Moon, and the eight planets.',
-    coverEmoji: '🪐',
-    ageGroup: '7-9',
-    readingLevel: 'intermediate',
-    language: 'both',
-    category: 'علوم',
-    pagesCount: 2,
-    contentAr: ['الشمس نجم مضيء يمنحنا الدفء والضوء.', 'الأرض هي الكوكب الثالث من حيث البعد عن الشمس.'],
-    contentEn: ['The Sun is a bright star that gives us warmth and light.', 'Earth is the third planet from the Sun.'],
-    createdAt: Date.now() - 150000,
-  },
-  {
-    id: 'book-inventors-10-12',
-    titleAr: 'ألغاز الأذكياء والمخترعين',
-    titleEn: 'Smart Inventors & Puzzles',
-    author: 'أكاديمية بوبي',
-    descriptionAr: 'كتاب ممتع عن المخترعين الصغار وكيف نفكر بطريقة علمية.',
-    descriptionEn: 'A fun book about young inventors and scientific thinking.',
-    coverEmoji: '💡',
-    ageGroup: '10-12',
-    readingLevel: 'advanced',
-    language: 'both',
-    category: 'علوم وذكاء',
-    pagesCount: 2,
-    contentAr: ['كل اختراع عظيم بدأ بسؤال بسيط: لماذا؟', 'التجربة والملاحظة هما مفتاح الاكتشاف.'],
-    contentEn: ['Every great invention started with a simple question: Why?', 'Observation and experiments are the keys to discovery.'],
-    createdAt: Date.now() - 50000,
-  },
-];
+/**
+ * Bump when the book catalogue files change. Stored in db.meta so an installed
+ * app can skip loading the three catalogue chunks entirely.
+ */
+export const SEED_VERSION = 1;
+
+/**
+ * sha256 (first 16 hex chars) of the canonical book catalogue JSON.
+ * Checked by tests/integration/seed-version-hash.test.ts: if the catalogue
+ * changes without bumping SEED_VERSION, that test fails with instructions.
+ * Nothing is hashed at runtime.
+ */
+export const SEED_VERSION_HASH = 'eef2aea3fe6b6401';
+
+/**
+ * Load the 150-book catalogue on demand so the three age-group files stay out
+ * of the initial bundle (one dynamic chunk per shelf).
+ */
+export const loadInitialBooks = async (): Promise<Book[]> => {
+  const [shelf46, shelf79, shelf1012] = await Promise.all([
+    import('./books/books-4-6'),
+    import('./books/books-7-9'),
+    import('./books/books-10-12'),
+  ]);
+  return [...shelf46.BOOKS_4_6, ...shelf79.BOOKS_7_9, ...shelf1012.BOOKS_10_12];
+};
 
 export const INITIAL_QUIZZES: Quiz[] = [
   {
@@ -591,9 +564,27 @@ export async function ensureSeeded(): Promise<void> {
     }
   }
   await syncRemoteStories();
-  const bookCount = await db.books.count();
-  if (bookCount === 0) {
-    await db.books.bulkAdd(INITIAL_BOOKS);
+  const seedMeta = await db.meta.get('seedVersion');
+  if (seedMeta?.value !== String(SEED_VERSION)) {
+    const initialBooks = await loadInitialBooks();
+    const existingBooks = await db.books.toArray();
+    if (existingBooks.length === 0) {
+      await db.books.bulkAdd(initialBooks);
+    } else {
+      // Upgrade path: insert newly added books and expand short starter books.
+      const existingById = new Map(existingBooks.map((b) => [b.id, b]));
+      const toUpsert: Book[] = [];
+      for (const book of initialBooks) {
+        const existing = existingById.get(book.id);
+        if (!existing || existing.pagesCount < book.pagesCount) {
+          toUpsert.push(book);
+        }
+      }
+      if (toUpsert.length > 0) {
+        await db.books.bulkPut(toUpsert);
+      }
+    }
+    await db.meta.put({ key: 'seedVersion', value: String(SEED_VERSION) });
   }
   const quizCount = await db.quizzes.count();
   if (quizCount === 0) {

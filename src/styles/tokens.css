@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Bobby Smart Kids — Design Tokens
+   All colors, spacing, radii, shadows, motion, and fluid typography live here.
+   Do not hardcode hex colors inside components.
+   ========================================================================== */
+
+:root {
+  /* Neutrals */
+  --bg: #FFF8F1;
+  --surface: #FFFFFF;
+  --surface-2: #FFF1E6;
+  --ink: #2B2438;
+  --ink-muted: #6B6478;
+  --line: #EFE4DA;
+
+  /* Shelf: 4-6 (Peach) */
+  --peach-50: #FFF1EA;
+  --peach-100: #FFE0D1;
+  --peach-300: #FFB48F;
+  --peach-500: #FF8A5B;
+  --peach-700: #A83E1B;
+
+  /* Shelf: 7-9 (Lavender-Blue) */
+  --lav-50: #EEF0FF;
+  --lav-100: #DDE1FF;
+  --lav-300: #A9B2FF;
+  --lav-500: #7B86F0;
+  --lav-700: #4650B8;
+
+  /* Shelf: 10-12 (Mint) */
+  --mint-50: #E8F8F1;
+  --mint-100: #CFF0E2;
+  --mint-300: #8EDDBD;
+  --mint-500: #3FBF92;
+  --mint-700: #1E7A5A;
+
+  /* Accents */
+  --sun: #FFC93C;
+  --heart: #FF6B81;
+  --heart-700: #B23A4E;
+  --teal: #2BB5A6;
+  --teal-700: #1A7A70;
+  --owl: #9A6B43;
+  --owl-dark: #6B4A2B;
+  --white: #FFFFFF;
+  --shadow-ink: #78503C;
+
+  /* Default active shelf tokens (falls back to 4-6 peach) */
+  --shelf-50: var(--peach-50);
+  --shelf-100: var(--peach-100);
+  --shelf-300: var(--peach-300);
+  --shelf-500: var(--peach-500);
+  --shelf-700: var(--peach-700);
+
+  /* Reader defaults */
+  --r-bg: var(--surface);
+  --r-ink: var(--ink);
+  --r-accent: var(--shelf-500);
+  --font-scale: 1;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Border radii */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(120, 80, 60, 0.10);
+  --shadow-md: 0 8px 20px rgba(120, 80, 60, 0.14);
+  --shadow-lg: 0 16px 40px rgba(120, 80, 60, 0.18);
+  --shadow-shelf: 0 10px 24px color-mix(in srgb, var(--shelf-500) 30%, transparent);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+
+  /* Accessibility */
+  --tap-min: 48px;
+
+  /* Active tab label: flips to a light shelf tone in night mode */
+  --nav-active-ink: var(--shelf-700);
+
+  /* Fonts (offline-first local stack; Cairo & Nunito used when self-hosted in public/fonts/) */
+  --font-ui: 'Nunito', 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+  /* Fluid type scale */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.95rem);
+  --fs-md: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --fs-xl: clamp(1.625rem, 1.3rem + 1.6vw, 2.25rem);
+  --fs-reader: clamp(1.25rem, 1.1rem + 1vw, 1.75rem);
+}
+
+/* Dynamic shelf palettes by age group */
+[data-age="4-6"] {
+  --shelf-50: var(--peach-50);
+  --shelf-100: var(--peach-100);
+  --shelf-300: var(--peach-300);
+  --shelf-500: var(--peach-500);
+  --shelf-700: var(--peach-700);
+}
+
+[data-age="7-9"] {
+  --shelf-50: var(--lav-50);
+  --shelf-100: var(--lav-100);
+  --shelf-300: var(--lav-300);
+  --shelf-500: var(--lav-500);
+  --shelf-700: var(--lav-700);
+}
+
+[data-age="10-12"] {
+  --shelf-50: var(--mint-50);
+  --shelf-100: var(--mint-100);
+  --shelf-300: var(--mint-300);
+  --shelf-500: var(--mint-500);
+  --shelf-700: var(--mint-700);
+}
+
+/* Reader modes */
+[data-reader="light"] {
+  --r-bg: #FFFFFF;
+  --r-ink: #2B2438;
+  --r-accent: var(--shelf-500);
+}
+
+[data-reader="warm"] {
+  --r-bg: #F6EBD7;
+  --r-ink: #4A3B2A;
+  --r-accent: #C77B30;
+}
+
+[data-reader="night"] {
+  --r-bg: #1B1830;
+  --r-ink: #F2EEFF;
+  --r-accent: #A9B2FF;
+  --surface: #26223F;
+  --line: #3A3560;
+}
+
+/* App-wide night mode (not the reader theme) */
+:root {
+  --night-bg: #1B1830;
+  --night-surface: #26223F;
+  --night-surface-2: #2E2A4A;
+  --night-ink: #F2EEFF;
+  --night-ink-muted: #C9C3E0;
+  --night-line: #3A3560;
+}
+
+[data-theme="night"] {
+  --bg: var(--night-bg);
+  --surface: var(--night-surface);
+  --surface-2: var(--night-surface-2);
+  --ink: var(--night-ink);
+  --ink-muted: var(--night-ink-muted);
+  --line: var(--night-line);
+  --nav-active-ink: var(--shelf-300);
+  color-scheme: dark;
+}
+
+/* RTL font priority */
+[dir="rtl"] {
+  --font-ui: 'Cairo', 'Nunito', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}

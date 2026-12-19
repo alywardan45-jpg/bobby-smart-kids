@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Bobby Smart Kids — Base Styles & RTL/LTR Helpers
+   Uses logical properties only (no left/right overrides).
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] {
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+
+  /* Accessible focus ring for keyboard users */
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--shelf-700);
+    outline-offset: 3px;
+    border-radius: inherit;
+  }
+
+  /* Programmatic focus targets (route headings) are not interactive: no ring */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Directional icon mirroring in RTL (e.g., prev / next / back arrows) */
+[dir="rtl"] .icon-dir {
+  transform: scaleX(-1);
+}
+
+/* Reader fluid text sizing */
+.reader-text {
+  font-size: calc(var(--fs-reader) * var(--font-scale));
+  color: var(--r-ink);
+  line-height: 1.65;
+  max-width: 60ch;
+  text-align: start;
+}
+
+[dir="rtl"] .reader-text {
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

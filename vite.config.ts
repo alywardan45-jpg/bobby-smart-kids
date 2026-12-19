@@ -43,9 +43,13 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'zustand'],
-          db: ['dexie', 'zod', 'jszip'],
+        // Keep React itself in a stable vendor chunk for caching. Everything
+        // else (dexie, zod, jszip) follows its importer so lazy routes really
+        // stay out of the initial bundle.
+        manualChunks(id: string) {
+          if (/node_modules[\\/](react|react-dom|scheduler|zustand)[\\/]/.test(id)) {
+            return 'vendor';
+          }
         },
       },
     },
@@ -53,5 +57,6 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    exclude: ['node_modules/**', 'dist/**', '.agents/**'],
   },
 });

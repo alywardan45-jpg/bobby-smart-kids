@@ -1,4 +1,6 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import { BottomSheet, Button, ChildAvatar, CHILD_AVATARS, MathChallenge } from '../../components/ui';
+import { deleteChildCompletely } from '../../database/children';
 import { db } from '../../database/db';
 import { computeLearningSummary, type LearningSummary } from '../../engines/learning';
 import { hashPin, isValidPinFormat, verifyPin } from '../../security/pin';
@@ -8,7 +10,7 @@ import { useAppStore } from '../../store/useAppStore';
 import type { AgeGroup, ChildProfile } from '../../types/models';
 
 export default function ParentDashboardView() {
-  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setGeminiApiKey } = useAppStore();
+  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setGeminiApiKey, appTheme, setAppTheme } = useAppStore();
   const ar = lang === 'ar';
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState('');
@@ -24,6 +26,13 @@ export default function ParentDashboardView() {
 
   const [newName, setNewName] = useState('');
   const [newAge, setNewAge] = useState<AgeGroup>('7-9');
+  const [newAvatar, setNewAvatar] = useState<string>('owl');
+  const [editingChildId, setEditingChildId] = useState<string | null>(null);
+  const [editName, setEditName] = useState('');
+  const [confirmDeleteChild, setConfirmDeleteChild] = useState<ChildProfile | null>(null);
+  const [pendingAction, setPendingAction] = useState<
+    { type: 'delete-child'; childId: string } | { type: 'import-backup'; json: string } | null
+  >(null);
 
   const [geminiEnabled, setGeminiEnabled] = useState(parentSettings?.geminiVoiceEnabled ?? true);
   const [geminiConsent, setGeminiConsent] = useState(parentSettings?.geminiConsentGiven ?? false);
@@ -213,7 +222,7 @@ export default function ParentDashboardView() {
     const child: ChildProfile = {
       id: `child_${Date.now()}`,
       name: newName.trim(),
-      avatar: '🦉',
+      avatar: newAvatar,
       ageGroup: newAge,
       readingLevel: newAge === '4-6' ? 'beginner' : newAge === '7-9' ? 'intermediate' : 'advanced',
       preferredLang: lang,
@@ -229,6 +238,43 @@ export default function ParentDashboardView() {
     setNewName('');
     setActiveChild(child);
     await loadData();
+  };
+
+  const saveChildName = async (child: ChildProfile) => {
+    const clean = editName.trim().slice(0, 20);
+    if (clean) await db.children.update(child.id, { name: clean });
+    setEditingChildId(null);
+    setEditName('');
+    await loadData();
+    await init();
+  };
+
+  const runPendingAction = async () => {
+    const action = pendingAction;
+    setPendingAction(null);
+    if (!action) return;
+    if (action.type === 'delete-child') {
+      try {
+        await deleteChildCompletely(action.childId);
+        if (activeChild?.id === action.childId) {
+          const remaining = await db.children.toArray();
+          if (remaining[0]) setActiveChild(remaining[0]);
+        }
+        await init();
+        await loadData();
+        setStatusMsg(ar ? 'تم مسح بيانات الطفل ✅' : 'Child data deleted ✅');
+      } catch (err: unknown) {
+        setStatusMsg(err instanceof Error ? err.message : 'Delete failed');
+      }
+      return;
+    }
+    try {
+      const res = await restoreBackupJson(action.json, 'merge');
+      await loadData();
+      setStatusMsg(ar ? `تمت استعادة ${res.importedRecords} سجل ✅` : `Restored ${res.importedRecords} records ✅`);
+    } catch (err: unknown) {
+      setStatusMsg(err instanceof Error ? err.message : 'Restore failed');
+    }
   };
 
   const handleSaveSettings = async () => {
@@ -275,31 +321,164 @@ export default function ParentDashboardView() {
       {/* Child Profiles */}
       <div className="rounded-3xl bg-white p-6 shadow-sm">
         <h3 className="mb-3 font-extrabold text-slate-900">👶 {ar ? 'ملفات الأطفال' : 'Child Profiles'}</h3>
-        <div className="mb-4 flex flex-wrap gap-2">
-          {children.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setActiveChild(c)}
-              className={`rounded-2xl px-4 py-2 text-sm font-bold ${
-                activeChild?.id === c.id ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-700'
-              }`}
-            >
-              {c.avatar} {c.name} ({c.ageGroup})
-            </button>
-          ))}
-        </div>
-        <form onSubmit={handleAddChild} className="flex flex-wrap gap-2">
-          <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={ar ? 'اسم طفل جديد...' : 'New child name...'} className="rounded-xl border border-slate-200 px-4 py-2 text-sm" />
-          <select value={newAge} onChange={(e) => setNewAge(e.target.value as AgeGroup)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+        <ul className="mb-4 flex flex-col gap-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {children.map((c) => {
+            const active = activeChild?.id === c.id;
+            const editing = editingChildId === c.id;
+            return (
+              <li
+                key={c.id}
+                className="flex flex-wrap items-center gap-2 rounded-2xl p-2"
+                style={{ backgroundColor: active ? 'var(--shelf-100)' : 'var(--surface-2)' }}
+              >
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setActiveChild(c)}
+                  className="inline-flex items-center gap-2 font-bold"
+                  style={{
+                    minHeight: 'var(--tap-min)',
+                    paddingInline: 'var(--space-2)',
+                    borderRadius: 'var(--radius-pill)',
+                    color: active ? 'var(--shelf-700)' : 'var(--ink)',
+                  }}
+                >
+                  <ChildAvatar avatar={c.avatar} size={28} />
+                  <span>{c.name}</span>
+                  <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--ink-muted)' }}>({c.ageGroup})</span>
+                  {active && <span aria-hidden="true">✓</span>}
+                </button>
+
+                {editing ? (
+                  <span className="flex items-center gap-1">
+                    <input
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      maxLength={20}
+                      aria-label={ar ? 'اسم الطفل' : 'Child name'}
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                      style={{ minHeight: 'var(--tap-min)' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void saveChildName(c)}
+                      className="rounded-xl bg-slate-900 px-3 py-2 text-sm font-bold text-white"
+                      style={{ minHeight: 'var(--tap-min)' }}
+                    >
+                      {ar ? 'حفظ' : 'Save'}
+                    </button>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    aria-label={ar ? `تعديل اسم ${c.name}` : `Edit ${c.name}`}
+                    onClick={() => {
+                      setEditingChildId(c.id);
+                      setEditName(c.name);
+                    }}
+                    className="rounded-xl bg-white px-3 py-2 text-sm"
+                    style={{ minHeight: 'var(--tap-min)', minWidth: 'var(--tap-min)' }}
+                  >
+                    ✏️
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  aria-label={ar ? `حذف ${c.name}` : `Delete ${c.name}`}
+                  disabled={children.length <= 1}
+                  onClick={() => setConfirmDeleteChild(c)}
+                  className="rounded-xl bg-white px-3 py-2 text-sm disabled:opacity-40"
+                  style={{ minHeight: 'var(--tap-min)', minWidth: 'var(--tap-min)' }}
+                >
+                  🗑️
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {children.length <= 1 && (
+          <p className="mb-3 text-xs font-bold text-slate-500">
+            {ar ? 'مينفعش تمسح آخر طفل متبقي.' : 'The last remaining child cannot be deleted.'}
+          </p>
+        )}
+
+        <form onSubmit={handleAddChild} className="flex flex-wrap items-center gap-2">
+          <input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            placeholder={ar ? 'اسم طفل جديد...' : 'New child name...'}
+            maxLength={20}
+            className="rounded-xl border border-slate-200 px-4 py-2 text-sm"
+            style={{ minHeight: 'var(--tap-min)' }}
+          />
+          <select
+            value={newAge}
+            onChange={(e) => setNewAge(e.target.value as AgeGroup)}
+            aria-label={ar ? 'الفئة العمرية' : 'Age group'}
+            className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            style={{ minHeight: 'var(--tap-min)' }}
+          >
             <option value="4-6">4-6</option>
             <option value="7-9">7-9</option>
             <option value="10-12">10-12</option>
           </select>
-          <button type="submit" className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white">
+          <span role="group" aria-label={ar ? 'شكل الأفاتار' : 'Avatar'} className="flex gap-1">
+            {CHILD_AVATARS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={newAvatar === id}
+                aria-label={id}
+                onClick={() => setNewAvatar(id)}
+                className="inline-flex items-center justify-center"
+                style={{
+                  width: 'var(--tap-min)',
+                  height: 'var(--tap-min)',
+                  borderRadius: 'var(--radius-pill)',
+                  border: `2px solid ${newAvatar === id ? 'var(--shelf-700)' : 'var(--line)'}`,
+                  backgroundColor: newAvatar === id ? 'var(--shelf-100)' : 'var(--surface)',
+                }}
+              >
+                <ChildAvatar avatar={id} size={28} />
+              </button>
+            ))}
+          </span>
+          <button
+            type="submit"
+            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
+            style={{ minHeight: 'var(--tap-min)' }}
+          >
             ➕ {ar ? 'إضافة طفل' : 'Add Child'}
           </button>
         </form>
+      </div>
+
+      {/* Appearance */}
+      <div className="rounded-3xl bg-white p-6 shadow-sm">
+        <h3 className="mb-3 font-extrabold text-slate-900">🎨 {ar ? 'المظهر' : 'Appearance'}</h3>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={ar ? 'وضع الألوان' : 'Color mode'}>
+          {([
+            ['light', '☀️', ar ? 'فاتح' : 'Light'],
+            ['night', '🌙', ar ? 'ليلي' : 'Night'],
+          ] as const).map(([mode, icon, label]) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={appTheme === mode}
+              onClick={() => setAppTheme(mode)}
+              className="rounded-xl px-4 py-2 text-sm font-bold"
+              style={{
+                minHeight: 'var(--tap-min)',
+                backgroundColor: appTheme === mode ? 'var(--shelf-700)' : 'var(--surface-2)',
+                color: appTheme === mode ? 'var(--white)' : 'var(--ink)',
+                border: '1px solid var(--line)',
+              }}
+            >
+              {icon} {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Reports */}
@@ -480,14 +659,9 @@ export default function ParentDashboardView() {
               accept=".json"
               onChange={async (e: ChangeEvent<HTMLInputElement>) => {
                 const file = e.target.files?.[0];
+                e.target.value = '';
                 if (!file) return;
-                try {
-                  const res = await restoreBackupJson(await file.text(), 'merge');
-                  await loadData();
-                  setStatusMsg(ar ? `تمت استعادة ${res.importedRecords} سجل ✅` : `Restored ${res.importedRecords} records ✅`);
-                } catch (err: unknown) {
-                  setStatusMsg(err instanceof Error ? err.message : 'Restore failed');
-                }
+                setPendingAction({ type: 'import-backup', json: await file.text() });
               }}
               className="hidden"
             />
@@ -506,6 +680,50 @@ export default function ParentDashboardView() {
         </div>
         {statusMsg && <p className="mt-3 text-sm font-bold text-emerald-700">{statusMsg}</p>}
       </div>
+
+      {/* Explicit delete confirmation */}
+      <BottomSheet
+        open={Boolean(confirmDeleteChild)}
+        onClose={() => setConfirmDeleteChild(null)}
+        title={ar ? 'تأكيد الحذف' : 'Confirm deletion'}
+        closeLabel={ar ? 'إلغاء' : 'Cancel'}
+      >
+        <p style={{ fontWeight: 800, fontSize: 'var(--fs-md)', color: 'var(--ink)' }}>
+          {ar
+            ? `هيتمسح تقدم ${confirmDeleteChild?.name ?? ''} ونجومه وكل بياناته. مفيش رجوع.`
+            : `${confirmDeleteChild?.name ?? ''}'s progress, stars and data will be deleted. This cannot be undone.`}
+        </p>
+        <div className="flex gap-2" style={{ marginBlockStart: 'var(--space-4)' }}>
+          <Button
+            variant="primary"
+            className="flex-1"
+            style={{ backgroundColor: 'var(--heart-700)' }}
+            onClick={() => {
+              const child = confirmDeleteChild;
+              setConfirmDeleteChild(null);
+              if (child) setPendingAction({ type: 'delete-child', childId: child.id });
+            }}
+          >
+            {ar ? `امسح بيانات ${confirmDeleteChild?.name ?? ''}` : 'Delete child data'}
+          </Button>
+          <Button variant="secondary" onClick={() => setConfirmDeleteChild(null)}>
+            {ar ? 'إلغاء' : 'Cancel'}
+          </Button>
+        </div>
+      </BottomSheet>
+
+      {/* Parent math gate for destructive actions */}
+      <MathChallenge
+        open={pendingAction !== null}
+        lang={lang}
+        title={
+          pendingAction?.type === 'delete-child'
+            ? ar ? 'تأكيد حذف ملف الطفل' : 'Confirm child deletion'
+            : ar ? 'تأكيد استعادة النسخة' : 'Confirm restore'
+        }
+        onSolved={() => void runPendingAction()}
+        onCancel={() => setPendingAction(null)}
+      />
     </div>
   );
 }

@@ -23,15 +23,37 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FFF8F2] p-6 text-center">
-          <div className="max-w-md rounded-3xl bg-white p-8 shadow-lg">
+        <div
+          className="flex min-h-dvh items-center justify-center p-6 text-center"
+          style={{ backgroundColor: 'var(--bg)', color: 'var(--ink)' }}
+        >
+          <div
+            className="max-w-md p-8"
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--shadow-lg)',
+              border: '1px solid var(--line)',
+            }}
+          >
             <div className="text-5xl">🦉</div>
-            <h1 className="mt-4 text-xl font-extrabold text-slate-900">عذرًا، حدث خطأ غير متوقع</h1>
-            <p className="mt-2 text-sm text-slate-600">{this.state.message}</p>
+            <h1 className="mt-4 text-xl font-extrabold" style={{ color: 'var(--ink)' }}>
+              عذرًا، حدث خطأ غير متوقع
+            </h1>
+            <p className="mt-2 text-sm" style={{ color: 'var(--ink-muted)' }}>
+              {this.state.message}
+            </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 rounded-2xl bg-orange-500 px-6 py-2.5 text-sm font-bold text-white shadow hover:bg-orange-600"
+              className="mt-6 px-6 py-2.5 text-sm font-bold"
+              style={{
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: 'var(--teal-700)',
+                color: 'var(--white)',
+                boxShadow: 'var(--shadow-md)',
+                minHeight: 'var(--tap-min)',
+              }}
             >
               إعادة تحميل التطبيق
             </button>

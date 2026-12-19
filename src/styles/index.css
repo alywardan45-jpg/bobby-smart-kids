@@ -1,17 +1,12 @@
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif;
-  }
-  body {
-    text-rendering: optimizeLegibility;
-  }
-}
-
-/* thin nav scrollbar on mobile */
+/* Thin hidden scrollbar for horizontal chip rows */
 .nav-scroll {
   scrollbar-width: none;
 }
@@ -19,6 +14,7 @@
   display: none;
 }
 
+/* Core utility animations */
 @keyframes bobby-pop {
   0% {
     transform: scale(0.6);
@@ -32,6 +28,7 @@
     transform: scale(1);
   }
 }
+
 @keyframes bobby-fade-up {
   0% {
     transform: translateY(14px);
@@ -43,6 +40,41 @@
   }
 }
 
+@keyframes bobby-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@keyframes bobby-wiggle {
+  0%, 86%, 100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(8deg);
+  }
+  97% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes bobby-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer utilities {
   .animate-float {
     animation: bobby-float 3.2s ease-in-out infinite;
@@ -51,52 +83,466 @@
     animation: bobby-float 3.2s ease-in-out 0.5s infinite;
   }
   .animate-pop {
-    animation: bobby-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation: bobby-pop 0.45s var(--ease-bounce) both;
   }
   .animate-fade-up {
-    animation: bobby-fade-up 0.45s ease-out both;
+    animation: bobby-fade-up 0.45s var(--ease-out) both;
+  }
+}
+
+/* Warm, playful ambient canvas */
+body {
+  background:
+    radial-gradient(circle at 12% 8%, var(--peach-100) 0, transparent 38%),
+    radial-gradient(circle at 88% 4%, var(--lav-50) 0, transparent 34%),
+    radial-gradient(circle at 50% 100%, var(--mint-50) 0, transparent 40%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Library hero keeps a light pastel sky in light mode, a deep sky at night */
+.library-hero {
+  background: linear-gradient(135deg, var(--peach-100), var(--lav-50) 60%, var(--mint-50));
+}
+
+[data-theme="night"] .library-hero {
+  background: linear-gradient(135deg, var(--night-surface-2), var(--night-surface));
+}
+
+[data-theme="night"] body {
+  background:
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--lav-500) 18%, transparent) 0, transparent 38%),
+    radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--mint-500) 14%, transparent) 0, transparent 34%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+#root > div {
+  position: relative;
+  z-index: 1;
+}
+
+header img {
+  animation: bobby-wiggle 4s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+header .text-orange-600 {
+  background: linear-gradient(90deg, var(--peach-500), var(--sun), var(--heart));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+main > * {
+  animation: bobby-rise 0.55s var(--ease-out) both;
+}
+main > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+main > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+button,
+[role="button"],
+a {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* Glassmorphism surface */
+.bobby-glass {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--surface) 60%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .bobby-glass {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .bobby-glass {
+    background: var(--surface);
+  }
+}
+
+/* Book spine edge accent (logical start edge for RTL/LTR) */
+.book-spine {
+  position: relative;
+}
+
+.book-spine::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 10px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--white) 45%, transparent),
+    color-mix(in srgb, var(--ink) 14%, transparent)
+  );
+  border-inline-end: 1px solid color-mix(in srgb, var(--white) 50%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Open book spread shadow */
+.book-page-spread {
+  box-shadow:
+    inset 0 2px 12px color-mix(in srgb, var(--shadow-ink) 8%, transparent),
+    var(--shadow-lg);
+}
+
+/* BobbyMascot idle animations */
+@keyframes mascot-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes mascot-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mascot-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-6px);
+  }
+}
+
+.bobby-mascot-breathe {
+  transform-origin: 60px 104px;
+  animation: mascot-breathe 3s ease-in-out infinite;
+}
+
+.bobby-mascot-blink {
+  transform-origin: 60px 52px;
+  animation: mascot-blink 5s ease-in-out infinite;
+}
+
+.bobby-mascot-bounce {
+  transform-origin: 60px 104px;
+  animation: mascot-bounce 0.9s var(--ease-bounce) infinite;
+}
+
+/* Skeleton shimmer */
+@keyframes bobby-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.bobby-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: bobby-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Ambient slow background drift */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+}
+
+.ambient-drift-a {
+  animation: ambient-drift 18s ease-in-out infinite;
+}
+.ambient-drift-b {
+  animation: ambient-drift 15s ease-in-out reverse infinite;
+}
+.ambient-float-a {
+  transform-origin: 180px 380px;
+  animation: bobby-float 12s ease-in-out infinite;
+}
+.ambient-float-b {
+  transform-origin: 1030px 495px;
+  animation: bobby-float 16s ease-in-out reverse infinite;
+}
+
+/* Screen route enter transition */
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bobby-screen-enter {
+  /* `backwards` (not `both`): a persisted transform would turn ancestors of the
+     fixed-position reader into its containing block and push its footer off-screen. */
+  animation: screen-enter var(--dur-base) var(--ease-out) backwards;
+}
+
+/* Library Hero smiling sun rays */
+@keyframes sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-sun-rays {
+  animation: sun-spin 30s linear infinite;
+}
+
+/* BookCover card stagger + hover lift (transform only) */
+.book-cover-card {
+  animation: bobby-rise var(--dur-slow) var(--ease-out) both;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .book-cover-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  .book-cover-card:hover > button {
+    box-shadow: var(--shadow-shelf);
+  }
+}
+
+.book-cover-card:active {
+  transform: scale(0.97);
+}
+
+/* Word-by-word highlight during Read Aloud */
+.is-reading {
+  background-color: var(--shelf-100);
+  color: var(--shelf-700);
+  border-radius: 8px;
+  padding-inline: 3px;
+  box-shadow: 0 2px 0 var(--shelf-300);
+}
+
+/* Fallback when the speech engine has no boundary events: highlight the text */
+.is-reading-sentence {
+  background-color: var(--shelf-100);
+  border-radius: 12px;
+  box-shadow: inset 0 -2px 0 var(--shelf-300);
+}
+
+/* Speaking pulse ring around Play button */
+@keyframes speak-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--teal-700) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--teal-700) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.is-speaking-ring {
+  animation: speak-pulse 1.5s ease-out infinite;
+}
+
+/* Pure CSS ConfettiBurst (24 pieces, runs once) */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100dvh) translateX(var(--confetti-drift, 24px)) rotate(540deg);
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 16px;
+  border-radius: 4px;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
+}
+
+/* Open book spread center spine seam */
+.book-spread-spine {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--shadow-ink) 16%, transparent) 50%,
+    transparent
+  );
+}
+
+/* Bottom sheet enter animation */
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Reader page turn.
+   Mobile: slide + fade (250ms). Tablet/desktop: 3D flip from the spine
+   (400ms). Reduced motion: plain crossfade. Direction mirrors in RTL. */
+.reader-turn-next {
+  --turn-x: 28px;
+  --turn-rot: -78deg;
+}
+[dir="rtl"] .reader-turn-next {
+  --turn-x: -28px;
+  --turn-rot: 78deg;
+}
+.reader-turn-prev {
+  --turn-x: -28px;
+  --turn-rot: 78deg;
+}
+[dir="rtl"] .reader-turn-prev {
+  --turn-x: 28px;
+  --turn-rot: -78deg;
+}
+
+@keyframes reader-slide {
+  from {
+    transform: translateX(var(--turn-x));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reader-flip {
+  from {
+    transform: perspective(1600px) rotateY(var(--turn-rot));
+    opacity: 0.25;
+  }
+  to {
+    transform: perspective(1600px) rotateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reader-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Header star bump when the flying star lands */
+@keyframes star-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.star-received {
+  display: inline-flex;
+  animation: star-bump 600ms var(--ease-bounce);
+}
+
+.reader-turn {
+  backface-visibility: hidden;
+  animation: reader-slide 250ms var(--ease-out) both;
+}
+
+@media (min-width: 768px) {
+  .reader-turn {
+    position: relative;
+    animation: reader-flip 400ms var(--ease-out) both;
+    transform-origin: center;
+  }
+
+  /* Moving shade at the spine sells the depth of the turn */
+  .reader-turn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--shadow-ink) 28%, transparent),
+      transparent 30%
+    );
+    animation: reader-turn-shade 400ms var(--ease-out) both;
+  }
+
+  [dir="rtl"] .reader-turn::after {
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--shadow-ink) 28%, transparent),
+      transparent 30%
+    );
+  }
+}
+
+@keyframes reader-turn-shade {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .reader-turn {
+    animation: reader-crossfade 200ms linear both !important;
   }
 }
-
-/* ===== Bobby soul: warm, playful motion ===== */
-:root { --bobby-orange: #ff7a59; --bobby-peach: #fff8f2; }
-body {
-  background:
-    radial-gradient(circle at 12% 8%, #ffe9d6 0, transparent 38%),
-    radial-gradient(circle at 88% 4%, #e8f1ff 0, transparent 34%),
-    radial-gradient(circle at 50% 100%, #fff0f6 0, transparent 40%),
-    var(--bobby-peach);
-  background-attachment: fixed;
-}
-body::before, body::after {
-  content: '⭐'; position: fixed; z-index: 0; pointer-events: none; opacity: .5;
-  font-size: 22px; animation: bobby-float 7s ease-in-out infinite;
-}
-body::before { top: 22%; inset-inline-start: 4%; }
-body::after { content: '☁️'; top: 60%; inset-inline-end: 3%; font-size: 30px; animation-duration: 9s; }
-#root > div { position: relative; z-index: 1; }
-.min-h-screen.bg-\[\#FFF8F2\] { background: transparent; }
-
-header img { animation: bobby-wiggle 4s ease-in-out infinite; transform-origin: 50% 80%; }
-header .text-orange-600 { background: linear-gradient(90deg,#ff7a59,#f5a524,#ff5d8f); -webkit-background-clip: text; background-clip: text; color: transparent; }
-main > * { animation: bobby-rise .55s cubic-bezier(.2,.8,.2,1) both; }
-main > *:nth-child(2) { animation-delay: .08s; } main > *:nth-child(3) { animation-delay: .16s; }
-
-button, [role="button"], a { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
-button:not(:disabled):hover { transform: translateY(-2px); }
-button:not(:disabled):active { transform: scale(.96); }
-button:focus-visible { outline: 3px solid #ffb59f; outline-offset: 2px; }
-main .rounded-2xl.bg-white, main .rounded-3xl.bg-white { transition: transform .25s ease, box-shadow .25s ease; }
-main .rounded-2xl.bg-white:hover, main .rounded-3xl.bg-white:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgba(255,122,89,.35); }
-
-@keyframes bobby-float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(8deg); } }
-@keyframes bobby-wiggle { 0%,86%,100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 94% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
-@keyframes bobby-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

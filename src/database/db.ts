@@ -33,6 +33,7 @@ export class BobbyDatabase extends Dexie {
   backups!: Table<BackupRecord, string>;
   learningSessions!: Table<LearningSession, string>;
   geminiTranscripts!: Table<GeminiTranscript, string>;
+  meta!: Table<{ key: string; value: string }, string>;
 
   constructor() {
     super('BobbySmartKidsDB');
@@ -71,6 +72,11 @@ export class BobbyDatabase extends Dexie {
           });
         }
       });
+
+    // v3: small key/value metadata store (book catalogue seed version)
+    this.version(3).stores({
+      meta: 'key',
+    });
   }
 }
 
