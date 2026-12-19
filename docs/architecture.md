@@ -1,0 +1,339 @@
+# المعمارية — Bobby Smart Kids
+
+مرجع معماري حي لنسخة المشروع الحالية (React 19 + TypeScript strict + Vite 6 + Dexie 4 + Zustand 5 + PWA يدوي). لا يحتوي هذا المستند ادعاءات غير مقيسة؛ الأرقام في `docs/quality-report.md`.
+
+---
+
+## 1. الصورة الكبيرة
+
+```mermaid
+flowchart TB
+  subgraph Device["جهاز المستخدم — نطاق الثقة الكامل"]
+    UI["App Shell<br/>React 19 + Tailwind<br/>src/app/App.tsx"]
+    Views["12 عرض/مسار<br/>lazy chunks عبر React.lazy"]
+    Store["Zustand store<br/>route/lang/theme/reader/speechPrefs"]
+    Engines["Engines<br/>rewards.ts · learning.ts · screen-time.ts · teasers.ts"]
+    DB[("IndexedDB — Dexie v3<br/>BobbySmartKidsDB<br/>15 جدولًا + meta")]
+    SW["Service Worker + Cache API<br/>public/sw.js (precache كامل)"]
+    LS["localStorage<br/>bobby.autoRead · bobby.speechPrefs<br/>bobby.appTheme · mute"]
+    Backup["src/storage/backup.ts<br/>JSON / ZIP (zod + JSZip)"]
+    TTS["Web Speech API<br/>أصوات النظام المحلية فقط"]
+  end
+
+  subgraph External["حد خارجي وحيد — تشغيل صريح من المستخدم"]
+    Gemini["Gemini Live<br/>wss://generativelanguage.googleapis.com"]
+    Broker["Token broker اختياري<br/>127.0.0.1:4001 (اختباري)"]
+  end
+
+  UI --> Views
+  UI --> Store
+  Views --> Engines
+  Views --> DB
+  Engines --> DB
+  Views --> TTS
+  Store --> LS
+  Views --> Backup
+  Backup --> DB
+  UI -. "طلب أصول" .-> SW
+  SW -. "cache-first للـ assets" .-> UI
+  Views -. "ميكروفون + WebSocket (فقط GeminiVoiceView)" .-> Gemini
+  Views -. "token مؤقت (اختياري)" .-> Broker
+```
+
+**مبادئ ثابتة:**
+
+- **Local-first**: كل البيانات الوظيفية (ملفات الأطفال، التقدم، الإنجازات، المحتوى المخصص، النسخ) في IndexedDB. لا يوجد backend.
+- **شبكة اختيارية**: الاتصال الوحيد بالإنترنت هو `src/integrations/gemini-live/*` عند فتح المساعد الصوتي صراحةً مع موافقة ولي الأمر ومفتاح/وسيط؛ كل ما عداه يعمل offline.
+- **حدود أمنية**: `index.html` يفرض CSP (`default-src 'self'`، `script-src 'self'`، `connect-src` يشمل Gemini WS ووسيط محلي فقط). لا CDN ولا خطوط خارجية — خطوط Cairo وكل الأصول محلية.
+- **حدود تصميم**: hex فقط في `src/styles/tokens.css`؛ المكوّنات تستهلك متغيرات CSS منطقية (`margin-inline`, `padding-block`, ...) لتعمل RTL/LTR.
+
+---
+
+## 2. الطبقات والمسارات
+
+```mermaid
+flowchart LR
+  Shell["AppShell<br/>Welcome أول تشغيل فقط + TopBar + BottomNav (<1024px)<br/>قفل وقت الشاشة عبر MathChallenge"]
+  Shell --> Dashboard["dashboard"]
+  Shell --> Library["library"]
+  Shell --> Favorites["favorites"]
+  Shell --> Achievements["achievements"]
+  Shell --> Stories["stories"]
+  Shell --> Quizzes["quizzes"]
+  Shell --> Games["games"]
+  Shell --> Bobby["bobby (محلي)"]
+  Shell --> Voice["voice (Gemini Live)"]
+  Shell --> Parent["parent (لوحة الأهل)"]
+  Shell --> Content["content (مدير المحتوى)"]
+  Shell --> Style["styleguide"]
+  Library --> Reader["BookReader overlay<br/>fixed inset-0 · 100dvh"]
+  Parent --> Gate["MathChallenge<br/>بوابة الأهل"]
+  Reader --> Completion["Completion overlay<br/>dialog + focus trap + Esc"]
+```
+
+| مسار | الوحدة | ملاحظات تحميل/حالة |
+|---|---|---|
+| `welcome` (ليس مسارًا) | `features/welcome/WelcomeView` | يظهر أول تشغيل فقط (`showWelcome`)، ثم يُخبأ |
+| `dashboard` | `features/dashboard/DashboardView` | بطاقات تنقّل + ملخص الطفل |
+| `library` | `features/library/LibraryView` + `BookReader` | الكتب تُحمّل من `books-*.ts` كـ chunks منفصلة (~20–22 KB gzip لكل فئة) |
+| `favorites` | `features/favorites/FavoritesView` | يقرأ `readingProgress.favorite` |
+| `achievements` | `features/achievements/AchievementsView` | يقرأ النجوم والكتب المكتملة والشارات |
+| `stories` / `quizzes` / `games` | `features/stories`, `quizzes`, `games` | محتوى تفاعلي محلي |
+| `bobby` | `features/bobby/BobbyLocalView` | مساعد محلي بلا شبكة (ردود بحث/حساب) |
+| `voice` | `features/gemini-voice/GeminiVoiceView` + `integrations/gemini-live` | الشبكة الوحيدة؛ يظهر "غير متاح (أوفلاين)" بلا إنترنت |
+| `parent` | `features/parent/ParentDashboardView` | خلف بوابة `MathChallenge` دائمًا (`unlocked=false` عند كل دخول) |
+| `content` | `features/content-manager/ContentManagerView` | إدارة المحتوى المحلي (كتب/قصص مخصصة) |
+| `styleguide` | `features/styleguide/StyleguideView` | مرجع المكونات والـ tokens، يُفحص في a11y |
+
+**التنقّل**: `TopBar` للديسكتوب (`≥1024px`) و`BottomNav` للموبايل (`<1024px`)، وكلاهما يحمل نفس التابات الأربعة (المكتبة/مفضلتي/إنجازاتي/لوحة الأهل) مع `aria-current="page"`، مع تبديل اللغة والصوت وبطاقة الطفل في الـ TopBar. خلال فتح القارئ أو شاشة الإكمال يُخفى التنقّل (`!readerOpen`) لمنع التداخل (التحقق من ذلك ضمن تدقيقات اللقطات الـ 70).
+
+---
+
+## 3. تدفّق البيانات — قراءة كتاب واكتساب النجوم
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Child as الطفل
+  participant UI as LibraryView / BookReader
+  participant Store as useAppStore (Zustand)
+  participant Rew as engines/rewards.ts
+  participant Learn as engines/learning.ts
+  participant DB as IndexedDB (Dexie)
+  participant TTS as speechSynthesis
+
+  Child->>UI: اختيار كتاب من المكتبة
+  UI->>Store: openStory / readerOpen=true
+  UI->>DB: قراءة readingProgress(childId, bookId)
+  UI-->>Child: عرض الصفحة (RTL/LTR حسب اللغة)
+  Child->>UI: 🔊 "اقرأ لي"
+  UI->>TTS: SpeechSynthesisUtterance(lang=ar/en, rate)
+  TTS-->>UI: onboundary (تظليل الكلمة) أو fallback جملة بعد 900ms
+  Child->>UI: تقليب الصفحة (swipe / ← →)
+  UI->>DB: saveProgress(pageIndex, favorite, completed)
+  Child->>UI: "أنهيت الكتاب! 🎉" (آخر صفحة)
+  UI->>Rew: awardPointsAndCheckAchievements(childId, 15, 'first_story')
+  alt أول إكمال
+    Rew->>DB: transaction: child.points += 15 + readingProgress.completed=true + achievements/streak
+    Rew-->>UI: النجمة تُحسب (+15)
+    UI-->>Child: overlay الإكمال: count-up + confetti + FLIP نجمة
+  else إعادة قراءة
+    Rew->>DB: لا نقاط (completed سابق)
+    UI-->>Child: overlay بدون نجوم ("قريته قبل كده")
+  end
+  UI->>Learn: computeLearningSummary(child) (لوحة الأهل لاحقًا)
+```
+
+**قواعد محمية (لا تُعدَّل):** `rewards.ts` يمنح +15 مرة واحدة لكل كتاب عبر فحص `completed`؛ محتوى `books-*.ts` ثابت؛ `seed.ts` يزرع الكتب الأولية فقط عند اختلاف `SEED_VERSION` في `db.meta`. اختبار `tests/integration/seed-version-hash.test.ts` يفرض أن أي تغيير في الكتالوج يتبعه رفع `SEED_VERSION` وتحديث البصمة (`eef2aea3fe6b6401` حاليًا).
+
+### 3.1 بوابة الأهل وقفل وقت الشاشة
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Parent as ولي الأمر
+  participant View as ParentDashboardView
+  participant MC as MathChallenge
+  participant DB as IndexedDB
+  participant App as AppShell
+
+  Parent->>View: تبويب "الأهل"
+  View-->>Parent: "بوابة الأهل" + زر "فتح بوابة الأهل"
+  Parent->>View: فتح البوابة
+  View->>MC: gateOpen=true (سؤال جديد باللغة الحالية)
+  Parent->>MC: إجابة (أرقام عربية-هندية أو غربية)
+  alt إجابة صحيحة
+    MC-->>View: onSolved → unlocked=true
+    View->>DB: تحميل الأطفال + الإعدادات + learning summary
+    View-->>Parent: لوحة تحكم ولي الأمر (ملفات، تقارير SVG، إعدادات، نسخ احتياطي)
+  else إجابة خاطئة
+    MC-->>Parent: role="alert" "الإجابة مش صح، جرّب السؤال الجديد." + سؤال جديد
+  end
+
+  Note over App: عند قفل وقت الشاشة اليومي
+  App->>MC: unlockGateOpen=true (MathChallenge)
+  Parent->>MC: حل السؤال
+  MC-->>App: overrideScreenTimeForToday(activeChild.id) ثم إغلاق القفل
+```
+
+`MathChallenge` نفسه يُستخدم أيضًا لتأكيد حذف ملف الطفل (`تأكيد حذف ملف الطفل`) واستعادة النسخة (`تأكيد استعادة النسخة`). `deleteChildCompletely` ترفض حذف آخر طفل، وتحذف سجلات الطفل فقط داخل `db.transaction('rw', ...)` عبر 9 جداول.
+
+---
+
+## 4. نموذج البيانات (IndexedDB — Dexie v3)
+
+`BobbyDatabase` في `src/database/db.ts`: اسم القاعدة `BobbySmartKidsDB`، إصدارها 3.
+
+- **v1**: 13 جدولًا أساسيًا.
+- **v2**: يضيف `learningSessions` و`geminiTranscripts`، وفي `upgrade` يطبّع حقول `parentSettings` القديمة (`pinHash` غير PBKDF2 يُفرَّغ، `functionCallingEnabled`، `helplineNumber`).
+- **v3**: يضيف `meta` (مفتاح/قيمة: `seedVersion`).
+
+```mermaid
+erDiagram
+  CHILDREN ||--o{ READING_PROGRESS : childId
+  CHILDREN ||--o{ QUIZ_ATTEMPTS : childId
+  CHILDREN ||--o{ GAME_RESULTS : childId
+  CHILDREN ||--o{ ACHIEVEMENTS : childId
+  CHILDREN ||--o{ CONVERSATIONS : childId
+  CHILDREN ||--o{ LEARNING_SESSIONS : childId
+  CHILDREN ||--o{ GEMINI_TRANSCRIPTS : childId
+  CONVERSATIONS ||--o{ MESSAGES : conversationId
+  STORIES ||--o{ QUIZZES : storyId
+  QUIZZES ||--o{ QUIZ_ATTEMPTS : quizId
+
+  CHILDREN {
+    string id PK
+    string name
+    string ageGroup
+    string avatar
+    int points
+    int level
+    int streakDays
+    string lastActiveDate
+  }
+  PARENT_SETTINGS {
+    string id PK
+    int dailyScreenTimeMinutes
+    boolean geminiConsent
+    string geminiModel
+    string helplineNumber
+    string pinHash "قديم — لا تستخدمه الواجهة"
+  }
+  BOOKS {
+    string id PK
+    string ageGroup
+    string titleAr
+    string titleEn
+    string category
+  }
+  STORIES {
+    string id PK
+    string ageGroup
+    string titleAr
+  }
+  READING_PROGRESS {
+    string id PK
+    string childId FK
+    string itemType
+    string itemId
+    int currentPageIndex
+    boolean completed
+    boolean favorite
+  }
+  QUIZZES {
+    string id PK
+    string storyId FK
+    string ageGroup
+  }
+  QUIZ_ATTEMPTS {
+    string id PK
+    string childId FK
+    string quizId FK
+    int score
+    int pointsAwarded
+  }
+  GAME_RESULTS {
+    string id PK
+    string childId FK
+    string gameKey
+    int score
+  }
+  ACHIEVEMENTS {
+    string id PK
+    string childId FK
+    string achievementKey
+  }
+  CONVERSATIONS {
+    string id PK
+    string childId FK
+    string mode
+  }
+  MESSAGES {
+    string id PK
+    string conversationId FK
+    string role
+    string text
+  }
+  LEARNING_SESSIONS {
+    string id PK
+    string childId FK
+    string date
+    int minutes
+  }
+  GEMINI_TRANSCRIPTS {
+    string id PK
+    string childId FK
+  }
+  UPLOADED_FILES {
+    string id PK
+    string name
+    string mimeType
+    int size
+  }
+  BACKUPS {
+    string id PK
+    string format
+    int createdAt
+  }
+  META {
+    string key PK
+    string value
+  }
+```
+
+**حالة الواجهة (Zustand)** في `src/store/useAppStore.ts`: `route`, `lang`, `appTheme`, `showWelcome`, `readerMode`, `fontScale`, `soundMuted`, `autoRead`, `speechPrefs` (لكل لغة: `voiceURI`, `rate`), `readerOpen`, `activeChild`, `parentSettings`, `geminiApiKey` (ذاكرة فقط), `tokenBrokerUrl`, `selectedStoryId`, `selectedQuizId`.
+
+**localStorage** (تفضيلات جهاز فقط، لا بيانات طفل): `bobby.appTheme`, `bobby.autoRead`, `bobby.speechPrefs`, `bobby-sound-muted` (داخل `utils/sound.ts`).
+
+---
+
+## 5. PWA و offline
+
+```mermaid
+flowchart LR
+  Build["npm run build<br/>tsc -b → vite build → check-bundle"] --> Dist["dist/"]
+  Build --> Inject["precacheAllAssetsPlugin<br/>(closeBundle)"]
+  Inject --> SWFile["dist/sw.js<br/>PRECACHE_URLS = كل ملفات dist"]
+  Build --> Preload["fontPreloadPlugin<br/>preload Cairo 700 (ar+lat) woff2"]
+  Dist --> SWReg["registerServiceWorker()<br/>src/pwa/register.ts"]
+  SWReg --> Install["install: cache.addAll(PRECACHE_URLS)<br/>بلا skipWaiting"]
+  SWReg --> Fetch["fetch: navigate → network-first مع fallback index.html<br/>أصول same-origin → cache-first ثم network"]
+  SWReg --> Update["تحديث منتظر → Toast 'تحديث'<br/>postMessage SKIP_WAITING → reload واحد"]
+```
+
+- التسجيل يتم في `App.tsx` عبر `registerServiceWorker(() => setUpdateReady(true))`؛ أي تحديث لا يُفعَّل إلا بضغط المستخدم على زر "تحديث" في Toast.
+- `manifest.webmanifest`: `display: standalone`, `dir: rtl`, `lang: ar`, أيقونات 192/512 عادية + maskable، `start_url`/`scope` نسبية `./`.
+- إثبات offline: `tests/e2e/offline.mjs` (9/9) يشمل إقلاع التطبيق، تحميل chunk القارئ، تقليب الصفحات، شاشة الإكمال، حفظ النجوم، وبقاءها بعد reload دون شبكة.
+
+---
+
+## 6. الحدود الخارجية والأمان
+
+| الوحدة | الاتجاه | الضوابط |
+|---|---|---|
+| `src/integrations/gemini-live/client.ts` | WS نحو `generativelanguage.googleapis.com` (أو وسيط token محلي) | موافقة ولي الأمر (`geminiConsent`) + مفتاح BYOK في الذاكرة فقط أو مفتاح مبني وقت النشر عبر `VITE_GEMINI_API_KEY` لاستضافة ثابتة؛ CSP يسمح فقط بنطاق Gemini والوسيط المحلي |
+| `src/integrations/gemini-live/safety.ts` | محلي | فلتر 3 طبقات للإدخال/الإخراج مع تطبيع عربي ورقم نجدة قابل للتعديل؛ طبقة مساعدة لا ضمان كامل |
+| `src/storage/file-storage.ts` | محلي | رفض `image/svg+xml` والتحقق من Magic Bytes وحدود الحجم (3MB صور / 5MB صوت) |
+| `src/storage/backup.ts` | محلي | تصدير/استيراد JSON (وZIP مع media) مع تحقق Zod وتنفيذ داخل transaction ومنع تصدير مفاتيح API |
+| CSP في `index.html` | المتصفح | `default-src 'self'`; `script-src 'self'`; `style-src 'self' 'unsafe-inline'`; `img-src 'self' data: blob:`; `media-src 'self' blob:`; `connect-src 'self' http://127.0.0.1:4001 http://localhost:4001 wss://generativelanguage.googleapis.com`; `object-src 'none'`; `base-uri 'self'` |
+
+**بوابة الأهل ليست حدًا تشفيريًا**؛ هي حاجز استخدام للأطفال (سؤال حسابي متجدد). من يملك الجهاز والـ DevTools يستطيع تجاوز أي بوابة محلية — موثّق كذلك في الواجهة نفسها وفي `docs/SECURITY.md`.
+
+---
+
+## 7. خط البناء والجودة
+
+```mermaid
+flowchart LR
+  T1["npm run typecheck<br/>tsc --noEmit"] --> B["npm run build<br/>tsc -b → vite → check-bundle"]
+  T2["npm test<br/>Vitest 3.2.7 — 11 ملف / 28 اختبار"] --> Q["بوابة الجودة"]
+  B --> Q
+  T3["npm run check:contrast<br/>19 زوجًا مطلوبًا"] --> Q
+  Q --> E2E["8 سكربتات E2E<br/>Playwright-core + /usr/bin/chromium"]
+  Q --> LH["scripts/lighthouse.mjs"]
+  Q --> SH["scripts/screenshots.mjs"]
+```
+
+- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 153.6 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
+- **الخطوط**: Cairo محلية عبر `@font-face` في `src/styles/`، وتُ preload للوزن 700 فقط (عربي + لاتيني) عبر plugin.
+- **التوثيق**: `docs/architecture.md` (هذا الملف)، `docs/decisions-log.md`، `docs/quality-report.md`، `docs/known-issues.md`، `docs/FINAL-REPORT.md`.

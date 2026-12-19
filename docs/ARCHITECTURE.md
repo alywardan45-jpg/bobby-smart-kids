@@ -1,8 +1,7 @@
-# Architecture — Bobby Smart Kids (Offline-First)
+# Architecture — Bobby Smart Kids
 
-## الطبقات المعمارية
-1. **Presentation Layer**: React 19 + Tailwind CSS (`src/app/`, `src/features/`).
-2. **State Management**: Zustand (`src/store/useAppStore.ts`).
-3. **Application Engines**: محرك المكافآت والاختبارات (`src/engines/rewards.ts`) ومساعد بوبي المحلي (`src/features/bobby/local-assistant.ts`).
-4. **Data Layer**: IndexedDB عبر Dexie.js (`src/database/db.ts`, `src/database/seed.ts`) والنسخ الاحتياطي (`src/storage/backup.ts`).
-5. **External Integration Boundary**: وحدة `src/integrations/gemini-live/client.ts` هي الوحدة الوحيدة التي تتصل بالإنترنت (عند تشغيل المستخدم لها صراحةً).
+تم نقل المرجع المعماري الكامل والمحدّث (مخططات Mermaid: الصورة الكبيرة، المسارات، تدفق القراءة والنجوم، بوابة الأهل، نموذج البيانات ER، PWA، حدود الأمان، خط البناء) إلى:
+
+➡️ **[`docs/architecture.md`](./architecture.md)**
+
+ملخص سريع: React 19 + TypeScript strict + Vite 6 + Zustand 5 + Dexie 4 (IndexedDB v3) + PWA يدوي (SW + manifest) + Web Speech API محلي؛ الحد الشبكي الوحيد هو Gemini Live عند تشغيله صراحةً؛ لا backend ولا تتبع.
