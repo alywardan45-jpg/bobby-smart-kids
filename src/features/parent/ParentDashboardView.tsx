@@ -1,4 +1,5 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BottomSheet, Button, ChildAvatar, CHILD_AVATARS, MathChallenge } from '../../components/ui';
 import { deleteChildCompletely } from '../../database/children';
 import { db } from '../../database/db';
@@ -7,6 +8,9 @@ import { exportBackupJson, exportBackupZip, restoreBackupJson } from '../../stor
 import { getStorageUsage } from '../../storage/file-storage';
 import { useAppStore } from '../../store/useAppStore';
 import type { AgeGroup, ChildProfile } from '../../types/models';
+import { localizeDigits } from '../../utils/digits';
+import { localDayKey } from '../../utils/localDate';
+import { buildWeeklyReport, type WeeklyReport } from './weeklyReport';
 
 function ToggleSwitch({
   checked,
@@ -68,6 +72,7 @@ export default function ParentDashboardView() {
   const [statusMsg, setStatusMsg] = useState('');
   const [statusIsError, setStatusIsError] = useState(false);
   const [storageMb, setStorageMb] = useState('0');
+  const [weekly, setWeekly] = useState<WeeklyReport | null>(null);
   const [keyDraft, setKeyDraft] = useState(geminiApiKey);
 
   const [newName, setNewName] = useState('');
@@ -99,6 +104,16 @@ export default function ParentDashboardView() {
     setChildren(kids);
     if (activeChild) {
       setSummary(await computeLearningSummary(activeChild));
+      const [sessions, attempts, progress, books, stories] = await Promise.all([
+        db.learningSessions.where('childId').equals(activeChild.id).toArray(),
+        db.quizAttempts.where('childId').equals(activeChild.id).toArray(),
+        db.readingProgress.where('childId').equals(activeChild.id).toArray(),
+        db.books.toArray(),
+        db.stories.toArray(),
+      ]);
+      setWeekly(
+        buildWeeklyReport({ sessions, attempts, progress, books, stories }, lang === 'ar' ? 'ar' : 'en'),
+      );
     }
     const usage = await getStorageUsage();
     setStorageMb((usage.usedBytes / (1024 * 1024)).toFixed(2));
@@ -106,7 +121,7 @@ export default function ParentDashboardView() {
 
   useEffect(() => {
     if (unlocked) void loadData();
-  }, [unlocked, activeChild]);
+  }, [unlocked, activeChild, lang]);
 
   if (!unlocked) {
     return (
@@ -235,6 +250,20 @@ export default function ParentDashboardView() {
     a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const exportWeeklyJson = () => {
+    if (!weekly) return;
+    const payload = {
+      child: activeChild?.name ?? '',
+      generatedAt: new Date().toISOString(),
+      report: weekly,
+    };
+    downloadBlob(
+      new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+      `weekly-report-${localDayKey()}.json`,
+    );
+    notify(ar ? 'تم تصدير التقرير الأسبوعي.' : 'Weekly report exported.');
   };
 
   return (
@@ -500,6 +529,135 @@ export default function ParentDashboardView() {
         </div>
       )}
 
+      {/* Weekly report (last 7 local days vs the 7 before) */}
+      {weekly && (
+        <div className="rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-extrabold text-[var(--ink)]">
+              📅 {ar ? 'التقرير الأسبوعي' : 'Weekly report'}
+              {activeChild ? ` — ${activeChild.name}` : ''}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={exportWeeklyJson}
+                style={{
+                  minHeight: 'var(--tap-min)',
+                  paddingInline: 'var(--space-3)',
+                  borderRadius: 'var(--radius-pill)',
+                  backgroundColor: 'var(--surface-2)',
+                  color: 'var(--ink)',
+                  fontWeight: 800,
+                  fontSize: 'var(--fs-xs)',
+                }}
+              >
+                ⬇️ JSON
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                style={{
+                  minHeight: 'var(--tap-min)',
+                  paddingInline: 'var(--space-3)',
+                  borderRadius: 'var(--radius-pill)',
+                  backgroundColor: 'var(--shelf-700)',
+                  color: 'var(--white)',
+                  fontWeight: 800,
+                  fontSize: 'var(--fs-xs)',
+                }}
+              >
+                🖨️ {ar ? 'اطبع' : 'Print'}
+              </button>
+            </div>
+          </div>
+
+          <svg
+            role="img"
+            aria-label={
+              ar
+                ? `دقائق التعلم في آخر ٧ أيام: ${weekly.days.map((d) => `${d.label} ${localizeDigits(d.minutes, lang)}`).join('، ')}`
+                : `Learning minutes over the last 7 days: ${weekly.days.map((d) => `${d.label} ${d.minutes}`).join(', ')}`
+            }
+            viewBox="0 0 520 140"
+            style={{ width: '100%', height: 'auto', minWidth: '280px', display: 'block', direction: 'ltr' }}
+          >
+            {weekly.days.map((day, index) => {
+              const maxMinutes = Math.max(1, ...weekly.days.map((d) => d.minutes));
+              const barHeight = Math.round((day.minutes / maxMinutes) * 80);
+              const x = 12 + index * 72;
+              return (
+                <g key={day.key}>
+                  <rect x={x} y={100 - barHeight} width={48} height={Math.max(2, barHeight)} rx={8} fill="var(--teal-700)" />
+                  <text x={x + 24} y={92 - barHeight} textAnchor="middle" style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', fontWeight: 800, fill: 'var(--ink)' }}>
+                    {localizeDigits(day.minutes, lang)}
+                  </text>
+                  <text x={x + 24} y={122} textAnchor="middle" style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', fontWeight: 700, fill: 'var(--ink-muted)' }}>
+                    {day.label}
+                  </text>
+                </g>
+              );
+            })}
+            <line x1={8} y1={100} x2={512} y2={100} stroke="var(--line)" />
+          </svg>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'دقائق هذا الأسبوع' : 'Minutes this week'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--teal-700)' }}>
+                {localizeDigits(weekly.totalMinutes, lang)}{' '}
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--ink-muted)', fontWeight: 700 }}>
+                  {weekly.minutesDelta === 0
+                    ? ar ? '= نفس الأسبوع الماضي' : '= same as last week'
+                    : weekly.minutesDelta > 0
+                      ? ar ? `↑ +${localizeDigits(weekly.minutesDelta, lang)} عن الأسبوع الماضي` : `↑ +${weekly.minutesDelta} vs last week`
+                      : ar ? `↓ ${localizeDigits(weekly.minutesDelta, lang)} عن الأسبوع الماضي` : `↓ ${weekly.minutesDelta} vs last week`}
+                </span>
+              </div>
+            </div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'متوسط الاختبارات' : 'Avg quiz score'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--mint-700)' }}>
+                {weekly.averageQuizScore === null ? '—' : `${localizeDigits(weekly.averageQuizScore, lang)}%`}
+              </div>
+            </div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'مكتمل هذا الأسبوع' : 'Completed this week'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--lav-700)' }}>
+                {localizeDigits(weekly.completedThisWeek, lang)}
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--ink-muted)', fontWeight: 700 }}>
+                  {' '}
+                  ({ar ? 'الأسبوع الماضي' : 'last week'} {localizeDigits(weekly.completedPreviousWeek, lang)})
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <div className="mb-2 text-xs font-extrabold text-[var(--ink-muted)]">
+              {ar ? 'أكثر ما قرأته هذا الأسبوع' : 'Most read this week'}
+            </div>
+            {weekly.topItems.length === 0 ? (
+              <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
+                {ar ? 'لسه مفيش قراءة هذا الأسبوع — ابدأ قصة وارجع هنا.' : 'No reading yet this week — start a story and come back.'}
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {weekly.topItems.map((item) => (
+                  <li key={`${item.itemType}-${item.id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-bold" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--ink)' }}>
+                    <span className="truncate">{item.completed ? '✅' : '📖'} {item.title}</span>
+                    <span style={{ color: 'var(--ink-muted)', fontSize: 'var(--fs-xs)' }}>
+                      {item.completed
+                        ? ar ? 'مكتملة' : 'completed'
+                        : ar ? `صفحة ${localizeDigits(item.page, lang)} من ${localizeDigits(item.total, lang)}` : `page ${item.page} of ${item.total}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Parental Controls */}
       <div className="space-y-3 rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
         <h3 className="font-extrabold text-[var(--ink)]">🛡️ {ar ? 'الرقابة الأسرية وإعدادات المساعد الصوتي' : 'Parental Controls & Voice Assistant Settings'}</h3>
@@ -761,6 +919,51 @@ export default function ParentDashboardView() {
         onSolved={() => void runPendingAction()}
         onCancel={() => setPendingAction(null)}
       />
+
+      {/* Print-only weekly report (same print pattern as the certificate) */}
+      {weekly &&
+        createPortal(
+          <section className="report-print" aria-hidden="true">
+            <div className="certificate-frame">
+              <p className="certificate-kicker">{ar ? 'أكاديمية بوبي للتعلم' : 'Bobby Learning Academy'}</p>
+              <h2 className="certificate-title">{ar ? 'التقرير الأسبوعي' : 'Weekly Report'}</h2>
+              <p className="certificate-name">{activeChild?.name ?? ''}</p>
+              <p className="certificate-line">
+                {ar
+                  ? `${localizeDigits(weekly.totalMinutes, lang)} دقيقة تعلّم · متوسط الاختبارات ${weekly.averageQuizScore === null ? '—' : `${localizeDigits(weekly.averageQuizScore, lang)}%`} · ${localizeDigits(weekly.completedThisWeek, lang)} عنصر مكتمل`
+                  : `${weekly.totalMinutes} learning minutes · quiz average ${weekly.averageQuizScore === null ? '—' : `${weekly.averageQuizScore}%`} · ${weekly.completedThisWeek} completed`}
+              </p>
+              <table className="report-table">
+                <thead>
+                  <tr>
+                    <th>{ar ? 'اليوم' : 'Day'}</th>
+                    <th>{ar ? 'الدقائق' : 'Minutes'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {weekly.days.map((day) => (
+                    <tr key={day.key}>
+                      <td>{day.label}</td>
+                      <td>{localizeDigits(day.minutes, lang)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {weekly.topItems.length > 0 && (
+                <ul className="certificate-list">
+                  {weekly.topItems.map((item) => (
+                    <li key={`print-${item.itemType}-${item.id}`}>{item.title}</li>
+                  ))}
+                </ul>
+              )}
+              <p className="certificate-date">
+                {new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-US', { dateStyle: 'long' }).format(new Date())}
+              </p>
+              <p className="certificate-owl" aria-hidden="true">🦉</p>
+            </div>
+          </section>,
+          document.body,
+        )}
     </div>
   );
 }

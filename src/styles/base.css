@@ -95,7 +95,8 @@
 /* ---------- Print-only certificate ----------
    Hidden on screen; when printing, everything else is hidden and the
    certificate fills exactly one A4 page (see tests/e2e/certificate.mjs). */
-.certificate-print {
+.certificate-print,
+.report-print {
   display: none;
 }
 
@@ -116,7 +117,8 @@
     display: none !important;
   }
 
-  .certificate-print {
+  .certificate-print,
+  .report-print {
     display: block !important;
     width: 210mm;
     height: 296mm;
@@ -202,6 +204,21 @@
   .certificate-owl {
     font-size: 34pt;
     margin: 0;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1f1b2e;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 1.5mm 3mm;
+    border-block-end: 1px solid #e2e8f0;
+    text-align: start;
   }
 }
 
