@@ -11,7 +11,11 @@
   "theme_color": "#FF8A5B",
   "dir": "rtl",
   "lang": "ar",
-  "categories": ["education", "kids", "books"],
+  "categories": [
+    "education",
+    "kids",
+    "books"
+  ],
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",
@@ -42,6 +46,63 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المكتبة | Library",
+      "short_name": "المكتبة",
+      "description": "افتح رفوف الكتب والقصص مباشرة",
+      "url": "./#library",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الألعاب | Games",
+      "short_name": "الألعاب",
+      "description": "ابدأ لعبة تعليمية",
+      "url": "./#games",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المساعد | Assistant",
+      "short_name": "المساعد",
+      "description": "تحدث مع بوبي أو المساعد الصوتي",
+      "url": "./#voice",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/screenshots/wide-library.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "رفوف الكتب والقصص على الحاسوب"
+    },
+    {
+      "src": "./assets/screenshots/narrow-library.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "رفوف الكتب والقصص على الهاتف"
     }
   ]
 }

@@ -4,7 +4,7 @@ import PwaInstallBanner from '../components/common/PwaInstallBanner';
 import { BottomNav, BobbyMascot, Button, MathChallenge, Toast, TopBar, type NavItem } from '../components/ui';
 import { applyServiceWorkerUpdate, registerServiceWorker } from '../pwa/register';
 import { overrideScreenTimeForToday, tickLearningSession } from '../engines/screen-time';
-import { useAppStore } from '../store/useAppStore';
+import { useAppStore, type AppRoute } from '../store/useAppStore';
 import { playClickSound } from '../utils/sound';
 import DashboardView from '../features/dashboard/DashboardView';
 import LibraryView from '../features/library/LibraryView';
@@ -116,9 +116,31 @@ function AppShell() {
     };
   }, [init, setGeminiApiKey]);
 
-  // Temporary design system preview: open the app at /#styleguide
+  // Deep links used by the PWA shortcuts (and the #styleguide preview).
+  // Works on a cold start: the hash is read before the first paint.
   useEffect(() => {
-    if (window.location.hash === '#styleguide') setRoute('styleguide');
+    const routeFromHash = (): AppRoute | undefined => {
+      const hash = window.location.hash.replace(/^#\/?/, '');
+      const routes: Partial<Record<string, AppRoute>> = {
+        library: 'library',
+        favorites: 'favorites',
+        achievements: 'achievements',
+        stories: 'stories',
+        games: 'games',
+        voice: 'voice',
+        parent: 'parent',
+        styleguide: 'styleguide',
+      };
+      return routes[hash];
+    };
+    const initial = routeFromHash();
+    if (initial) setRoute(initial);
+    const onHashChange = () => {
+      const next = routeFromHash();
+      if (next) setRoute(next);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, [setRoute]);
 
   // Move focus to main heading on route change for keyboard/screen-reader accessibility

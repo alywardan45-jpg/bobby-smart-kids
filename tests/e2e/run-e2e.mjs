@@ -74,6 +74,20 @@ async function main() {
     // Simple navigation test (skip detailed button clicks for now)
     console.log('Basic home page loaded ✓');
 
+    // 1b. PWA shortcut deep link on a cold page load (new page, same data).
+    // Finish onboarding first: the welcome overlay covers every route on a first run.
+    if (await page.getByPlaceholder('اكتب اسمك هنا').count()) {
+      await page.getByPlaceholder('اكتب اسمك هنا').fill('نور');
+      await page.getByRole('button', { name: 'يلا نبدأ! 🚀' }).click();
+      await page.getByRole('navigation', { name: 'التنقل السفلي' }).or(page.getByRole('navigation', { name: 'التنقل الرئيسي' })).first().waitFor({ timeout: 15000 });
+    }
+    const hashPage = await ctx.newPage();
+    await hashPage.goto('http://127.0.0.1:4175/#games', { waitUntil: 'domcontentloaded' });
+    await hashPage.getByText('بطاقات الذاكرة').first().waitFor({ timeout: 15000 });
+    const hashRoute = 'games';
+    console.log('Hash deep link opened the games screen ✓');
+    await hashPage.close();
+
     // 2. Strict Offline Mode Verification on Mobile (360px) + Reload + Data Persistence
     await ctx.setOffline(true);
     await page.setViewportSize({ width: 360, height: 800 });
@@ -104,6 +118,7 @@ async function main() {
       JSON.stringify({
         ok: true,
         dirAttr,
+        hashRoute,
         externalRequests,
         consoleErrors,
         fileRootHtml,
