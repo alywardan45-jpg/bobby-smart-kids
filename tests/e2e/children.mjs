@@ -8,6 +8,7 @@
  */
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { solveMathChallenge } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright-core');
@@ -76,10 +77,7 @@ try {
 
   // Add child B through the parent dashboard
   await nav.getByRole('button', { name: 'الأهل' }).click();
-  await page.getByPlaceholder(/أدخل رمزًا جديدًا/).waitFor({ timeout: 15000 });
-  await page.getByPlaceholder(/أدخل رمزًا جديدًا/).fill('2468');
-  await page.getByPlaceholder(/تأكيد الرمز/).fill('2468');
-  await page.getByRole('button', { name: /حفظ الرمز والدخول/ }).click();
+  await solveMathChallenge(page, page.getByRole('dialog', { name: 'بوابة الأهل' }));
   await page.getByText('ملفات الأطفال').waitFor({ timeout: 15000 });
   await page.getByPlaceholder(/اسم طفل جديد/).fill('منى');
   await page.getByRole('button', { name: 'fox' }).click();

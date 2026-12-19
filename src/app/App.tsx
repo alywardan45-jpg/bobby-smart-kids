@@ -1,10 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import PwaInstallBanner from '../components/common/PwaInstallBanner';
-import { BottomNav, BobbyMascot, Button, Toast, TopBar, type NavItem } from '../components/ui';
+import { BottomNav, BobbyMascot, Button, MathChallenge, Toast, TopBar, type NavItem } from '../components/ui';
 import { applyServiceWorkerUpdate, registerServiceWorker } from '../pwa/register';
 import { overrideScreenTimeForToday, tickLearningSession } from '../engines/screen-time';
-import { verifyPin } from '../security/pin';
 import { useAppStore } from '../store/useAppStore';
 import { playClickSound } from '../utils/sound';
 import DashboardView from '../features/dashboard/DashboardView';
@@ -88,7 +87,7 @@ function AppShell() {
   } = useAppStore();
   const ar = lang === 'ar';
   const [screenTimeLocked, setScreenTimeLocked] = useState(false);
-  const [unlockPin, setUnlockPin] = useState('');
+  const [unlockGateOpen, setUnlockGateOpen] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -302,47 +301,24 @@ function AppShell() {
               ? 'أحسنت اليوم يا بطل! حان وقت الراحة واللعب خارج الشاشة.'
               : 'Great job today! Time to rest your eyes.'}
           </p>
-          {parentSettings?.pinHash && (
-            <div className="mt-4 flex gap-2">
-              <input
-                type="password"
-                inputMode="numeric"
-                value={unlockPin}
-                onChange={(e) => setUnlockPin(e.target.value)}
-                placeholder={ar ? 'رمز ولي الأمر للتمديد' : 'Parent PIN'}
-                className="flex-1 text-center"
-                style={{
-                  minHeight: 'var(--tap-min)',
-                  borderRadius: 'var(--radius-pill)',
-                  border: '1px solid var(--line)',
-                  backgroundColor: 'var(--surface-2)',
-                  paddingInline: 'var(--space-3)',
-                  fontSize: 'var(--fs-sm)',
-                }}
-              />
-              <button
-                type="button"
-                onClick={async () => {
-                  if (await verifyPin(unlockPin, parentSettings.pinHash)) {
-                    await overrideScreenTimeForToday(activeChild.id);
-                    setScreenTimeLocked(false);
-                    setUnlockPin('');
-                  }
-                }}
-                style={{
-                  minHeight: 'var(--tap-min)',
-                  paddingInline: 'var(--space-4)',
-                  borderRadius: 'var(--radius-pill)',
-                  backgroundColor: 'var(--teal-700)',
-                  color: 'var(--white)',
-                  fontWeight: 800,
-                  fontSize: 'var(--fs-sm)',
-                }}
-              >
-                {ar ? 'فتح' : 'Unlock'}
-              </button>
-            </div>
-          )}
+          <Button
+            variant="primary"
+            size="lg"
+            style={{ marginBlockStart: 'var(--space-4)' }}
+            onClick={() => setUnlockGateOpen(true)}
+          >
+            🔓 {ar ? 'فتح بولي الأمر' : 'Parent unlock'}
+          </Button>
+          <MathChallenge
+            open={unlockGateOpen}
+            lang={lang}
+            title={ar ? 'تمديد وقت التعلم' : 'Extend screen time'}
+            onSolved={() => {
+              setUnlockGateOpen(false);
+              void overrideScreenTimeForToday(activeChild.id).then(() => setScreenTimeLocked(false));
+            }}
+            onCancel={() => setUnlockGateOpen(false)}
+          />
         </div>
       </div>
     );

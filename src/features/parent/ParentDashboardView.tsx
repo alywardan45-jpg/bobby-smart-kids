@@ -3,24 +3,70 @@ import { BottomSheet, Button, ChildAvatar, CHILD_AVATARS, MathChallenge } from '
 import { deleteChildCompletely } from '../../database/children';
 import { db } from '../../database/db';
 import { computeLearningSummary, type LearningSummary } from '../../engines/learning';
-import { hashPin, isValidPinFormat, verifyPin } from '../../security/pin';
 import { exportBackupJson, exportBackupZip, restoreBackupJson } from '../../storage/backup';
 import { getStorageUsage } from '../../storage/file-storage';
 import { useAppStore } from '../../store/useAppStore';
 import type { AgeGroup, ChildProfile } from '../../types/models';
 
+function ToggleSwitch({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="flex items-center justify-between gap-3 rounded-xl px-3 text-sm font-semibold"
+      style={{
+        minHeight: 'var(--tap-min)',
+        backgroundColor: 'var(--surface-2)',
+        border: '1px solid var(--line)',
+        color: 'var(--ink)',
+      }}
+    >
+      <span className="text-start">{label}</span>
+      <span
+        aria-hidden="true"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: checked ? 'flex-end' : 'flex-start',
+          width: '44px',
+          height: '26px',
+          padding: '3px',
+          borderRadius: 'var(--radius-pill)',
+          backgroundColor: checked ? 'var(--teal-700)' : 'var(--line)',
+        }}
+      >
+        <span
+          style={{
+            width: '20px',
+            height: '20px',
+            borderRadius: 'var(--radius-pill)',
+            backgroundColor: 'var(--white)',
+          }}
+        />
+      </span>
+    </button>
+  );
+}
+
 export default function ParentDashboardView() {
   const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setGeminiApiKey, appTheme, setAppTheme } = useAppStore();
   const ar = lang === 'ar';
   const [unlocked, setUnlocked] = useState(false);
-  const [pin, setPin] = useState('');
-  const [confirmPin, setConfirmPin] = useState('');
-  const [showForgot, setShowForgot] = useState(false);
-  const [confirmWipe, setConfirmWipe] = useState(false);
-  const [wiping, setWiping] = useState(false);
+  const [gateOpen, setGateOpen] = useState(true);
   const [summary, setSummary] = useState<LearningSummary | null>(null);
   const [children, setChildren] = useState<ChildProfile[]>([]);
   const [statusMsg, setStatusMsg] = useState('');
+  const [statusIsError, setStatusIsError] = useState(false);
   const [storageMb, setStorageMb] = useState('0');
   const [keyDraft, setKeyDraft] = useState(geminiApiKey);
 
@@ -43,7 +89,10 @@ export default function ParentDashboardView() {
   const [fcEnabled, setFcEnabled] = useState(parentSettings?.functionCallingEnabled ?? false);
   const [helpline, setHelpline] = useState(parentSettings?.helplineNumber ?? '16000');
 
-  const needsSetup = !parentSettings?.pinHash;
+  const notify = (msg: string, isError = false) => {
+    setStatusMsg(msg);
+    setStatusIsError(isError);
+  };
 
   const loadData = async () => {
     const kids = await db.children.toArray();
@@ -59,160 +108,44 @@ export default function ParentDashboardView() {
     if (unlocked) void loadData();
   }, [unlocked, activeChild]);
 
-  const handleSetupPin = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!isValidPinFormat(pin)) {
-      setStatusMsg(ar ? 'يجب أن يكون الرمز من 4 إلى 6 أرقام' : 'PIN must be 4-6 digits');
-      return;
-    }
-    if (pin !== confirmPin) {
-      setStatusMsg(ar ? 'الرمزان غير متطابقين' : 'PINs do not match');
-      return;
-    }
-    const hashed = await hashPin(pin);
-    await db.parentSettings.update('default', {
-      pinHash: hashed,
-      pinFailedAttempts: 0,
-      pinLockedUntil: 0,
-      updatedAt: Date.now(),
-    });
-    await init();
-    setPin('');
-    setConfirmPin('');
-    setStatusMsg('');
-    setUnlocked(true);
-  };
-
-  const handleVerifyPin = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!parentSettings) return;
-    if (parentSettings.pinLockedUntil > Date.now()) {
-      const mins = Math.ceil((parentSettings.pinLockedUntil - Date.now()) / 60000);
-      setStatusMsg(ar ? `تم قفل الدخول مؤقتًا لمدة ${mins} دقيقة` : `Temporarily locked for ${mins} min`);
-      return;
-    }
-    const ok = await verifyPin(pin, parentSettings.pinHash);
-    if (ok) {
-      await db.parentSettings.update('default', { pinFailedAttempts: 0, pinLockedUntil: 0 });
-      await init();
-      setStatusMsg('');
-      setUnlocked(true);
-    } else {
-      const nextFails = (parentSettings.pinFailedAttempts ?? 0) + 1;
-      const lockedUntil = nextFails >= 5 ? Date.now() + 5 * 60_000 : 0;
-      await db.parentSettings.update('default', {
-        pinFailedAttempts: nextFails >= 5 ? 0 : nextFails,
-        pinLockedUntil: lockedUntil,
-      });
-      await init();
-      setStatusMsg(
-        lockedUntil > 0
-          ? ar
-            ? '5 محاولات خاطئة — تم القفل لمدة 5 دقائق'
-            : '5 wrong attempts — locked for 5 minutes'
-          : ar
-            ? `رمز غير صحيح (${nextFails}/5)`
-            : `Incorrect PIN (${nextFails}/5)`,
-      );
-    }
-  };
-
   if (!unlocked) {
     return (
-      <div className="mx-auto max-w-md rounded-3xl bg-white p-6 text-center shadow-sm">
-        <h2 className="text-xl font-extrabold text-slate-900">
-          🔒 {needsSetup ? (ar ? 'إنشاء رمز PIN لولي الأمر' : 'Create Parent PIN') : ar ? 'لوحة ولي الأمر' : 'Parent Dashboard'}
-        </h2>
-        <p className="mt-2 text-xs text-slate-500">
-          {ar
-            ? 'تنبيه: رمز PIN هو حاجز استخدام محلي لمنع وصول الأطفال العرضي، وليس حماية تشفيرية ضد شخص يملك الجهاز.'
-            : 'Note: Parent PIN is a local accidental-access barrier, not cryptographic security against device owners.'}
-        </p>
-
-        {needsSetup ? (
-          <form onSubmit={handleSetupPin} className="mt-4 space-y-3">
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder={ar ? 'أدخل رمزًا جديدًا (4-6 أرقام)' : 'New PIN (4-6 digits)'}
-              className="w-full rounded-xl border border-slate-200 px-4 py-2 text-center"
-              required
-            />
-            <input
-              type="password"
-              inputMode="numeric"
-              value={confirmPin}
-              onChange={(e) => setConfirmPin(e.target.value)}
-              placeholder={ar ? 'تأكيد الرمز' : 'Confirm PIN'}
-              className="w-full rounded-xl border border-slate-200 px-4 py-2 text-center"
-              required
-            />
-            <button type="submit" className="w-full rounded-xl bg-slate-900 py-2.5 font-bold text-white">
-              {ar ? 'حفظ الرمز والدخول' : 'Save PIN & Enter'}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleVerifyPin} className="mt-4 flex gap-2">
-            <input
-              type="password"
-              inputMode="numeric"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="PIN"
-              className="flex-1 rounded-xl border border-slate-200 px-4 py-2 text-center"
-              required
-            />
-            <button type="submit" className="rounded-xl bg-slate-900 px-5 py-2 font-bold text-white">
-              {ar ? 'دخول' : 'Unlock'}
-            </button>
-          </form>
-        )}
-        {statusMsg && <p className="mt-3 text-xs font-bold text-rose-600">{statusMsg}</p>}
-
-        {!needsSetup && !showForgot && (
-          <button type="button" onClick={() => { setShowForgot(true); setConfirmWipe(false); }} className="mt-4 text-xs font-bold text-slate-400 underline hover:text-slate-600">
-            {ar ? 'نسيت رمز PIN؟' : 'Forgot PIN?'}
-          </button>
-        )}
-
-        {showForgot && (
-          <div className="mt-4 rounded-2xl bg-rose-50 p-4 text-start">
-            <p className="text-xs font-bold text-rose-800">
-              {ar
-                ? '⚠️ إعادة تعيين الرمز تمسح كل بيانات التطبيق نهائيًا (ملفات الأطفال، التقدم، النقاط، المحادثات) وترجّعه لحالته الأولى — وحماية لكي لا يستطيع الطفل تصفير الرمز بنفسه. بعد المسح ستنشئ رمزًا جديدًا.'
-                : '⚠️ Resetting the PIN permanently wipes ALL app data (child profiles, progress, points, chats) and restores factory state — so a child cannot reset it themselves. You will create a new PIN afterwards.'}
-            </p>
-            <div className="mt-3 flex justify-center gap-2">
-              <button type="button" onClick={() => { setShowForgot(false); setConfirmWipe(false); }} className="rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-600 ring-1 ring-slate-200">
-                {ar ? 'إلغاء' : 'Cancel'}
-              </button>
-              <button
-                type="button"
-                disabled={wiping}
-                onClick={async () => {
-                  if (!confirmWipe) {
-                    setConfirmWipe(true);
-                    return;
-                  }
-                  setWiping(true);
-                  try {
-                    await db.delete();
-                    location.reload();
-                  } catch {
-                    setWiping(false);
-                    setStatusMsg(ar ? 'تعذر المسح — أعد المحاولة' : 'Wipe failed — try again');
-                  }
-                }}
-                className={`rounded-xl px-4 py-2 text-xs font-bold text-white ${confirmWipe ? 'bg-rose-600' : 'bg-rose-300'} disabled:opacity-50`}
-              >
-                {wiping ? (ar ? 'جاري المسح…' : 'Wiping…') : confirmWipe ? (ar ? 'متأكد — امسح كل شيء' : 'Sure — wipe everything') : (ar ? 'مسح البيانات وإعادة التعيين' : 'Wipe data & reset PIN')}
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
+      <>
+        <div className="mx-auto max-w-md rounded-3xl bg-[var(--surface)] p-6 text-center shadow-sm">
+          <h2 className="text-xl font-extrabold text-[var(--ink)]">
+            🔒 {ar ? 'بوابة الأهل' : 'Parent Gate'}
+          </h2>
+          <p className="mt-2 text-sm text-[var(--ink-muted)]">
+            {ar
+              ? 'جاوب على سؤال حسابي بسيط عشان تدخل لوحة الأهل. السؤال بيتغير كل مرة والأرقام بلغتك.'
+              : 'Solve a simple arithmetic question to open the parent dashboard. It changes every time.'}
+          </p>
+          <Button
+            variant="primary"
+            size="lg"
+            className="w-full"
+            style={{ marginBlockStart: 'var(--space-4)' }}
+            onClick={() => setGateOpen(true)}
+          >
+            {ar ? 'فتح بوابة الأهل' : 'Open parent gate'}
+          </Button>
+          <p className="mt-3 text-xs text-[var(--ink-muted)]">
+            {ar
+              ? 'ملاحظة: دي بوابة استخدام للأطفال، مش حماية تشفيرية ضد شخص يملك الجهاز.'
+              : 'Note: this is a child-usage barrier, not cryptographic protection against the device owner.'}
+          </p>
+        </div>
+        <MathChallenge
+          open={gateOpen}
+          lang={lang}
+          title={ar ? 'بوابة الأهل' : 'Parent Gate'}
+          onSolved={() => {
+            setGateOpen(false);
+            setUnlocked(true);
+          }}
+          onCancel={() => setGateOpen(false)}
+        />
+      </>
     );
   }
 
@@ -262,18 +195,18 @@ export default function ParentDashboardView() {
         }
         await init();
         await loadData();
-        setStatusMsg(ar ? 'تم مسح بيانات الطفل ✅' : 'Child data deleted ✅');
+        notify(ar ? 'تم مسح بيانات الطفل ✅' : 'Child data deleted ✅');
       } catch (err: unknown) {
-        setStatusMsg(err instanceof Error ? err.message : 'Delete failed');
+        notify(err instanceof Error ? err.message : 'Delete failed', true);
       }
       return;
     }
     try {
       const res = await restoreBackupJson(action.json, 'merge');
       await loadData();
-      setStatusMsg(ar ? `تمت استعادة ${res.importedRecords} سجل ✅` : `Restored ${res.importedRecords} records ✅`);
+      notify(ar ? `تمت استعادة ${res.importedRecords} سجل ✅` : `Restored ${res.importedRecords} records ✅`);
     } catch (err: unknown) {
-      setStatusMsg(err instanceof Error ? err.message : 'Restore failed');
+      notify(err instanceof Error ? err.message : 'Restore failed', true);
     }
   };
 
@@ -292,7 +225,7 @@ export default function ParentDashboardView() {
       updatedAt: Date.now(),
     });
     await init();
-    setStatusMsg(ar ? 'تم حفظ إعدادات ولي الأمر بنجاح ✅' : 'Parental settings saved ✅');
+    notify(ar ? 'تم حفظ إعدادات ولي الأمر بنجاح ✅' : 'Parental settings saved ✅');
   };
 
   const downloadBlob = (blob: Blob, filename: string) => {
@@ -306,21 +239,40 @@ export default function ParentDashboardView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900">👨‍👩‍👧 {ar ? 'لوحة تحكم ولي الأمر' : 'Parent Dashboard'}</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-xl font-extrabold text-[var(--ink)]">👨‍👩‍👧 {ar ? 'لوحة تحكم ولي الأمر' : 'Parent Dashboard'}</h2>
+          <p className="text-xs text-[var(--ink-muted)]">
             {ar ? `المساحة المستخدمة محليًا: ${storageMb} MB (IndexedDB)` : `Local storage used: ${storageMb} MB (IndexedDB)`}
           </p>
         </div>
-        <button type="button" onClick={() => setRoute('content')} className="rounded-xl bg-purple-600 px-4 py-2 text-sm font-bold text-white">
+        <button
+          type="button"
+          onClick={() => setRoute('content')}
+          className="rounded-xl bg-[var(--teal-700)] px-4 py-2 text-sm font-bold text-white"
+          style={{ minHeight: 'var(--tap-min)' }}
+        >
           📝 {ar ? 'إدارة المحتوى المحلي' : 'Manage Local Content'}
         </button>
       </div>
 
+      {statusMsg && (
+        <p
+          role={statusIsError ? 'alert' : 'status'}
+          className="rounded-2xl px-4 py-3 text-sm font-bold"
+          style={{
+            backgroundColor: 'var(--surface-2)',
+            border: `1px solid ${statusIsError ? 'var(--heart-700)' : 'var(--line)'}`,
+            color: statusIsError ? 'var(--heart-700)' : 'var(--teal-700)',
+          }}
+        >
+          {statusMsg}
+        </p>
+      )}
+
       {/* Child Profiles */}
-      <div className="rounded-3xl bg-white p-6 shadow-sm">
-        <h3 className="mb-3 font-extrabold text-slate-900">👶 {ar ? 'ملفات الأطفال' : 'Child Profiles'}</h3>
+      <div className="rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+        <h3 className="mb-3 font-extrabold text-[var(--ink)]">👶 {ar ? 'ملفات الأطفال' : 'Child Profiles'}</h3>
         <ul className="mb-4 flex flex-col gap-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {children.map((c) => {
             const active = activeChild?.id === c.id;
@@ -356,13 +308,13 @@ export default function ParentDashboardView() {
                       onChange={(e) => setEditName(e.target.value)}
                       maxLength={20}
                       aria-label={ar ? 'اسم الطفل' : 'Child name'}
-                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                      className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
                       style={{ minHeight: 'var(--tap-min)' }}
                     />
                     <button
                       type="button"
                       onClick={() => void saveChildName(c)}
-                      className="rounded-xl bg-slate-900 px-3 py-2 text-sm font-bold text-white"
+                      className="rounded-xl bg-[var(--teal-700)] px-3 py-2 text-sm font-bold text-white"
                       style={{ minHeight: 'var(--tap-min)' }}
                     >
                       {ar ? 'حفظ' : 'Save'}
@@ -376,7 +328,7 @@ export default function ParentDashboardView() {
                       setEditingChildId(c.id);
                       setEditName(c.name);
                     }}
-                    className="rounded-xl bg-white px-3 py-2 text-sm"
+                    className="rounded-xl bg-[var(--surface)] px-3 py-2 text-sm"
                     style={{ minHeight: 'var(--tap-min)', minWidth: 'var(--tap-min)' }}
                   >
                     ✏️
@@ -388,7 +340,7 @@ export default function ParentDashboardView() {
                   aria-label={ar ? `حذف ${c.name}` : `Delete ${c.name}`}
                   disabled={children.length <= 1}
                   onClick={() => setConfirmDeleteChild(c)}
-                  className="rounded-xl bg-white px-3 py-2 text-sm disabled:opacity-40"
+                  className="rounded-xl bg-[var(--surface)] px-3 py-2 text-sm disabled:opacity-40"
                   style={{ minHeight: 'var(--tap-min)', minWidth: 'var(--tap-min)' }}
                 >
                   🗑️
@@ -398,7 +350,7 @@ export default function ParentDashboardView() {
           })}
         </ul>
         {children.length <= 1 && (
-          <p className="mb-3 text-xs font-bold text-slate-500">
+          <p className="mb-3 text-xs font-bold text-[var(--ink-muted)]">
             {ar ? 'مينفعش تمسح آخر طفل متبقي.' : 'The last remaining child cannot be deleted.'}
           </p>
         )}
@@ -407,16 +359,17 @@ export default function ParentDashboardView() {
           <input
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
+            aria-label={ar ? 'اسم طفل جديد' : 'New child name'}
             placeholder={ar ? 'اسم طفل جديد...' : 'New child name...'}
             maxLength={20}
-            className="rounded-xl border border-slate-200 px-4 py-2 text-sm"
+            className="rounded-xl border border-[var(--line)] px-4 py-2 text-sm"
             style={{ minHeight: 'var(--tap-min)' }}
           />
           <select
             value={newAge}
             onChange={(e) => setNewAge(e.target.value as AgeGroup)}
             aria-label={ar ? 'الفئة العمرية' : 'Age group'}
-            className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
             style={{ minHeight: 'var(--tap-min)' }}
           >
             <option value="4-6">4-6</option>
@@ -446,7 +399,7 @@ export default function ParentDashboardView() {
           </span>
           <button
             type="submit"
-            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
+            className="rounded-xl bg-[var(--teal-700)] px-4 py-2 text-sm font-bold text-white"
             style={{ minHeight: 'var(--tap-min)' }}
           >
             ➕ {ar ? 'إضافة طفل' : 'Add Child'}
@@ -455,8 +408,8 @@ export default function ParentDashboardView() {
       </div>
 
       {/* Appearance */}
-      <div className="rounded-3xl bg-white p-6 shadow-sm">
-        <h3 className="mb-3 font-extrabold text-slate-900">🎨 {ar ? 'المظهر' : 'Appearance'}</h3>
+      <div className="rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+        <h3 className="mb-3 font-extrabold text-[var(--ink)]">🎨 {ar ? 'المظهر' : 'Appearance'}</h3>
         <div className="flex flex-wrap gap-2" role="group" aria-label={ar ? 'وضع الألوان' : 'Color mode'}>
           {([
             ['light', '☀️', ar ? 'فاتح' : 'Light'],
@@ -483,67 +436,111 @@ export default function ParentDashboardView() {
 
       {/* Reports */}
       {summary && (
-        <div className="rounded-3xl bg-white p-6 shadow-sm">
-          <h3 className="mb-4 font-extrabold text-slate-900">📊 {ar ? 'تقارير التقدم والمهارات (IndexedDB)' : 'Progress & Skills Report'}</h3>
+        <div className="rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+          <h3 className="mb-4 font-extrabold text-[var(--ink)]">📊 {ar ? 'تقارير التقدم والمهارات (IndexedDB)' : 'Progress & Skills Report'}</h3>
           <div className="mb-4 grid gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl bg-amber-50 p-3">
-              <div className="text-xs text-slate-600">{ar ? 'النقاط' : 'Points'}</div>
-              <div className="text-xl font-black text-amber-600">{activeChild?.points ?? 0} ⭐</div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'النقاط' : 'Points'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--shelf-700)' }}>{activeChild?.points ?? 0} ⭐</div>
             </div>
-            <div className="rounded-2xl bg-orange-50 p-3">
-              <div className="text-xs text-slate-600">{ar ? 'القصص المكتملة' : 'Stories Completed'}</div>
-              <div className="text-xl font-black text-orange-600">{summary.completedStories}</div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'القصص المكتملة' : 'Stories Completed'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--lav-700)' }}>{summary.completedStories}</div>
             </div>
-            <div className="rounded-2xl bg-emerald-50 p-3">
-              <div className="text-xs text-slate-600">{ar ? 'متوسط الاختبارات' : 'Avg Quiz Score'}</div>
-              <div className="text-xl font-black text-emerald-600">{summary.averageQuizScore}%</div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'متوسط الاختبارات' : 'Avg Quiz Score'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--mint-700)' }}>{summary.averageQuizScore}%</div>
             </div>
-            <div className="rounded-2xl bg-sky-50 p-3">
-              <div className="text-xs text-slate-600">{ar ? 'الألعاب المكتملة' : 'Games Played'}</div>
-              <div className="text-xl font-black text-sky-600">{summary.gamesPlayed}</div>
+            <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+              <div className="text-xs text-[var(--ink-muted)]">{ar ? 'الألعاب المكتملة' : 'Games Played'}</div>
+              <div className="text-xl font-black" style={{ color: 'var(--teal-700)' }}>{summary.gamesPlayed}</div>
             </div>
           </div>
-          <div className="space-y-3">
-            {summary.skills.map((s) => (
-              <div key={s.labelEn}>
-                <div className="mb-1 flex justify-between text-xs font-bold">
-                  <span>{ar ? s.labelAr : s.labelEn}</span>
-                  <span>{s.percent}%</span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-purple-600" style={{ width: `${s.percent}%` }} />
-                </div>
-              </div>
-            ))}
+          <div className="overflow-x-auto">
+            <svg
+              role="img"
+              aria-label={
+                ar
+                  ? `مهارات ${activeChild?.name ?? ''}: ${summary.skills.map((s) => `${s.labelAr} ${s.percent}%`).join('، ')}`
+                  : `${activeChild?.name ?? ''} skills: ${summary.skills.map((s) => `${s.labelEn} ${s.percent}%`).join(', ')}`
+              }
+              viewBox="0 0 520 168"
+              style={{ width: '100%', height: 'auto', minWidth: '280px', display: 'block', direction: 'ltr' }}
+            >
+              {summary.skills.map((s, index) => {
+                const clamped = Math.min(100, Math.max(0, s.percent));
+                const y = 8 + index * 54;
+                const barWidth = Math.round((clamped / 100) * 504);
+                const barColor = ['var(--shelf-700)', 'var(--lav-700)', 'var(--mint-700)'][index % 3];
+                return (
+                  <g key={s.labelEn}>
+                    <text
+                      x={8}
+                      y={y + 14}
+                      textAnchor="start"
+                      style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: 700, fill: 'var(--ink)' }}
+                    >
+                      {ar ? s.labelAr : s.labelEn}
+                    </text>
+                    <text
+                      x={512}
+                      y={y + 14}
+                      textAnchor="end"
+                      style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: 800, fill: 'var(--ink)' }}
+                    >
+                      {clamped}%
+                    </text>
+                    <rect x={8} y={y + 24} width={504} height={18} rx={9} fill="var(--surface-2)" stroke="var(--line)" />
+                    <rect x={8} y={y + 24} width={barWidth} height={18} rx={9} fill={barColor} />
+                  </g>
+                );
+              })}
+            </svg>
           </div>
         </div>
       )}
 
       {/* Parental Controls */}
-      <div className="space-y-3 rounded-3xl bg-white p-6 shadow-sm">
-        <h3 className="font-extrabold text-slate-900">🛡️ {ar ? 'الرقابة الأسرية وإعدادات المساعد الصوتي' : 'Parental Controls & Voice Assistant Settings'}</h3>
+      <div className="space-y-3 rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+        <h3 className="font-extrabold text-[var(--ink)]">🛡️ {ar ? 'الرقابة الأسرية وإعدادات المساعد الصوتي' : 'Parental Controls & Voice Assistant Settings'}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="flex items-center gap-2 text-sm font-semibold">
-            <input type="checkbox" checked={geminiEnabled} onChange={(e) => setGeminiEnabled(e.target.checked)} />
-            <span>{ar ? 'تفعيل المساعد الصوتي' : 'Enable Voice Assistant'}</span>
-          </label>
-          <label className="flex items-center gap-2 text-sm font-semibold">
-            <input type="checkbox" checked={geminiConsent} onChange={(e) => setGeminiConsent(e.target.checked)} />
-            <span>{ar ? 'موافقة ولي الأمر على إرسال الصوت للخدمة السحابية' : 'Parental consent to send audio to the cloud service'}</span>
-          </label>
-          <label className="flex items-center gap-2 text-sm font-semibold">
-            <input type="checkbox" checked={fcEnabled} onChange={(e) => setFcEnabled(e.target.checked)} />
-            <span>{ar ? 'السماح بقراءة الكتب/القصص عبر Function Calling' : 'Allow read-only Function Calling'}</span>
-          </label>
+          <ToggleSwitch
+            checked={geminiEnabled}
+            onChange={setGeminiEnabled}
+            label={ar ? 'تفعيل المساعد الصوتي' : 'Enable Voice Assistant'}
+          />
+          <ToggleSwitch
+            checked={geminiConsent}
+            onChange={setGeminiConsent}
+            label={ar ? 'موافقة ولي الأمر على إرسال الصوت للخدمة السحابية' : 'Parental consent to send audio to the cloud service'}
+          />
+          <ToggleSwitch
+            checked={fcEnabled}
+            onChange={setFcEnabled}
+            label={ar ? 'السماح بقراءة الكتب/القصص عبر Function Calling' : 'Allow read-only Function Calling'}
+          />
         </div>
         <div className="grid gap-3 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'الموديل الصوتي' : 'Voice model ID'}</label>
-            <input value={geminiModel} onChange={(e) => setGeminiModel(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" spellCheck={false} />
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'الموديل الصوتي' : 'Voice model ID'}</label>
+            <input
+              value={geminiModel}
+              onChange={(e) => setGeminiModel(e.target.value)}
+              aria-label={ar ? 'الموديل الصوتي' : 'Voice model ID'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
+              spellCheck={false}
+            />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'اسم الصوت (HD)' : 'HD voice name'}</label>
-            <select value={geminiVoice} onChange={(e) => setGeminiVoice(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'اسم الصوت (HD)' : 'HD voice name'}</label>
+            <select
+              value={geminiVoice}
+              onChange={(e) => setGeminiVoice(e.target.value)}
+              aria-label={ar ? 'اسم الصوت (HD)' : 'HD voice name'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
+            >
               <option value="Aoede">Aoede (هادئ)</option>
               <option value="Kore">Kore (واضح/حازم)</option>
               <option value="Puck">Puck (حيوي)</option>
@@ -555,34 +552,60 @@ export default function ParentDashboardView() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
             <input
               value={tokenBrokerUrl}
               onChange={(e) => setTokenBrokerUrl(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              aria-label={ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
               spellCheck={false}
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'مدة الجلسة (دقيقة)' : 'Voice Max (min)'}</label>
-            <input type="number" min={1} max={60} value={maxSessionMin} onChange={(e) => setMaxSessionMin(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'مدة الجلسة (دقيقة)' : 'Voice Max (min)'}</label>
+            <input
+              type="number"
+              min={1}
+              max={60}
+              value={maxSessionMin}
+              onChange={(e) => setMaxSessionMin(Number(e.target.value))}
+              aria-label={ar ? 'مدة الجلسة (دقيقة)' : 'Voice Max (min)'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
+            />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'وقت الشاشة اليومي (د)' : 'Screen Time (min)'}</label>
-            <input type="number" min={5} max={300} value={screenLimit} onChange={(e) => setScreenLimit(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'وقت الشاشة اليومي (د)' : 'Screen Time (min)'}</label>
+            <input
+              type="number"
+              min={5}
+              max={300}
+              value={screenLimit}
+              onChange={(e) => setScreenLimit(Number(e.target.value))}
+              aria-label={ar ? 'وقت الشاشة اليومي (د)' : 'Screen Time (min)'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
+            />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600">{ar ? 'رقم نجدة الطفل' : 'Child Helpline'}</label>
-            <input value={helpline} onChange={(e) => setHelpline(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'رقم نجدة الطفل' : 'Child Helpline'}</label>
+            <input
+              value={helpline}
+              onChange={(e) => setHelpline(e.target.value)}
+              aria-label={ar ? 'رقم نجدة الطفل' : 'Child Helpline'}
+              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
+            />
           </div>
         </div>
 
         {/* Optional fallback key — visible to parents only, held in memory, never written to disk */}
-        <div className="rounded-2xl bg-slate-50 p-3">
-          <label className="block text-xs font-bold text-slate-600">
+        <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
+          <label className="block text-xs font-bold text-[var(--ink-muted)]">
             {ar ? 'مفتاح بديل (اختياري — يُستخدم فقط إذا تعذر الوصول إلى الخادم)' : 'Fallback key (optional — used only if the server is unreachable)'}
           </label>
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
             {ar
               ? 'يُحفظ في ذاكرة المتصفح المؤقتة فقط ولا يُكتب على القرص ولا يُرسل لأي جهة غير الخدمة نفسها، ويُمسح تلقائيًا عند إغلاق الصفحة. الطريقة الأكثر أمانًا هي وضعه في متغير GEMINI_API_KEY على الخادم.'
               : 'Held in browser memory only — never written to disk, never sent anywhere except the service itself, and wiped when the page closes. The most secure option is setting GEMINI_API_KEY on the server.'}
@@ -592,8 +615,10 @@ export default function ParentDashboardView() {
               type="password"
               value={keyDraft}
               onChange={(e) => setKeyDraft(e.target.value)}
+              aria-label={ar ? 'مفتاح بديل اختياري' : 'Optional fallback key'}
               placeholder={ar ? 'مفتاح اختياري…' : 'Optional key…'}
-              className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+              className="flex-1 rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
+              style={{ minHeight: 'var(--tap-min)' }}
               autoComplete="off"
               spellCheck={false}
             />
@@ -601,9 +626,10 @@ export default function ParentDashboardView() {
               type="button"
               onClick={() => {
                 setGeminiApiKey(keyDraft.trim());
-                setStatusMsg(keyDraft.trim() ? (ar ? 'تم تخزين المفتاح البديل في الذاكرة ✅' : 'Fallback key held in memory ✅') : ar ? 'تم مسح المفتاح 🧹' : 'Key cleared 🧹');
+                notify(keyDraft.trim() ? (ar ? 'تم تخزين المفتاح البديل في الذاكرة ✅' : 'Fallback key held in memory ✅') : ar ? 'تم مسح المفتاح 🧹' : 'Key cleared 🧹');
               }}
-              className="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white"
+              className="rounded-xl bg-[var(--teal-700)] px-4 py-2 text-xs font-bold text-white"
+              style={{ minHeight: 'var(--tap-min)' }}
             >
               {ar ? 'تطبيق' : 'Apply'}
             </button>
@@ -612,32 +638,39 @@ export default function ParentDashboardView() {
               onClick={() => {
                 setKeyDraft('');
                 setGeminiApiKey('');
-                setStatusMsg(ar ? 'تم مسح المفتاح من الذاكرة 🧹' : 'Key cleared from memory 🧹');
+                notify(ar ? 'تم مسح المفتاح من الذاكرة 🧹' : 'Key cleared from memory 🧹');
               }}
-              className="rounded-xl bg-rose-50 px-4 py-2 text-xs font-bold text-rose-600"
+              className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-xs font-bold text-[var(--heart-700)]"
+              style={{ minHeight: 'var(--tap-min)' }}
             >
               {ar ? 'مسح' : 'Clear'}
             </button>
           </div>
         </div>
 
-        <button type="button" onClick={handleSaveSettings} className="rounded-xl bg-purple-600 px-5 py-2 text-sm font-bold text-white">
+        <button
+          type="button"
+          onClick={handleSaveSettings}
+          className="rounded-xl bg-[var(--teal-700)] px-5 py-2 text-sm font-bold text-white"
+          style={{ minHeight: 'var(--tap-min)' }}
+        >
           {ar ? 'حفظ الإعدادات' : 'Save Settings'}
         </button>
       </div>
 
       {/* Backup & Restore */}
-      <div className="rounded-3xl bg-white p-6 shadow-sm">
-        <h3 className="font-bold text-slate-900">💾 {ar ? 'النسخ الاحتياطي والاستعادة' : 'Backup & Restore'}</h3>
+      <div className="rounded-3xl bg-[var(--surface)] p-6 shadow-sm">
+        <h3 className="font-bold text-[var(--ink)]">💾 {ar ? 'النسخ الاحتياطي والاستعادة' : 'Backup & Restore'}</h3>
         <div className="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={async () => {
               const json = await exportBackupJson(false);
               downloadBlob(new Blob([json], { type: 'application/json' }), `bobby-backup-${Date.now()}.json`);
-              setStatusMsg(ar ? 'تم تصدير JSON بنجاح ✅' : 'JSON exported ✅');
+              notify(ar ? 'تم تصدير JSON بنجاح ✅' : 'JSON exported ✅');
             }}
-            className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
+            className="rounded-xl bg-[var(--teal-700)] px-4 py-2 text-sm font-bold text-white"
+            style={{ minHeight: 'var(--tap-min)' }}
           >
             ⬇️ {ar ? 'تصدير JSON' : 'Export JSON'}
           </button>
@@ -646,13 +679,17 @@ export default function ParentDashboardView() {
             onClick={async () => {
               const zip = await exportBackupZip(false);
               downloadBlob(zip, `bobby-backup-${Date.now()}.zip`);
-              setStatusMsg(ar ? 'تم تصدير ZIP بنجاح ✅' : 'ZIP exported ✅');
+              notify(ar ? 'تم تصدير ZIP بنجاح ✅' : 'ZIP exported ✅');
             }}
-            className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-bold text-white"
+            className="rounded-xl bg-[var(--lav-700)] px-4 py-2 text-sm font-bold text-white"
+            style={{ minHeight: 'var(--tap-min)' }}
           >
             📦 {ar ? 'تصدير ZIP' : 'Export ZIP'}
           </button>
-          <label className="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white">
+          <label
+            className="inline-flex cursor-pointer items-center rounded-xl bg-[var(--mint-700)] px-4 py-2 text-sm font-bold text-white"
+            style={{ minHeight: 'var(--tap-min)' }}
+          >
             ⬆️ {ar ? 'استعادة JSON (دمج)' : 'Restore JSON (Merge)'}
             <input
               type="file"
@@ -671,14 +708,14 @@ export default function ParentDashboardView() {
             onClick={async () => {
               await db.messages.clear();
               await db.geminiTranscripts.clear();
-              setStatusMsg(ar ? 'تم مسح سجل المحادثات 🧹' : 'Chat history cleared 🧹');
+              notify(ar ? 'تم مسح سجل المحادثات 🧹' : 'Chat history cleared 🧹');
             }}
-            className="rounded-xl bg-rose-50 px-4 py-2 text-sm font-bold text-rose-600"
+            className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-sm font-bold text-[var(--heart-700)]"
+            style={{ minHeight: 'var(--tap-min)' }}
           >
             🧹 {ar ? 'مسح سجل المحادثات' : 'Clear Chat History'}
           </button>
         </div>
-        {statusMsg && <p className="mt-3 text-sm font-bold text-emerald-700">{statusMsg}</p>}
       </div>
 
       {/* Explicit delete confirmation */}

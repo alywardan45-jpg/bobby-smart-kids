@@ -10,6 +10,7 @@
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { solveMathChallenge } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright-core');
@@ -132,10 +133,15 @@ try {
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'رجوع للمكتبة' }).first().click();
 
-  // Parent gate
+  // Parent gate (arithmetic challenge sheet) + unlocked dashboard
   await nav.getByRole('button', { name: 'الأهل' }).click();
-  await page.getByPlaceholder(/أدخل رمزًا جديدًا/).waitFor({ timeout: 15000 });
+  const gateDialog = page.getByRole('dialog', { name: 'بوابة الأهل' });
+  await gateDialog.waitFor({ timeout: 15000 });
   await both('parent-gate-ar');
+  await solveMathChallenge(page, gateDialog);
+  await page.getByRole('heading', { name: /لوحة تحكم ولي الأمر/ }).waitFor({ timeout: 15000 });
+  await page.waitForTimeout(600);
+  await both('parent-dashboard-ar');
 
   // Styleguide
   await page.goto(`${BASE}/#styleguide`, { waitUntil: 'domcontentloaded' });

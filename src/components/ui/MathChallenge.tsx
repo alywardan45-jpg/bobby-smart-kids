@@ -27,9 +27,7 @@ const makeQuestion = (): Question => {
     b,
     answer: plus ? a + b : a * b,
     text: (lang) =>
-      plus
-        ? `${localizeDigits(a, lang)} + ${localizeDigits(b, lang)} = ؟`
-        : `${localizeDigits(a, lang)} × ${localizeDigits(b, lang)} = ؟`,
+      `${localizeDigits(a, lang)} ${plus ? '+' : '×'} ${localizeDigits(b, lang)} = ${lang === 'ar' ? '؟' : '?'}`,
   };
 };
 
