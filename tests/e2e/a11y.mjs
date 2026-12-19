@@ -23,7 +23,9 @@ const violations = [];
 const touchFailures = [];
 const results = {};
 
-const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], {
+// Spawn the vite binary directly (not through npx) so killing it really stops
+// the preview server and no listener leaks into the next run.
+const srv = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], {
   stdio: 'ignore',
 });
 await new Promise((r) => setTimeout(r, 2500));

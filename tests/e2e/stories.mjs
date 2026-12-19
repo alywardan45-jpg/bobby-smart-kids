@@ -26,7 +26,9 @@ const check = (name, condition, detail) => {
   if (!condition) failures.push(name);
 };
 
-const srv = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], {
+// Spawn the vite binary directly (not through npx) so killing it really stops
+// the preview server and no listener leaks into the next run.
+const srv = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--host', '127.0.0.1'], {
   stdio: 'ignore',
 });
 
@@ -140,8 +142,33 @@ try {
     const first = await indicator();
     check('first page indicator', first?.[1] === '1' && Number(first?.[2]) === dataPages, JSON.stringify(first));
 
+    // ---------- Progress badge on the story card ----------
+    await page.getByRole('button', { name: 'التالي →' }).click();
+    await page.getByText(/صفحة 2 من/).first().waitFor({ timeout: 5000 });
+    await page.getByRole('navigation', { name: 'التنقل السفلي' }).getByRole('button', { name: 'المكتبة' }).click();
+    const readingCard = page.getByRole('button', { name: new RegExp(`${opened.titleAr}، وصلت لصفحة`) });
+    await readingCard.waitFor({ timeout: 15000 });
+    check('reading badge with resume page', true);
+    check(
+      'story progress bar',
+      (await page.getByRole('progressbar', { name: 'تقدّم القصة' }).count()) > 0,
+    );
+    await readingCard.click();
+    await page.getByRole('button', { name: 'التالي →' }).waitFor({ timeout: 15000 });
+    check('reopened at page 2', (await indicator())?.[1] === '2');
+    check(
+      'resume toast',
+      await page
+        .getByText(/كملنا من صفحة [٢2]/)
+        .first()
+        .waitFor({ timeout: 5000 })
+        .then(() => true)
+        .catch(() => false),
+    );
+
     // ---------- Walk every page up to the lesson page ----------
-    for (let n = 2; n <= dataPages; n += 1) {
+    const startPage = Number((await indicator())?.[1]);
+    for (let n = startPage + 1; n <= dataPages; n += 1) {
       await page.getByRole('button', { name: 'التالي →' }).click();
       await page.getByText(new RegExp(`صفحة ${n} من`)).first().waitFor({ timeout: 5000 });
     }
@@ -231,6 +258,15 @@ try {
     await page.waitForTimeout(400);
     const afterSecond = await points();
     check('re-finishing does not award points again', afterSecond === afterFirst, `${afterFirst} -> ${afterSecond}`);
+
+    // Completed badge on the shelf card, then back into the story.
+    await page.getByRole('navigation', { name: 'التنقل السفلي' }).getByRole('button', { name: 'المكتبة' }).click();
+    await page
+      .getByRole('button', { name: new RegExp(`${opened.titleAr}، مكتملة`) })
+      .waitFor({ timeout: 15000 });
+    check('completed badge on the story card', true);
+    await storyShelf().getByRole('button').first().click();
+    await page.getByRole('button', { name: 'التالي →' }).waitFor({ timeout: 15000 });
 
     // ---------- English mode ----------
     await page.setViewportSize({ width: 768, height: 1024 });

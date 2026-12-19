@@ -91,3 +91,116 @@
 .quiz-view button {
   min-height: var(--tap-min);
 }
+
+/* ---------- Print-only certificate ----------
+   Hidden on screen; when printing, everything else is hidden and the
+   certificate fills exactly one A4 page (see tests/e2e/certificate.mjs). */
+.certificate-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  /* The certificate is portaled to <body>, so the app itself can be hidden. */
+  #root {
+    display: none !important;
+  }
+
+  .certificate-print {
+    display: block !important;
+    width: 210mm;
+    height: 296mm;
+    padding: 14mm;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ffffff;
+    color: #1f1b2e;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .certificate-frame {
+    height: 100%;
+    box-sizing: border-box;
+    border: 3mm double #ff8a5b;
+    border-radius: 6mm;
+    padding: 12mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5mm;
+    text-align: center;
+    font-family: Cairo, sans-serif;
+  }
+
+  .certificate-kicker {
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #b45309;
+  }
+
+  .certificate-title {
+    font-size: 30pt;
+    font-weight: 800;
+    color: #7c2d12;
+    margin: 0;
+  }
+
+  .certificate-intro,
+  .certificate-line,
+  .certificate-date,
+  .certificate-cheer {
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .certificate-name {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #0f766e;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+    padding-inline: 4mm;
+  }
+
+  .certificate-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+  }
+
+  .certificate-date {
+    color: #475569;
+  }
+
+  .certificate-cheer {
+    color: #b45309;
+  }
+
+  .certificate-owl {
+    font-size: 34pt;
+    margin: 0;
+  }
+}

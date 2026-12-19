@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BobbyMascot } from '../../components/ui';
 import { db } from '../../database/db';
 import { useAppStore } from '../../store/useAppStore';
-import type { ChildAchievement, ReadingProgress } from '../../types/models';
+import type { Book, ChildAchievement, ReadingProgress, Story } from '../../types/models';
 import { localizeDigits } from '../../utils/digits';
 
 interface BadgeSpec {
@@ -26,6 +27,8 @@ export default function AchievementsView() {
   const ar = lang === 'ar';
   const [progress, setProgress] = useState<ReadingProgress[]>([]);
   const [achievements, setAchievements] = useState<ChildAchievement[]>([]);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [stories, setStories] = useState<Story[]>([]);
 
   useEffect(() => {
     if (!activeChild) return;
@@ -33,7 +36,29 @@ export default function AchievementsView() {
     void db.achievements.where('childId').equals(activeChild.id).toArray().then(setAchievements);
   }, [activeChild]);
 
-  const booksRead = progress.filter((row) => row.completed).length;
+  useEffect(() => {
+    void db.books.toArray().then(setBooks);
+    void db.stories.toArray().then(setStories);
+  }, []);
+
+  const completedItems = progress.filter((row) => row.completed);
+  const completedBooks = completedItems.filter((row) => row.itemType === 'book');
+  const completedStories = completedItems.filter((row) => row.itemType === 'story');
+  const titleFor = (row: ReadingProgress): string => {
+    if (row.itemType === 'book') {
+      const book = books.find((b) => b.id === row.itemId);
+      return book ? (ar ? book.titleAr : book.titleEn) : row.itemId;
+    }
+    const story = stories.find((s) => s.id === row.itemId);
+    return story ? (ar ? story.titleAr : story.titleEn) : row.itemId;
+  };
+  const latestCompleted = [...completedItems]
+    .sort((a, b) => b.lastReadAt - a.lastReadAt)
+    .slice(0, 5)
+    .map(titleFor);
+  const canPrint = completedItems.length > 0;
+  const certificateDate = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-US', { dateStyle: 'long' }).format(new Date());
+  const booksRead = completedBooks.length;
   const favorites = progress.filter((row) => row.favorite).length;
   const points = activeChild?.points ?? 0;
   const streak = activeChild?.streakDays ?? 0;
@@ -85,6 +110,52 @@ export default function AchievementsView() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section
+        style={{
+          backgroundColor: 'var(--surface)',
+          border: '1px solid var(--line)',
+          borderRadius: 'var(--radius-md)',
+          padding: 'var(--space-4)',
+          boxShadow: 'var(--shadow-sm)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 'var(--space-3)',
+        }}
+      >
+        <div>
+          <h2 style={{ fontSize: 'var(--fs-md)', fontWeight: 800, color: 'var(--ink)' }}>
+            🎓 {ar ? 'شهادة الإنجاز' : 'Achievement certificate'}
+          </h2>
+          <p style={{ fontSize: 'var(--fs-xs)', color: 'var(--ink-muted)', fontWeight: 700 }}>
+            {canPrint
+              ? ar
+                ? 'شهادة جاهزة للطباعة فيها اسمك وإنجازاتك.'
+                : 'A printable certificate with your name and achievements.'
+              : ar
+                ? 'اقرأ أول كتاب أو قصة عشان تفتح شهادتك!'
+                : 'Read your first book or story to unlock your certificate!'}
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={!canPrint}
+          onClick={() => window.print()}
+          style={{
+            minHeight: 'var(--tap-min)',
+            paddingInline: 'var(--space-4)',
+            borderRadius: 'var(--radius-pill)',
+            backgroundColor: canPrint ? 'var(--shelf-700)' : 'var(--surface-2)',
+            color: canPrint ? 'var(--white)' : 'var(--ink-muted)',
+            fontWeight: 800,
+            fontSize: 'var(--fs-sm)',
+          }}
+        >
+          🖨️ {ar ? 'اطبع الشهادة' : 'Print certificate'}
+        </button>
       </section>
 
       <section>
@@ -166,6 +237,38 @@ export default function AchievementsView() {
             ))}
           </ul>
         </section>
+      )}
+
+      {/* Print-only certificate (hidden on screen), portaled to <body> so the
+          print stylesheet can hide the whole app and keep exactly one A4 page.
+          The date and content follow the app language; the name is as stored. */}
+      {createPortal(
+      <section className="certificate-print" aria-hidden="true">
+        <div className="certificate-frame">
+          <p className="certificate-kicker">{ar ? 'أكاديمية بوبي للتعلم' : 'Bobby Learning Academy'}</p>
+          <h2 className="certificate-title">{ar ? 'شهادة إنجاز' : 'Certificate of Achievement'}</h2>
+          <p className="certificate-intro">{ar ? 'تُمنح هذه الشهادة إلى' : 'This certificate is awarded to'}</p>
+          <p className="certificate-name">{activeChild?.name ?? (ar ? 'بطل' : 'Hero')}</p>
+          <p className="certificate-line">
+            {ar
+              ? `لأنه أنهى ${localizeDigits(completedBooks.length, lang)} كتابًا و${localizeDigits(completedStories.length, lang)} قصة، وجمع ${localizeDigits(points, lang)} نجمة!`
+              : `for finishing ${completedBooks.length} books and ${completedStories.length} stories, and collecting ${points} stars!`}
+          </p>
+          {latestCompleted.length > 0 && (
+            <ul className="certificate-list">
+              {latestCompleted.map((title, index) => (
+                <li key={`${title}-${index}`}>{title}</li>
+              ))}
+            </ul>
+          )}
+          <p className="certificate-date">{certificateDate}</p>
+          <p className="certificate-cheer">
+            {ar ? 'أحسنت يا بطل! استمر في القراءة والاكتشاف.' : 'Well done, hero! Keep reading and discovering.'}
+          </p>
+          <p className="certificate-owl" aria-hidden="true">🦉</p>
+        </div>
+      </section>,
+      document.body,
       )}
     </div>
   );

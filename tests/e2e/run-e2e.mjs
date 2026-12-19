@@ -27,13 +27,16 @@ const SUITE = [
   'a11y',
   'parent-gate',
   'stories',
+  'certificate',
 ];
 
 const outDir = path.resolve('test-results/e2e-screenshots');
 fs.mkdirSync(outDir, { recursive: true });
 
 async function main() {
-  const srv = spawn('npx', ['vite', 'preview', '--port', '4175', '--host', '127.0.0.1'], {
+  // Spawn the vite binary directly (not through npx) so killing it really stops
+  // the preview server and no listener leaks into the next run.
+  const srv = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', '4175', '--host', '127.0.0.1'], {
     stdio: 'ignore',
   });
   await new Promise((r) => setTimeout(r, 2500));
