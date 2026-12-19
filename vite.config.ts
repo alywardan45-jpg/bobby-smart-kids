@@ -34,8 +34,46 @@ function precacheAllAssetsPlugin(): Plugin {
   };
 }
 
+/**
+ * Preload the 700-weight Cairo subsets used above the fold. Vite fingerprints
+ * the font files, so the hrefs can only be resolved after the bundle exists.
+ */
+function fontPreloadPlugin(): Plugin {
+  return {
+    name: 'font-preload',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const hrefs = Object.values(ctx.bundle)
+          .filter(
+            (item) =>
+              item.type === 'asset' &&
+              /assets\/cairo-(arabic|latin)-700-[^/]+\.woff2$/.test(item.fileName),
+          )
+          .map((item) => `./${item.fileName}`);
+        return {
+          html,
+          tags: hrefs.map((href) => ({
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              as: 'font',
+              type: 'font/woff2',
+              href,
+              crossorigin: 'anonymous',
+            },
+            injectTo: 'head-prepend' as const,
+          })),
+        };
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), precacheAllAssetsPlugin()],
+  plugins: [react(), fontPreloadPlugin(), precacheAllAssetsPlugin()],
   base: './',
   build: {
     outDir: 'dist',
