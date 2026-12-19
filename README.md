@@ -1,5 +1,7 @@
 # Bobby Smart Kids — مكتبة الأطفال الذكية 🦉
 
+[![CI](https://github.com/matrix-egy/bobby-smart-kids/actions/workflows/ci.yml/badge.svg)](https://github.com/matrix-egy/bobby-smart-kids/actions/workflows/ci.yml)
+
 <div align="center">
   <img src="./public/assets/icons/bobby-owl.svg" alt="Bobby Owl" width="128" />
   <p><strong>منصة تعليمية تفاعلية للأطفال (4-12 سنة) تعمل بشكل كامل بدون اتصال بالإنترنت</strong></p>
