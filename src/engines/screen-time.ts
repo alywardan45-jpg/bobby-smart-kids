@@ -1,6 +1,9 @@
 import { db } from '../database/db';
+import { localDayKey } from '../utils/localDate';
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+// Local midnight, not UTC: the daily screen-time limit must reset when the
+// child's day resets (toISOString shifted the day in every non-UTC timezone).
+const todayStr = () => localDayKey();
 
 export async function tickLearningSession(childId: string, deltaSeconds: number): Promise<{ elapsedSeconds: number; unlockedOverride: boolean }> {
   const date = todayStr();

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Toast } from '../../components/ui';
 import { db } from '../../database/db';
+import { localizeDigits } from '../../utils/digits';
+import { computeStreak, dailyGoalProgress, localDayKey } from '../../utils/localDate';
 import { MYSTERY_STORY_ID, MYSTERY_UNLOCK_COUNT, countCompletedStories, getDailyTeaser, isMysteryUnlocked } from '../../engines/teasers';
 import { useAppStore } from '../../store/useAppStore';
 import { playClickSound } from '../../utils/sound';
@@ -13,6 +16,9 @@ export default function DashboardView() {
   const [achievements, setAchievements] = useState<ChildAchievement[]>([]);
   const [mysteryUnlocked, setMysteryUnlocked] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
+  const [todaySeconds, setTodaySeconds] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [goalToast, setGoalToast] = useState(false);
   const teaser = useMemo(() => getDailyTeaser(), []);
 
   useEffect(() => {
@@ -23,6 +29,49 @@ export default function DashboardView() {
       void countCompletedStories(activeChild.id).then(setCompletedCount);
       void isMysteryUnlocked(activeChild.id).then(setMysteryUnlocked);
     }
+  }, [activeChild]);
+
+  // Daily goal: minutes learned today (local day) against the child's goal.
+  useEffect(() => {
+    if (!activeChild) return;
+    let cancelled = false;
+    const load = async () => {
+      const [sessions, attempts, progress] = await Promise.all([
+        db.learningSessions.where('childId').equals(activeChild.id).toArray(),
+        db.quizAttempts.where('childId').equals(activeChild.id).toArray(),
+        db.readingProgress.where('childId').equals(activeChild.id).toArray(),
+      ]);
+      if (cancelled) return;
+      const today = localDayKey();
+      const seconds = sessions
+        .filter((session) => localDayKey(session.updatedAt) === today)
+        .reduce((sum, session) => sum + Math.max(0, session.elapsedSeconds), 0);
+      setTodaySeconds(seconds);
+      setStreak(
+        computeStreak(
+          new Set([
+            ...sessions.map((session) => localDayKey(session.updatedAt)),
+            ...attempts.map((attempt) => localDayKey(attempt.completedAt)),
+            ...progress.map((row) => localDayKey(row.lastReadAt)),
+          ]),
+        ),
+      );
+      const goal = activeChild.dailyGoalMinutes ?? 20;
+      const reached = Math.floor(seconds / 60) >= goal;
+      const key = `bobby.goalCelebrated:${activeChild.id}:${today}`;
+      try {
+        if (reached && localStorage.getItem(key) !== '1') {
+          localStorage.setItem(key, '1');
+          setGoalToast(true);
+        }
+      } catch {
+        /* private mode: celebrate without remembering */
+      }
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, [activeChild]);
 
   // Story of the Day — deterministic per calendar day so all siblings see the same pick
@@ -85,6 +134,71 @@ export default function DashboardView() {
           </div>
         </div>
       </section>
+
+      {/* Daily goal ring (minutes today vs the child's goal) */}
+      {activeChild &&
+        (() => {
+          const goal = dailyGoalProgress(activeChild.dailyGoalMinutes ?? 20, todaySeconds);
+          const radius = 30;
+          const circumference = 2 * Math.PI * radius;
+          return (
+            <section
+              aria-label={ar ? 'هدف اليوم' : 'Daily goal'}
+              className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm"
+            >
+              <svg
+                role="img"
+                aria-label={
+                  ar
+                    ? `أنجزت ${localizeDigits(goal.minutes, lang)} من ${localizeDigits(goal.goal, lang)} دقيقة اليوم`
+                    : `${goal.minutes} of ${goal.goal} minutes done today`
+                }
+                width={80}
+                height={80}
+                viewBox="0 0 80 80"
+              >
+                <circle cx={40} cy={40} r={radius} fill="none" stroke="var(--surface-2)" strokeWidth={10} />
+                <circle
+                  cx={40}
+                  cy={40}
+                  r={radius}
+                  fill="none"
+                  stroke="var(--teal-700)"
+                  strokeWidth={10}
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={circumference * (1 - goal.percent / 100)}
+                  transform="rotate(-90 40 40)"
+                />
+                <text
+                  x={40}
+                  y={45}
+                  textAnchor="middle"
+                  style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', fontWeight: 800, fill: 'var(--ink)' }}
+                >
+                  {localizeDigits(goal.percent, lang)}%
+                </text>
+              </svg>
+              <div>
+                <p className="text-base font-black text-slate-900">🎯 {ar ? 'هدف اليوم' : 'Today’s goal'}</p>
+                <p className="text-sm font-bold text-slate-700">
+                  {ar
+                    ? `${localizeDigits(goal.minutes, lang)} من ${localizeDigits(goal.goal, lang)} دقيقة`
+                    : `${goal.minutes} of ${goal.goal} minutes`}
+                </p>
+                <p className="text-xs font-bold text-slate-500">
+                  🔥 {ar ? `سلسلة ${localizeDigits(streak, lang)} أيام` : `${streak}-day streak`}
+                </p>
+              </div>
+            </section>
+          );
+        })()}
+
+      <Toast
+        open={goalToast}
+        onClose={() => setGoalToast(false)}
+        message={ar ? 'وصلت لهدفك اليومي! 🎉' : 'Daily goal reached! 🎉'}
+      />
 
       {/* Bobby daily teaser bubble */}
       <section className="relative flex items-end gap-3">

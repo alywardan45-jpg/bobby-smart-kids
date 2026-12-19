@@ -80,6 +80,7 @@ export default function ParentDashboardView() {
   const [newAvatar, setNewAvatar] = useState<string>('owl');
   const [editingChildId, setEditingChildId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
+  const [editGoal, setEditGoal] = useState(20);
   const [confirmDeleteChild, setConfirmDeleteChild] = useState<ChildProfile | null>(null);
   const [pendingAction, setPendingAction] = useState<
     { type: 'delete-child'; childId: string } | { type: 'import-backup'; json: string } | null
@@ -191,6 +192,7 @@ export default function ParentDashboardView() {
   const saveChildName = async (child: ChildProfile) => {
     const clean = editName.trim().slice(0, 20);
     if (clean) await db.children.update(child.id, { name: clean });
+    await db.children.update(child.id, { dailyGoalMinutes: editGoal });
     setEditingChildId(null);
     setEditName('');
     await loadData();
@@ -340,6 +342,19 @@ export default function ParentDashboardView() {
                       className="rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
                       style={{ minHeight: 'var(--tap-min)' }}
                     />
+                    <select
+                      value={editGoal}
+                      onChange={(e) => setEditGoal(Number(e.target.value))}
+                      aria-label={ar ? 'هدف القراءة اليومي بالدقائق' : 'Daily reading goal in minutes'}
+                      className="rounded-xl border border-[var(--line)] px-2 py-2 text-sm"
+                      style={{ minHeight: 'var(--tap-min)' }}
+                    >
+                      {[5, 10, 15, 20].map((minutes) => (
+                        <option key={minutes} value={minutes}>
+                          🎯 {minutes} {ar ? 'دقيقة' : 'min'}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
                       onClick={() => void saveChildName(c)}
@@ -356,6 +371,7 @@ export default function ParentDashboardView() {
                     onClick={() => {
                       setEditingChildId(c.id);
                       setEditName(c.name);
+                      setEditGoal(c.dailyGoalMinutes ?? 20);
                     }}
                     className="rounded-xl bg-[var(--surface)] px-3 py-2 text-sm"
                     style={{ minHeight: 'var(--tap-min)', minWidth: 'var(--tap-min)' }}
