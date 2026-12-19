@@ -87,8 +87,11 @@ export default function StoriesView() {
         if (activeChild) {
           const prog = await db.readingProgress.get(`${activeChild.id}_story_${found.id}`);
           if (prog) {
-            setChapterIdx(Math.min(prog.currentChapterIndex, Math.max(0, found.chapters.length - 1)));
-            setPageIdx(prog.currentPageIndex);
+            // Clamp saved indexes: story content can be enriched between releases.
+            const safeChapter = Math.min(prog.currentChapterIndex, Math.max(0, found.chapters.length - 1));
+            const chapterPages = found.chapters[safeChapter]?.pages.length ?? 1;
+            setChapterIdx(safeChapter);
+            setPageIdx(Math.min(prog.currentPageIndex, Math.max(0, chapterPages - 1)));
             setFavorite(prog.favorite);
             completedRef.current = prog.completed;
           }

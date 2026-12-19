@@ -3,9 +3,9 @@
   "accessibility": 100,
   "bestPractices": 100,
   "cls": 0,
-  "lcp": 752.7835,
-  "fcp": 752.7835,
-  "tbt": 36.00000000000023,
+  "lcp": 752.9086,
+  "fcp": 752.9086,
+  "tbt": 42,
   "lighthouseVersion": "13.9.1",
-  "fetchTime": "2026-12-19T17:10:52.417Z"
+  "fetchTime": "2026-12-19T18:01:47.873Z"
 }

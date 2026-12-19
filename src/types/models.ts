@@ -87,6 +87,8 @@ export interface Story {
   quizId?: string;
   rewardPoints: number;
   archived?: boolean;
+  /** Bumped when the story text changes, so installed apps refresh it safely. */
+  contentVersion?: number;
   createdAt: number;
 }
 

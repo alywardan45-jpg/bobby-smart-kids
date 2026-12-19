@@ -120,7 +120,7 @@ node scripts/screenshots.mjs   # 70 لقطة + 70 تدقيق تخطيط
 - **Offline-first** architecture
 
 ### Testing
-- **Vitest** (unit + integration — 11 ملفًا / 28 اختبارًا)
+- **Vitest** (unit + integration — 12 ملفًا / 30 اختبارًا)
 - **Playwright-core + Chromium** (E2E — 7 سكربتات / 106 فحصًا + smoke)
 - **axe-core** (إتاحة — 10 حالات على AR/EN)
 - **Lighthouse** (أداء — Mobile بـ 4× CPU throttling)
@@ -178,10 +178,10 @@ bobby-smart-kids/
 - ✅ **LCP**: 0.75s (< 2.5s)
 
 ### Bundle Size
-- ✅ **Initial JS**: 153.6 KB gzip (< 200 KB — `index` 85.6 + `vendor` 68.0)
+- ✅ **Initial JS**: 157.7 KB gzip (< 200 KB — `index` 89.7 + `vendor` 68.0)
 
 ### Tests
-- ✅ **Unit + Integration**: 28/28 passed (11 ملفات)
+- ✅ **Unit + Integration**: 30/30 passed (12 ملفات)
 - ✅ **E2E**: 106/106 checks passed (7 سكربتات) + smoke
 - ✅ **Accessibility**: 21/21 checks passed (10 حالات axe-core + 10 أهداف لمس + console)
 - ✅ **Offline**: 9/9 checks passed

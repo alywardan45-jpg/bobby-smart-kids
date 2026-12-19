@@ -51,6 +51,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الحيوانات', 'الأخلاق', 'التعاون'],
     quizId: 'quiz-lion-mouse',
     rewardPoints: 30,
+    contentVersion: 2,
     createdAt: Date.now() - 300000,
     chapters: [
       {
@@ -63,8 +64,15 @@ export const INITIAL_STORIES: Story[] = [
             pageNumber: 1,
             illustrationEmoji: '🦁🌳',
             audioUrl: './assets/audio/lion-part1.wav',
-            textAr: 'في قديم الزمان، كان يعيش أسد قوي في الغابة. وفي يوم من الأيام، كان الأسد نائمًا تحت شجرة كبيرة. فجاء فأر صغير، وأخذ يلعب فوق ظهره، فاستيقظ الأسد غاضبًا.',
-            textEn: 'Once upon a time, a strong lion lived in the forest. One day, while he was sleeping under a big tree, a little mouse began playing on his back, and the lion woke up angry.',
+            textAr: 'في غابة خضراء، كان الأسد الكبير نائمًا تحت شجرة: زززز… في هذا الوقت مرّ فأر صغير: سك سك سك… وتسّلق ظهر الأسد يلعب، ودغدغ أنفه بذيله.',
+            textEn: 'In a green forest, the big lion was sleeping under a tree: zzz… Meanwhile a little mouse: scurry, scurry… climbed on the lion’s back playing and tickled his nose with his tail.',
+          },
+          {
+            id: 'p-1b',
+            pageNumber: 2,
+            illustrationEmoji: '😤🐾',
+            textAr: 'عطس الأسد: هاتشووو! فتح عينيه الكبيرتين وضرب الأرض بمخالبه: من جرؤ أن يوقظني؟! أمسك بالفأر الصغير ونظر إليه من فوق، فارتجفت شوارب الفأر من الخوف.',
+            textEn: 'The lion sneezed: Achoo! He opened his big eyes and hit the ground with his claws: Who dared wake me?! He caught the little mouse and looked down at him; the mouse’s whiskers trembled with fear.',
           },
         ],
       },
@@ -75,11 +83,18 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-2',
-            pageNumber: 2,
+            pageNumber: 3,
             illustrationEmoji: '🐭🙏',
             audioUrl: './assets/audio/lion-part2.wav',
-            textAr: 'أمسك الأسد بالفأر، وأراد أن يأكله. فقال له الفأر: أرجوك، اتركني، وسوف أساعدك يومًا ما. فضحك الأسد، ثم تركه يذهب.',
-            textEn: 'The lion caught the mouse. The mouse begged: "Please let me go, and one day I will help you!" The lion laughed, and let the little mouse go.',
+            textAr: 'قال الفأر بصوت صغير لكنه صادق: أرجوك يا ملك الغابة، اتركني! أنا صغير، لكني أستطيع أن أساعدك يومًا ما. ضحك الأسد من قلبه: أنت؟ تساعدني؟ ها ها ها!',
+            textEn: 'The mouse said in a small but honest voice: Please, king of the forest, let me go! I am small, but one day I can help you. The lion laughed: You? Help me? Ha ha ha!',
+          },
+          {
+            id: 'p-2b',
+            pageNumber: 4,
+            illustrationEmoji: '🐾🐭',
+            textAr: 'رفع الأسد كفه وترك الفأر يذهب وقال: اذهب يا صغيري، فقلبك كبير. شكره الفأر: شكرًا! سأحفظ وعدي. وركض إلى بيته: سك سك سك…',
+            textEn: 'The lion lifted his paw and let the mouse go: Go, little one, your heart is big. The mouse thanked him: Thank you! I will keep my promise. And he scurried home.',
           },
         ],
       },
@@ -90,11 +105,32 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-3',
-            pageNumber: 3,
-            illustrationEmoji: '🕸️🐭🦁',
+            pageNumber: 5,
+            illustrationEmoji: '🕸️🦁',
             audioUrl: './assets/audio/lion-part3.wav',
-            textAr: 'بعد أيام قليلة، وقع الأسد في شبكة الصياد، ولم يستطع الخروج. فسمع الفأر صوته، فجاء مسرعًا، وقطع الشبكة بأسنانه، وأنقذ الأسد. والعبرة: لا تستهِن بأحد، فلكل مخلوق قيمة.',
-            textEn: 'A few days later, the lion fell into a hunter’s net and could not escape. The mouse heard him, ran quickly, chewed through the ropes, and saved the lion. Moral: Never underestimate anyone!',
+            textAr: 'بعد أيام، وقع الأسد في شبكة الصياد: ررر… حاول أن يقطع الحبال بمخالبه فلم يقدر. زأر: أأأأرغ! سمع الفأر الصوت من بعيد وقال: صديقي في خطر!',
+            textEn: 'Days later, the lion fell into a hunter’s net: rrrip… He tried to cut the ropes with his claws but could not. He roared: Grrr! The mouse heard from far away: My friend is in danger!',
+          },
+          {
+            id: 'p-3b',
+            pageNumber: 6,
+            illustrationEmoji: '🐭✂️🦁',
+            textAr: 'جاء الفأر مسرعًا ودخل بين الحبال: قضم… قضم… قضم… حتى سقطت الشبكة! خرج الأسد حرًا وقال: أنت أنقذتني! كنت كبيرًا، لكنك كنت أشجع! صارا صديقين.',
+            textEn: 'The mouse ran over and slipped between the ropes: nibble… nibble… nibble… until the net fell! The lion walked out free: You saved me! I was big, but you were brave! They became friends.',
+          },
+        ],
+      },
+      {
+        id: 'ch-4',
+        titleAr: 'الجزء الرابع: الدرس المستفاد',
+        titleEn: 'Part 4: The Lesson',
+        pages: [
+          {
+            id: 'p-1-lesson',
+            pageNumber: 7,
+            illustrationEmoji: '🧠💛',
+            textAr: 'الدرس المستفاد: لا تستصغر أحدًا مهما كان صغيرًا. قد يأتي العون من أصغر الأصدقاء، والوعد الطيب يُحفظ. جرّب أنت: هل ساعدت اليوم شخصًا صغيرًا أو كبيرًا؟',
+            textEn: 'The lesson: Never underestimate anyone, however small. Help may come from the smallest friend, and a kind promise is kept. Try it yourself: did you help someone today, small or big?',
           },
         ],
       },
@@ -115,6 +151,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الفضاء', 'العلوم', 'بوبي'],
     quizId: 'quiz-space',
     rewardPoints: 40,
+    contentVersion: 2,
     createdAt: Date.now() - 200000,
     chapters: [
       {
@@ -126,15 +163,43 @@ export const INITIAL_STORIES: Story[] = [
             id: 'p-space-1',
             pageNumber: 1,
             illustrationEmoji: '🦉🚀',
-            textAr: 'ارتدى بوبي خوذته الفضائية اللامعة، وضغط على زر الانطلاق. ارتفع الصاروخ نحو السماء الزرقاء متجهًا إلى القمر.',
-            textEn: 'Bobby put on his shiny space helmet and pressed the launch button. The rocket zoomed up into the sky toward the Moon.',
+            textAr: 'ارتدى بوبي خوذته الفضائية اللامعة: تك تك… ربط الحزام ونظر إلى لوحة الأزرار: أحمر، أزرق، أصفر! ضغط زر الانطلاق: بييب! ارتفع الصاروخ: فووووش! نحو السماء الزرقاء، متجهًا إلى القمر.',
+            textEn: 'Bobby put on his shiny space helmet: click click… He fastened his belt and looked at the button panel: red, blue, yellow! He pressed launch: beep! The rocket rose: whoosh! into the blue sky, heading for the Moon.',
           },
           {
             id: 'p-space-2',
             pageNumber: 2,
             illustrationEmoji: '🌕✨',
-            textAr: 'عندما وصل بوبي إلى القمر، اكتشف أن الجاذبية ضعيفة جدًا، فأصبح يقفز بخفة وكأنه يطير! وتعلم أن القمر يعكس ضوء الشمس.',
-            textEn: 'When Bobby landed on the Moon, he discovered gravity is very weak, so he bounced like he was flying! He learned that the Moon reflects sunlight.',
+            textAr: 'عندما وصل بوبي إلى القمر، اكتشف أن الجاذبية ضعيفة جدًا، فقفز: بويب! بويب! كأنه يطير! ونظر إلى الأرض من فوق، وتعلم أن القمر يعكس ضوء الشمس ولا يصنع ضوءه بنفسه.',
+            textEn: 'When Bobby reached the Moon, he discovered gravity is very weak, so he bounced: boing! boing! like flying! He looked at Earth from above and learned that the Moon reflects sunlight and does not make its own light.',
+          },
+        ],
+      },
+      {
+        id: 'ch-space-2',
+        titleAr: 'العودة إلى الأرض',
+        titleEn: 'Back to Earth',
+        pages: [
+          {
+            id: 'p-space-3',
+            pageNumber: 3,
+            illustrationEmoji: '🌍🛬',
+            textAr: 'انتهى وقت الرحلة، فارتدى بوبي خوذته مرة أخرى: بييب! وعاد الصاروخ إلى الأرض: فووووش! وهبط بهدوء: بوم… نظر بوبي إلى السماء وقال: يا لها من رحلة! العلم يفتح لنا أبواب السماء.',
+            textEn: 'The trip was over, so Bobby put his helmet back on: beep! The rocket flew home: whoosh! and landed softly: bump… Bobby looked up at the sky: What a trip! Science opens the doors of the sky for us.',
+          },
+        ],
+      },
+      {
+        id: 'ch-space-3',
+        titleAr: 'الجزء الثالث: الدرس المستفاد',
+        titleEn: 'Part 3: The Lesson',
+        pages: [
+          {
+            id: 'p-space-lesson',
+            pageNumber: 4,
+            illustrationEmoji: '🧠🔭',
+            textAr: 'الدرس المستفاد: السؤال والاستكشاف يجعلاننا نتعلم. القمر لا يضيء بنفسه، بل يعكس نور الشمس — وهكذا نكتشف أسرار الكون بسؤال بسيط: لماذا؟ جرّب أنت: ما سؤالك عن السماء الذي تريد أن تعرفه؟',
+            textEn: 'The lesson: Asking questions and exploring help us learn. The Moon does not shine by itself; it reflects the Sun’s light — that is how we discover the secrets of the universe with one simple question: why? Try it yourself: what question about the sky would you like to answer?',
           },
         ],
       },
@@ -154,6 +219,7 @@ export const INITIAL_STORIES: Story[] = [
     category: 'القيم والأخلاق',
     tags: ['الصدق', 'الأمانة'],
     rewardPoints: 45,
+    contentVersion: 2,
     createdAt: Date.now() - 100000,
     chapters: [
       {
@@ -165,8 +231,57 @@ export const INITIAL_STORIES: Story[] = [
             id: 'p-wood-1',
             pageNumber: 1,
             illustrationEmoji: '🌲🌊',
-            textAr: 'سقط فأس الحطاب الفقير في النهر العميق فحزن كثيرًا. وعندما سُئل عن فأسه، رفض أن يأخذ فأسًا من ذهب أو فضة وقال بصدق: فأسي من حديد فقط. فكوفئ على أمانته.',
-            textEn: 'A poor woodcutter dropped his iron axe into a deep river. When offered a golden and silver axe, he honestly refused and asked only for his iron axe. His honesty was rewarded.',
+            textAr: 'سقط فأس الحطاب الفقير في النهر العميق: بلوب! حزن كثيرًا وجلس على الشاطئ: يا فأسى الوحيد… كيف سأجمع الحطب لأولادي؟ بكى، فسمع صوتًا من الماء: صباح الخير يا طيّب. ظهر ملاك النهر!',
+            textEn: 'The poor woodcutter’s axe fell into the deep river: plop! He was very sad and sat by the shore: My only axe… how will I gather wood for my children? He cried, then heard a voice from the water: Good morning, kind man. The river spirit appeared!',
+          },
+          {
+            id: 'p-wood-2',
+            pageNumber: 2,
+            illustrationEmoji: '✨🪓',
+            textAr: 'غاص الملاك وأخرج فأسًا من ذهب تلمع كالشمس: هل هذه فأسك؟ نظر الحطاب إليها وقال بصدق: لا، هذه ليست فأسى، فأسي من حديد. أغلق الملاك عينيه وعاد إلى الماء.',
+            textEn: 'The spirit dived and brought up a golden axe shining like the sun: Is this your axe? The woodcutter looked and said honestly: No, that is not mine; my axe is iron. The spirit closed his eyes and went back into the water.',
+          },
+        ],
+      },
+      {
+        id: 'ch-wood-2',
+        titleAr: 'الاختبار',
+        titleEn: 'The Test',
+        pages: [
+          {
+            id: 'p-wood-3',
+            pageNumber: 3,
+            illustrationEmoji: '🥈🪓',
+            textAr: 'غاص مرة أخرى فأخرج فأسًا من فضة، بيضاء كالقمر: وهل هذه فأسك؟ هز الحطاب رأسه: لا، ليست لي. أنا رجل فقير، وفأسي بسيطة من حديد.',
+            textEn: 'He dived again and brought up a silver axe, white as the moon: And is this your axe? The woodcutter shook his head: No, it is not mine. I am a poor man, and my axe is simple iron.',
+          },
+        ],
+      },
+      {
+        id: 'ch-wood-3',
+        titleAr: 'المكافأة',
+        titleEn: 'The Reward',
+        pages: [
+          {
+            id: 'p-wood-4',
+            pageNumber: 4,
+            illustrationEmoji: '🪓🎁',
+            textAr: 'غاص الملاك ثالثة وأخرج الفأس الحديدية القديمة: هذه؟ فقفز الحطاب فرحًا: نعم! نعم! هذه فأسي! ابتسم الملاك: لأنك صدقت، خذ الذهب والفضة أيضًا. عاد الحطاب إلى بيته يحمل ثلاثة أفؤس.',
+            textEn: 'The spirit dived a third time and brought up the old iron axe: This one? The woodcutter jumped with joy: Yes! Yes! That is my axe! The spirit smiled: Because you were honest, take the gold and silver ones too. The woodcutter went home with three axes.',
+          },
+        ],
+      },
+      {
+        id: 'ch-wood-4',
+        titleAr: 'الدرس المستفاد',
+        titleEn: 'The Lesson',
+        pages: [
+          {
+            id: 'p-wood-lesson',
+            pageNumber: 5,
+            illustrationEmoji: '🧠💎',
+            textAr: 'الدرس المستفاد: الصدق كنز لا يصدأ. من يصدق ولو كان محتاجًا يكسب ثقة الناس وعونهم. جرّب أنت: ما الفرق بين «أريد» و«أستحق»؟',
+            textEn: 'The lesson: Honesty is a treasure that never rusts. Whoever tells the truth, even when in need, earns people’s trust and help. Try it yourself: what is the difference between “I want” and “I deserve”?',
           },
         ],
       },
@@ -188,6 +303,7 @@ export const INITIAL_STORIES: Story[] = [
     category: 'القيم والأخلاق',
     tags: ['التعاون', 'الوفاء', 'الحيوانات'],
     rewardPoints: 30,
+    contentVersion: 2,
     createdAt: Date.now() - 60000,
     chapters: [
       {
@@ -199,8 +315,15 @@ export const INITIAL_STORIES: Story[] = [
             id: 'p-ad-1',
             pageNumber: 1,
             illustrationEmoji: '🐜🌊',
-            textAr: 'ذهبت نملة صغيرة لتشرب من النهر، فانزلقت قدمها وسقطت في الماء الجاري! صرخت النملة خائفة وهي تحاول الإمساك بعيدان صغير.',
-            textEn: 'A little ant went to drink from the river, but slipped and fell into the flowing water! She cried out in fear, grabbing at a tiny straw.',
+            textAr: 'ذهبت نملة صغيرة إلى النهر لتشرب: رشش… لكن الأرض كانت زلقة! انزلقت قدماها الصغيرتان: وييييي! وسقطت في الماء الجاري! أخذت تحرك يديها وتصرخ: النجدة! النجدة!',
+            textEn: 'A little ant went to the river to drink: splash… but the ground was slippery! Her tiny feet slid: wheee! and she fell into the flowing water! She waved her little arms and cried: Help! Help!',
+          },
+          {
+            id: 'p-ad-1b',
+            pageNumber: 2,
+            illustrationEmoji: '💦😰',
+            textAr: 'حملها الماء بعيدًا: سوووش… سريعًا! والنملة تشرب قليلًا من الماء وتكح: كح كح! حاولت أن تمسك بعود صغير مرّ بجانبها، لكن العود انزلق: أووووه!',
+            textEn: 'The water carried her away: swoosh… fast! The ant swallowed a little water and coughed: cough cough! She tried to grab a little stick floating by, but it slipped away: oooh!',
           },
         ],
       },
@@ -211,10 +334,17 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-ad-2',
-            pageNumber: 2,
+            pageNumber: 3,
             illustrationEmoji: '🕊️🍃',
-            textAr: 'رأت حمامة على الشجرة ما حدث، فقطعت ورقة شجر كبيرة وألقتها فوق النملة، فتسلقها النملة ووصلت إلى الشاطئ سالمة. قالت النملة: شكرًا يا حمامة، سأنسى معروفك أبدًا.',
-            textEn: 'A dove on the tree saw what happened. She plucked a large leaf and dropped it over the ant, who climbed on and reached the shore safely. "Thank you, dove! I will never forget your kindness," said the ant.',
+            textAr: 'رأت حمامة بيضاء على الشجرة ما حدث، فقالت: مسكينة! فقطعت ورقة شجر كبيرة بمنقارها: تك تك، وألقتها فوق النملة. هبطت الورقة مثل سفينة صغيرة، فتسلقتها النملة ووصلت إلى الشاطئ سالمة: شكرًا يا حمامة، لن أنسى معروفك أبدًا!',
+            textEn: 'A white dove on the tree saw what happened: Poor thing! She cut a big leaf with her beak: snip snip, and dropped it over the ant. The leaf landed like a little boat; the ant climbed on and reached the shore safely: Thank you, dove! I will never forget your kindness!',
+          },
+          {
+            id: 'p-ad-2b',
+            pageNumber: 4,
+            illustrationEmoji: '🕊️😊',
+            textAr: 'ابتسمت الحمامة: لا شكر على واجب يا صغيرتي. ردّت النملة بجدية: في يوم من الأيام سأرد لك الجميل، وعد! ضحكت الحمامة بلطف وطارت: فلوف فلوف… لكن النملة كانت تعني كل كلمة.',
+            textEn: 'The dove smiled: You are welcome, little one. The ant answered seriously: One day I will return the favor, I promise! The dove laughed kindly and flew away: flap flap… but the ant meant every word.',
           },
         ],
       },
@@ -225,10 +355,31 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-ad-3',
-            pageNumber: 3,
-            illustrationEmoji: '🏹🕊️🐜💪',
-            textAr: 'بعد أيام، اقترب صياد خبيث ليصطاد الحمامة بشبكة. عضّته النملة في قدمه بقوة، فصرخ الصياد وأفلت الشبكة، وطارَت الحمامة بعيدًا. والعبرة: المعروف لا يضيع أبدًا.',
-            textEn: 'Days later, a sneaky hunter crept up to catch the dove with a net. The ant bit his foot hard; he yelled and dropped the net, and the dove flew away. Moral: A good deed is never lost.',
+            pageNumber: 5,
+            illustrationEmoji: '🏹🕊️🐜',
+            textAr: 'بعد أيام، اقترب صياد بشبكة: خطوة… خطوة… ليصطاد الحمامة. رأته النملة فصرخت: انتبهي! وعضّت قدم الصياد بقوة: قرص! صرخ: آي! وأفلت الشبكة: طاخ! وطارت الحمامة بعيدًا.',
+            textEn: 'Days later, a hunter crept closer with a net: step… step… to catch the dove. The ant saw him and shouted: Watch out! and bit his foot hard: chomp! He yelled: Ouch! and dropped the net: whack! The dove flew away.',
+          },
+          {
+            id: 'p-ad-3b',
+            pageNumber: 6,
+            illustrationEmoji: '🕊️🐜💛',
+            textAr: 'قالت الحمامة من فوق وهي ترفرف: لقد أنقذتني! قالت النملة: أنت أنقذتني أولًا. المعروف يرد المعروف.',
+            textEn: 'The dove called from above, flapping: You saved me! The ant said: You saved me first. Kindness returns kindness.',
+          },
+        ],
+      },
+      {
+        id: 'ch-ad-4',
+        titleAr: 'الجزء الرابع: الدرس المستفاد',
+        titleEn: 'Part 4: The Lesson',
+        pages: [
+          {
+            id: 'p-ad-lesson',
+            pageNumber: 7,
+            illustrationEmoji: '🧠🤝',
+            textAr: 'الدرس المستفاد: المعروف لا يضيع أبدًا. مساعدة صغيرة قد تنقذ حياة، وقد تعود إليك في أحوج لحظة. جرّب أنت: ما المعروف الذي يمكنك تقديمه اليوم لأحد؟',
+            textEn: 'The lesson: A good deed is never lost. A small help can save a life, and it may come back to you when you need it most. Try it yourself: what kind act can you do for someone today?',
           },
         ],
       },
@@ -249,6 +400,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['مغامرة', 'ألغاز', 'بوبي'],
     quizId: 'quiz-bobby-treasure',
     rewardPoints: 60,
+    contentVersion: 2,
     createdAt: Date.now() - 10000,
     chapters: [
       {
@@ -260,8 +412,15 @@ export const INITIAL_STORIES: Story[] = [
             id: 'p-bt-1',
             pageNumber: 1,
             illustrationEmoji: '🦉✉️',
-            textAr: 'في صباح ضبابي، وجد بوبي البومة رسالة قديمة تحت جناحه مكتوبًا فيها: "لمن يقرأ عشر قصص ويحفظ معانيها، يكشف له مكان كنز الكلمات السري". فما كان بوبي إلا يفتح خريطته الملحوبة!',
-            textEn: 'On a foggy morning, Bobby the Owl found an old letter under his wing: "To whoever reads stories and keeps their meanings, the Secret Word Treasure will reveal itself." Bobby unrolled his crumpled map at once!',
+            textAr: 'في صباح ضبابي، وجد بوبي البومة رسالة قديمة تحت جناحه: ورق أصفر وحروف ذهبية باهتة. قرأ: «لمن يقرأ عشر قصص ويحفظ معانيها، يُكشف له مكان كنز الكلمات السري». فتح بوبي خريطته الملحوبة: خَشخش! وقال: كنز! أين؟ هيا نبدأ!',
+            textEn: 'On a foggy morning, Bobby the Owl found an old letter under his wing: yellow paper and faded golden letters. It read: “To whoever reads ten stories and keeps their meanings, the Secret Word Treasure will be revealed.” Bobby unrolled his crumpled map: rustle! He said: A treasure! Where? Let’s go!',
+          },
+          {
+            id: 'p-bt-1b',
+            pageNumber: 2,
+            illustrationEmoji: '🗺️🦉',
+            textAr: 'كانت الخريطة تظهر شجرة كبيرة، ونهرًا، وجسرًا قديمًا. وضع بوبي قبعة المستكشف: توك… توك… وحمل حقيبته الصغيرة: الكلمات! وقال: من يريد أن يأتي معي؟ رفع يده الصغيرة: أنا! (أي أنت يا صديقي!)',
+            textEn: 'The map showed a big tree, a river, and an old bridge. Bobby put on his explorer hat: tap… tap… and packed his little bag: Words! He said: Who wants to come with me? He raised his little wing: Me! (That means you, my friend!)',
           },
         ],
       },
@@ -272,10 +431,17 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-bt-2',
-            pageNumber: 2,
+            pageNumber: 3,
             illustrationEmoji: '🌉🔑',
-            textAr: 'عند جسر من خشب قديم، ظهرت حجارة مكتوبًا عليها كلمات: صَدق… أمانة… صبر. قال صوت خفي: "اصعد فقط على أحجار المعاني الطيبة". تذكر بوبي قصصه كلها، فمشى بثقة على الصدق ثم الأمانة ثم الصبر حتى عبر الجسر كله.',
-            textEn: 'At a bridge of old wood, stones read: Honesty… Trust… Patience. A hidden voice said: "Step only on the stones of good meanings." Bobby remembered all his stories and crossed, stone by stone.',
+            textAr: 'عند جسر خشبي قديم، ظهرت حجارة مكتوب عليها: صَدق… أمانة… صبر. قال صوت خفي: «اصعد فقط على أحجار المعاني الطيبة». تذكر بوبي قصصه، فمشى بثقة: الصدق… الأمانة… الصبر… حتى عبر الجسر كله.',
+            textEn: 'At an old wooden bridge, stones read: Honesty… Trust… Patience. A hidden voice said: “Step only on the stones of good meanings.” Bobby remembered his stories and walked with confidence: Honesty… Trust… Patience… until he crossed the whole bridge.',
+          },
+          {
+            id: 'p-bt-2b',
+            pageNumber: 4,
+            illustrationEmoji: '🌬️🪨',
+            textAr: 'في المنتصف هزّت الرياح الجسر: كرك… كرك… وظهر حجر مكتوب عليه «كذب». تراجع بوبي خطوة: لا! هذه ليست من معاني! وتجاوزها بحذر. تنفس الصعداء: فوووه… عبرت!',
+            textEn: 'In the middle, the wind shook the bridge: creak… creak… and a stone appeared reading “Lie.” Bobby stepped back: No! That is not one of my meanings! He passed it carefully. He sighed: Phew… I made it!',
           },
         ],
       },
@@ -286,10 +452,31 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-bt-3',
-            pageNumber: 3,
+            pageNumber: 5,
             illustrationEmoji: '💎📚✨',
-            textAr: 'في آخر الطريق، فتح بوبي صندوقًا ذهبيًا كبيرًا… فوجد بداخله كتابًا يلمع كالشمس! كُتب على غلافه: "كل من تقرأه يصبح أذكى". ضحك بوبي وسعده عظيم، لأنه عرف أن الكنز الحقيقي هو الكلمات التي في رأسه.',
-            textEn: 'At the path’s end, Bobby opened a great golden chest… and found a book shining like the sun! Its cover read: "Whoever reads it grows wiser." Bobby laughed — the real treasure was the words already in his head.',
+            textAr: 'في آخر الطريق، فتح بوبي صندوقًا ذهبيًا كبيرًا: كريك… فوجد بداخله كتابًا يلمع كالشمس! كُتب على غلافه: «كل من يقرأه يصبح أذكى». ضحك بوبي وسعده عظيم، لأنه عرف أن الكنز الحقيقي هو الكلمات التي في رأسه.',
+            textEn: 'At the end of the path, Bobby opened a big golden chest: creak… inside was a book shining like the sun! Its cover read: “Whoever reads it grows wiser.” Bobby laughed with joy, because he knew the real treasure was the words in his head.',
+          },
+          {
+            id: 'p-bt-3b',
+            pageNumber: 6,
+            illustrationEmoji: '📖🦉🌟',
+            textAr: 'أغلق الصندوق، وحضن الكتاب، وقال: الكلمات التي تعلمتها من القصص هي الكنز. كل قصة قرأتها أضافت إليّ نورًا. وأنت؟ كم قصة قرأت اليوم؟',
+            textEn: 'He closed the chest, hugged the book and said: The words I learned from stories are the treasure. Every story I read added light to me. And you? How many stories did you read today?',
+          },
+        ],
+      },
+      {
+        id: 'ch-bt-4',
+        titleAr: 'الجزء الرابع: الدرس المستفاد',
+        titleEn: 'Part 4: The Lesson',
+        pages: [
+          {
+            id: 'p-bt-lesson',
+            pageNumber: 7,
+            illustrationEmoji: '🧠🗝️',
+            textAr: 'الدرس المستفاد: الكنز الحقيقي هو المعرفة التي تجمعها من كل قصة. الصدق والأمانة والصبر هي حجارة الطريق. جرّب أنت: اكتب في دفترك أغلى كلمة تعلمتها من قصة.',
+            textEn: 'The lesson: The real treasure is the knowledge you gather from every story. Honesty, trust and patience are the stones of the path. Try it yourself: write in your notebook the most precious word you learned from a story.',
           },
         ],
       },
@@ -558,6 +745,11 @@ export async function ensureSeeded(): Promise<void> {
       const existing = await db.stories.get(s.id);
       if (!existing) {
         await db.stories.add(s);
+      } else if (!existing.archived && (existing.contentVersion ?? 0) < (s.contentVersion ?? 0)) {
+        // Text refresh: replaces the story content in place. Reading progress stores
+        // chapter/page indexes only, and enriched stories keep every existing page
+        // in its position, so progress and favorites stay valid.
+        await db.stories.put({ ...s, archived: existing.archived });
       } else if (!existing.coverImage && s.coverImage) {
         await db.stories.update(s.id, { coverImage: s.coverImage });
       }
@@ -611,7 +803,13 @@ export async function syncRemoteStories(): Promise<void> {
     for (const st of list) {
       if (!st?.id || !Array.isArray(st.chapters)) continue;
       const existing = await db.stories.get(st.id);
-      if (!existing) await db.stories.add(st);
+      if (!existing) {
+        await db.stories.add(st);
+      } else if (!existing.archived && (existing.contentVersion ?? 0) < (st.contentVersion ?? 0)) {
+        // Enriched text for an existing story: refresh content, keep archive state.
+        // Existing pages keep their chapter/page positions, so progress stays valid.
+        await db.stories.put({ ...st, archived: existing.archived });
+      }
     }
   } catch {
     /* offline or missing file: keep local library */

@@ -326,7 +326,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   T1["npm run typecheck<br/>tsc --noEmit"] --> B["npm run build<br/>tsc -b → vite → check-bundle"]
-  T2["npm test<br/>Vitest 3.2.7 — 11 ملف / 28 اختبار"] --> Q["بوابة الجودة"]
+  T2["npm test<br/>Vitest 3.2.7 — 12 ملف / 30 اختبار"] --> Q["بوابة الجودة"]
   B --> Q
   T3["npm run check:contrast<br/>19 زوجًا مطلوبًا"] --> Q
   Q --> E2E["8 سكربتات E2E<br/>Playwright-core + /usr/bin/chromium"]
@@ -334,6 +334,6 @@ flowchart LR
   Q --> SH["scripts/screenshots.mjs"]
 ```
 
-- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 153.6 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
+- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 157.7 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
 - **الخطوط**: Cairo محلية عبر `@font-face` في `src/styles/`، وتُ preload للوزن 700 فقط (عربي + لاتيني) عبر plugin.
 - **التوثيق**: `docs/architecture.md` (هذا الملف)، `docs/decisions-log.md`، `docs/quality-report.md`، `docs/known-issues.md`، `docs/FINAL-REPORT.md`.
