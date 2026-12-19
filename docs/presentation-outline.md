@@ -56,12 +56,12 @@
 ### شريحة 8 — الهندسة
 - React 19 + TypeScript strict + Vite 6 + Tailwind + Zustand + Dexie 4.
 - 12 مسارًا/عرضًا مع lazy loading؛ vendor منفصل؛ chunks كتب لكل فئة عمرية.
-- Initial JS: **157.7 KB gzip** (index 89.7 + vendor 68.0) — السقف 200 KB مفروض في `npm run build`.
+- Initial JS: **159.7 KB gzip** (index 91.7 + vendor 68.0) — السقف 200 KB مفروض في `npm run build`.
 - حارس كتالوج: `SEED_VERSION=1` وبصمة `eef2aea3fe6b6401` مع اختبار يفشل إذا تغيّر المحتوى دون رفع الإصدار.
 - حذف الطفل داخل transaction واحد على 9 جداول (لا يمس الأشقاء).
 
 ### شريحة 9 — أرقام الجودة الفعلية
-- Lighthouse (Mobile, 4× CPU, 390×844): **Performance 100 · Accessibility 100 · Best Practices 100 · CLS 0 · LCP/FCP 752.91ms · TBT 42ms** (13.9.1، 2026-12-19).
+- Lighthouse (Mobile, 4× CPU, 390×844): **Performance 100 · Accessibility 100 · Best Practices 100 · CLS 0 · LCP/FCP 752.37ms · TBT 42ms** (13.9.1، 2026-12-19).
 - Vitest: **12 ملفًا / 30 اختبارًا** ناجحًا.
 - E2E (Playwright-core + Chromium): **7 سكربتات = 106 فحصًا مسمّى PASS** + smoke واحد (`ok: true`).
 - A11y: **10 حالات axe-core (0 serious/critical) + 10 فحوص أهداف لمس (≥44px) + consoleErrors** = 21 PASS.
@@ -102,7 +102,7 @@
 4. **كيف تحمون بيانات الأطفال؟**
    محليًا 100% في IndexedDB. الحد الشبكي الوحيد هو Gemini Live بعد موافقة صريحة من ولي الأمر. بوابة الأهل حاجز استخدام للأطفال، وليست حماية تشفيرية من شخص يملك الجهاز — وهذا موضّح داخل الواجهة نفسها.
 5. **ما الأرقام الفعلية للأداء؟**
-   Lighthouse Mobile على شاشة الترحيب: Performance 100، Accessibility 100، Best Practices 100، CLS 0، LCP/FCP 752.91ms، TBT 42ms. Initial JS 157.7 KB gzip. ملاحظة صادقة: الرقم على `/` فقط وليس على المسارات الثقيلة lazy.
+   Lighthouse Mobile على شاشة الترحيب: Performance 100، Accessibility 100، Best Practices 100، CLS 0، LCP/FCP 752.37ms، TBT 42ms. Initial JS 159.7 KB gzip. ملاحظة صادقة: الرقم على `/` فقط وليس على المسارات الثقيلة lazy.
 6. **لماذا PWA وليس React Native أو Flutter؟**
    كود واحد يعمل على المتصفح وكل الأنظمة، بلا متجر ولا عملية نشر معقدة، وتثبيت من المتصفح مباشرة. العمل الكامل offline والبيانات المحلية تحققان جوهر التجربة دون طبقة أصلية.
 7. **ماذا تغطي الاختبارات؟**
@@ -120,6 +120,6 @@
 13. **ما أصعب الصعوبات؟**
     ثلاثة موثّقة: تشغيل Lighthouse بدون تعليق (حُلّ بتشغيل Chromium مباشرة عبر remote debugging بدل chrome-launcher)، تلوين الكلمات أثناء TTS بلا أحداث `onboundary` (حُلّ بـ fallback لتظليل الجملة بعد 900ms)، وتقليب RTL/LTR متسق (حُلّ بـ logical properties واختبارات e2e). الأصوات الحقيقية ما زالت تحتاج جهازًا فعليًا.
 14. **لماذا لا توجد صور فوتوغرافية في الكتب؟**
-    للحفاظ على حجم التطبيق (الحزمة الابتدائية 157.7 KB gzip، والكتب chunks 20–22 KB لكل فئة) ولضمان offline كامل بلا حقوق ملكية أو طلبات خارجية؛ الاعتماد على SVG وemoji وتنسيق يقلّل الحجم ويظل قابلًا للتكبير.
+    للحفاظ على حجم التطبيق (الحزمة الابتدائية 159.7 KB gzip، والكتب chunks 20–22 KB لكل فئة) ولضمان offline كامل بلا حقوق ملكية أو طلبات خارجية؛ الاعتماد على SVG وemoji وتنسيق يقلّل الحجم ويظل قابلًا للتكبير.
 15. **كيف تضمنون الإتاحة؟**
     آليًا: axe-core على 10 شاشات (0 serious/critical)، فحص أهداف لمس يفشل تحت 44px، 19 زوج تباين WCAG AA/AAA، اختبارات keyboard/focus/Esc/reduced-motion، وتدقيق 70 لقطة صفر تمرير أفقي. يدويًا: اختبار قارئ شاشة (NVDA/VoiceOver) وتجربة صوت على جهاز حقيقي خطوة موصى بها قبل العرض ولم تنفّذ آليًا هنا.

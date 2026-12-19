@@ -334,6 +334,6 @@ flowchart LR
   Q --> SH["scripts/screenshots.mjs"]
 ```
 
-- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 157.7 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
+- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 159.7 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
 - **الخطوط**: Cairo محلية عبر `@font-face` في `src/styles/`، وتُ preload للوزن 700 فقط (عربي + لاتيني) عبر plugin.
 - **التوثيق**: `docs/architecture.md` (هذا الملف)، `docs/decisions-log.md`، `docs/quality-report.md`، `docs/known-issues.md`، `docs/FINAL-REPORT.md`.

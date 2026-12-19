@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/database/db';
-import { ensureSeeded, INITIAL_CHILD } from '../../src/database/seed';
+import { ensureSeeded, INITIAL_CHILD, INITIAL_STORIES } from '../../src/database/seed';
 import type { ReadingProgress, Story } from '../../src/types/models';
 
 /**
@@ -36,6 +36,14 @@ describe('Story content upgrade', () => {
   it('refreshes INITIAL_STORIES text but keeps progress, favorites and archived stories', async () => {
     await ensureSeeded();
 
+    // Every seeded story follows the 8-page + lesson-on-page-9 pattern.
+    for (const story of INITIAL_STORIES) {
+      const stored = await db.stories.get(story.id);
+      const flat = stored?.chapters.flatMap((ch) => ch.pages) ?? [];
+      expect(flat.length, story.id).toBe(9);
+      expect(flat[8].textAr, story.id).toContain('الدرس المستفاد');
+    }
+
     // Simulate an older install: short text, old content version.
     const oldChapter: Story['chapters'][number] = {
       id: 'ch-1',
@@ -59,7 +67,8 @@ describe('Story content upgrade', () => {
     await ensureSeeded();
 
     const refreshed = await db.stories.get('story-lion-mouse');
-    expect(refreshed?.contentVersion).toBe(2);
+    const currentVersion = INITIAL_STORIES.find((s) => s.id === 'story-lion-mouse')?.contentVersion;
+    expect(refreshed?.contentVersion).toBe(currentVersion);
     expect(refreshed?.chapters.length).toBeGreaterThan(1);
     expect(refreshed?.chapters[0].pages[0].id).toBe('p-1');
 

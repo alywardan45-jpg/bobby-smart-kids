@@ -51,7 +51,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الحيوانات', 'الأخلاق', 'التعاون'],
     quizId: 'quiz-lion-mouse',
     rewardPoints: 30,
-    contentVersion: 2,
+    contentVersion: 3,
     createdAt: Date.now() - 300000,
     chapters: [
       {
@@ -96,6 +96,13 @@ export const INITIAL_STORIES: Story[] = [
             textAr: 'رفع الأسد كفه وترك الفأر يذهب وقال: اذهب يا صغيري، فقلبك كبير. شكره الفأر: شكرًا! سأحفظ وعدي. وركض إلى بيته: سك سك سك…',
             textEn: 'The lion lifted his paw and let the mouse go: Go, little one, your heart is big. The mouse thanked him: Thank you! I will keep my promise. And he scurried home.',
           },
+          {
+            id: 'p-2c',
+            pageNumber: 5,
+            illustrationEmoji: '🤔🐭',
+            textAr: 'وفي طريق العودة، فكر الفأر: كيف أساعد أسدًا كبيرًا وأنا صغير؟ ثم تذكر: الوعد وعد! واستمر في الركض: سك سك سك…',
+            textEn: 'On the way home, the mouse thought: How can I help a big lion when I am so small? Then he remembered: A promise is a promise! And he kept running.',
+          },
         ],
       },
       {
@@ -105,7 +112,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-3',
-            pageNumber: 5,
+            pageNumber: 6,
             illustrationEmoji: '🕸️🦁',
             audioUrl: './assets/audio/lion-part3.wav',
             textAr: 'بعد أيام، وقع الأسد في شبكة الصياد: ررر… حاول أن يقطع الحبال بمخالبه فلم يقدر. زأر: أأأأرغ! سمع الفأر الصوت من بعيد وقال: صديقي في خطر!',
@@ -113,10 +120,17 @@ export const INITIAL_STORIES: Story[] = [
           },
           {
             id: 'p-3b',
-            pageNumber: 6,
+            pageNumber: 7,
             illustrationEmoji: '🐭✂️🦁',
             textAr: 'جاء الفأر مسرعًا ودخل بين الحبال: قضم… قضم… قضم… حتى سقطت الشبكة! خرج الأسد حرًا وقال: أنت أنقذتني! كنت كبيرًا، لكنك كنت أشجع! صارا صديقين.',
             textEn: 'The mouse ran over and slipped between the ropes: nibble… nibble… nibble… until the net fell! The lion walked out free: You saved me! I was big, but you were brave! They became friends.',
+          },
+          {
+            id: 'p-3c',
+            pageNumber: 8,
+            illustrationEmoji: '🦁🐭🌳',
+            textAr: 'صفق العصفور ورقصت الفراشة، وقالت الحيوانات: الصغير أنقذ الكبير! حمل الأسد الفأر على ظهره وتنزها في الغابة: خطوة… خطوة…',
+            textEn: 'The bird clapped and the butterfly danced, and the animals said: The small one saved the big one! The lion carried the mouse on his back and they strolled through the forest: step… step…',
           },
         ],
       },
@@ -127,7 +141,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-1-lesson',
-            pageNumber: 7,
+            pageNumber: 9,
             illustrationEmoji: '🧠💛',
             textAr: 'الدرس المستفاد: لا تستصغر أحدًا مهما كان صغيرًا. قد يأتي العون من أصغر الأصدقاء، والوعد الطيب يُحفظ. جرّب أنت: هل ساعدت اليوم شخصًا صغيرًا أو كبيرًا؟',
             textEn: 'The lesson: Never underestimate anyone, however small. Help may come from the smallest friend, and a kind promise is kept. Try it yourself: did you help someone today, small or big?',
@@ -151,7 +165,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['الفضاء', 'العلوم', 'بوبي'],
     quizId: 'quiz-space',
     rewardPoints: 40,
-    contentVersion: 2,
+    contentVersion: 3,
     createdAt: Date.now() - 200000,
     chapters: [
       {
@@ -173,6 +187,34 @@ export const INITIAL_STORIES: Story[] = [
             textAr: 'عندما وصل بوبي إلى القمر، اكتشف أن الجاذبية ضعيفة جدًا، فقفز: بويب! بويب! كأنه يطير! ونظر إلى الأرض من فوق، وتعلم أن القمر يعكس ضوء الشمس ولا يصنع ضوءه بنفسه.',
             textEn: 'When Bobby reached the Moon, he discovered gravity is very weak, so he bounced: boing! boing! like flying! He looked at Earth from above and learned that the Moon reflects sunlight and does not make its own light.',
           },
+          {
+            id: 'p-space-2b',
+            pageNumber: 3,
+            illustrationEmoji: '🌑🪨',
+            textAr: 'قفز بوبي هنا وهناك: بويب! بويب! والتقط حجرًا قمريًا صغيرًا ووضعه في حقيبته وقال: سآخذه للمدرسة!',
+            textEn: 'Bobby bounced here and there: boing! boing! He picked up a small moon rock, put it in his bag and said: I will take it to school!',
+          },
+          {
+            id: 'p-space-2c',
+            pageNumber: 4,
+            illustrationEmoji: '🕳️🌕',
+            textAr: 'ثم رأى فوهة كبيرة على القمر: أوووه! حفرٌ كبيرة كالأحواض. نزل فيها بلطف: سقوط ناعم! لأن الجاذبية ضعيفة.',
+            textEn: 'Then he saw a big crater on the Moon: oooh! Holes as big as pools. He floated down gently: a soft fall! Because gravity is weak.',
+          },
+          {
+            id: 'p-space-2d',
+            pageNumber: 5,
+            illustrationEmoji: '🌍💙',
+            textAr: 'نظر إلى الأرض من فوق: كرة زرقاء وخضراء تسبح في السواد. قال: يا لها من هدية! يجب أن نحافظ عليها.',
+            textEn: 'He looked at Earth from above: a blue and green ball floating in the dark. He said: What a gift! We must take care of it.',
+          },
+          {
+            id: 'p-space-2e',
+            pageNumber: 6,
+            illustrationEmoji: '🧑‍🚀✅',
+            textAr: 'تأكد أن خوذته ثابتة: تك تك… وتنفس: ششش… ثم ابتسم: كل شيء بخير!',
+            textEn: 'He checked that his helmet was tight: click click… and breathed: shhh… then smiled: All good!',
+          },
         ],
       },
       {
@@ -182,10 +224,17 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-space-3',
-            pageNumber: 3,
+            pageNumber: 7,
             illustrationEmoji: '🌍🛬',
             textAr: 'انتهى وقت الرحلة، فارتدى بوبي خوذته مرة أخرى: بييب! وعاد الصاروخ إلى الأرض: فووووش! وهبط بهدوء: بوم… نظر بوبي إلى السماء وقال: يا لها من رحلة! العلم يفتح لنا أبواب السماء.',
             textEn: 'The trip was over, so Bobby put his helmet back on: beep! The rocket flew home: whoosh! and landed softly: bump… Bobby looked up at the sky: What a trip! Science opens the doors of the sky for us.',
+          },
+          {
+            id: 'p-space-4',
+            pageNumber: 8,
+            illustrationEmoji: '🏠🛏️',
+            textAr: 'عاد إلى بيته وهو يحكي لأمه: أمي! رأيت القمر! وهذه صخرة صغيرة! قالت أمه: وأنت صغير رأيت كبيرًا! ضحك بوبي ونام: ززز…',
+            textEn: 'He went home and told his mother: Mom! I saw the Moon! And this is a little rock! His mother said: You are small, but you saw something big! Bobby laughed and fell asleep: zzz…',
           },
         ],
       },
@@ -196,7 +245,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-space-lesson',
-            pageNumber: 4,
+            pageNumber: 9,
             illustrationEmoji: '🧠🔭',
             textAr: 'الدرس المستفاد: السؤال والاستكشاف يجعلاننا نتعلم. القمر لا يضيء بنفسه، بل يعكس نور الشمس — وهكذا نكتشف أسرار الكون بسؤال بسيط: لماذا؟ جرّب أنت: ما سؤالك عن السماء الذي تريد أن تعرفه؟',
             textEn: 'The lesson: Asking questions and exploring help us learn. The Moon does not shine by itself; it reflects the Sun’s light — that is how we discover the secrets of the universe with one simple question: why? Try it yourself: what question about the sky would you like to answer?',
@@ -219,7 +268,7 @@ export const INITIAL_STORIES: Story[] = [
     category: 'القيم والأخلاق',
     tags: ['الصدق', 'الأمانة'],
     rewardPoints: 45,
-    contentVersion: 2,
+    contentVersion: 3,
     createdAt: Date.now() - 100000,
     chapters: [
       {
@@ -241,6 +290,13 @@ export const INITIAL_STORIES: Story[] = [
             textAr: 'غاص الملاك وأخرج فأسًا من ذهب تلمع كالشمس: هل هذه فأسك؟ نظر الحطاب إليها وقال بصدق: لا، هذه ليست فأسى، فأسي من حديد. أغلق الملاك عينيه وعاد إلى الماء.',
             textEn: 'The spirit dived and brought up a golden axe shining like the sun: Is this your axe? The woodcutter looked and said honestly: No, that is not mine; my axe is iron. The spirit closed his eyes and went back into the water.',
           },
+          {
+            id: 'p-wood-2b',
+            pageNumber: 3,
+            illustrationEmoji: '🧔✨',
+            textAr: 'فكر الملاك: رجل صادق حقًا! ابتسم ابتسامة خفيفة وعاد إلى الماء: ششش…',
+            textEn: 'The spirit thought: A truly honest man! He smiled a little and went back into the water: splash…',
+          },
         ],
       },
       {
@@ -250,10 +306,17 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-wood-3',
-            pageNumber: 3,
+            pageNumber: 4,
             illustrationEmoji: '🥈🪓',
             textAr: 'غاص مرة أخرى فأخرج فأسًا من فضة، بيضاء كالقمر: وهل هذه فأسك؟ هز الحطاب رأسه: لا، ليست لي. أنا رجل فقير، وفأسي بسيطة من حديد.',
             textEn: 'He dived again and brought up a silver axe, white as the moon: And is this your axe? The woodcutter shook his head: No, it is not mine. I am a poor man, and my axe is simple iron.',
+          },
+          {
+            id: 'p-wood-3b',
+            pageNumber: 5,
+            illustrationEmoji: '👨‍👧‍👦💭',
+            textAr: 'فكر الحطاب في أولاده: لو أخذت الفضة لأنقذتهم من الجوع، لكن الأمانة أغلى من كل شيء. لن آخذ إلا فأسي.',
+            textEn: 'The woodcutter thought of his children: If I took the silver, I could save them from hunger. But honesty is worth more than everything. I will take only my axe.',
           },
         ],
       },
@@ -264,10 +327,24 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-wood-4',
-            pageNumber: 4,
+            pageNumber: 6,
             illustrationEmoji: '🪓🎁',
             textAr: 'غاص الملاك ثالثة وأخرج الفأس الحديدية القديمة: هذه؟ فقفز الحطاب فرحًا: نعم! نعم! هذه فأسي! ابتسم الملاك: لأنك صدقت، خذ الذهب والفضة أيضًا. عاد الحطاب إلى بيته يحمل ثلاثة أفؤس.',
             textEn: 'The spirit dived a third time and brought up the old iron axe: This one? The woodcutter jumped with joy: Yes! Yes! That is my axe! The spirit smiled: Because you were honest, take the gold and silver ones too. The woodcutter went home with three axes.',
+          },
+          {
+            id: 'p-wood-4b',
+            pageNumber: 7,
+            illustrationEmoji: '🏠🎁',
+            textAr: 'عاد إلى بيته يحمل ثلاثة أفؤس، وقال لأولاده: الحقيقة أحلى من الذهب! ثم وزع على جيرانه المحتاجين: خذوا ما يعينكم.',
+            textEn: 'He went home with three axes and told his children: The truth is sweeter than gold! Then he shared with his needy neighbors: Take what helps you.',
+          },
+          {
+            id: 'p-wood-4c',
+            pageNumber: 8,
+            illustrationEmoji: '🌟🤝',
+            textAr: 'ومن يومها صار الحطاب مشهورًا بالصدق، يأتي الناس إليه ويقولون: هذا الذي صدق فكسب. وابتسم هو: الصدق يكسب دائمًا.',
+            textEn: 'From that day the woodcutter was known for honesty. People came and said: This is the man who told the truth and won. He smiled: Honesty always wins.',
           },
         ],
       },
@@ -278,7 +355,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-wood-lesson',
-            pageNumber: 5,
+            pageNumber: 9,
             illustrationEmoji: '🧠💎',
             textAr: 'الدرس المستفاد: الصدق كنز لا يصدأ. من يصدق ولو كان محتاجًا يكسب ثقة الناس وعونهم. جرّب أنت: ما الفرق بين «أريد» و«أستحق»؟',
             textEn: 'The lesson: Honesty is a treasure that never rusts. Whoever tells the truth, even when in need, earns people’s trust and help. Try it yourself: what is the difference between “I want” and “I deserve”?',
@@ -303,7 +380,7 @@ export const INITIAL_STORIES: Story[] = [
     category: 'القيم والأخلاق',
     tags: ['التعاون', 'الوفاء', 'الحيوانات'],
     rewardPoints: 30,
-    contentVersion: 2,
+    contentVersion: 3,
     createdAt: Date.now() - 60000,
     chapters: [
       {
@@ -346,6 +423,13 @@ export const INITIAL_STORIES: Story[] = [
             textAr: 'ابتسمت الحمامة: لا شكر على واجب يا صغيرتي. ردّت النملة بجدية: في يوم من الأيام سأرد لك الجميل، وعد! ضحكت الحمامة بلطف وطارت: فلوف فلوف… لكن النملة كانت تعني كل كلمة.',
             textEn: 'The dove smiled: You are welcome, little one. The ant answered seriously: One day I will return the favor, I promise! The dove laughed kindly and flew away: flap flap… but the ant meant every word.',
           },
+          {
+            id: 'p-ad-2c',
+            pageNumber: 5,
+            illustrationEmoji: '🐜🪢',
+            textAr: 'ظلت النملة تتذكر الورقة وقالت: سأرد الجميل يومًا. كل يوم كانت تتدرب: كيف أساعد حمامة كبيرة؟ أمسك الحبل… لا… أقرص… نعم!',
+            textEn: 'The ant kept remembering the leaf and said: One day I will return the favor. Every day she practiced: How can I help a big dove? Grab the rope… no… bite… yes!',
+          },
         ],
       },
       {
@@ -355,17 +439,24 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-ad-3',
-            pageNumber: 5,
+            pageNumber: 6,
             illustrationEmoji: '🏹🕊️🐜',
             textAr: 'بعد أيام، اقترب صياد بشبكة: خطوة… خطوة… ليصطاد الحمامة. رأته النملة فصرخت: انتبهي! وعضّت قدم الصياد بقوة: قرص! صرخ: آي! وأفلت الشبكة: طاخ! وطارت الحمامة بعيدًا.',
             textEn: 'Days later, a hunter crept closer with a net: step… step… to catch the dove. The ant saw him and shouted: Watch out! and bit his foot hard: chomp! He yelled: Ouch! and dropped the net: whack! The dove flew away.',
           },
           {
             id: 'p-ad-3b',
-            pageNumber: 6,
+            pageNumber: 7,
             illustrationEmoji: '🕊️🐜💛',
             textAr: 'قالت الحمامة من فوق وهي ترفرف: لقد أنقذتني! قالت النملة: أنت أنقذتني أولًا. المعروف يرد المعروف.',
             textEn: 'The dove called from above, flapping: You saved me! The ant said: You saved me first. Kindness returns kindness.',
+          },
+          {
+            id: 'p-ad-3c',
+            pageNumber: 8,
+            illustrationEmoji: '🕊️🐜💞',
+            textAr: 'وحلّقت الحمامة حول النملة: شكرًا يا صديقتي الصغيرة. قالت النملة: الصداقة أجمل من أي شبكة! وضحكتا معًا: هه هه!',
+            textEn: 'The dove circled around the ant: Thank you, my little friend. The ant said: Friendship is nicer than any net! And they laughed together: hee hee!',
           },
         ],
       },
@@ -376,7 +467,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-ad-lesson',
-            pageNumber: 7,
+            pageNumber: 9,
             illustrationEmoji: '🧠🤝',
             textAr: 'الدرس المستفاد: المعروف لا يضيع أبدًا. مساعدة صغيرة قد تنقذ حياة، وقد تعود إليك في أحوج لحظة. جرّب أنت: ما المعروف الذي يمكنك تقديمه اليوم لأحد؟',
             textEn: 'The lesson: A good deed is never lost. A small help can save a life, and it may come back to you when you need it most. Try it yourself: what kind act can you do for someone today?',
@@ -400,7 +491,7 @@ export const INITIAL_STORIES: Story[] = [
     tags: ['مغامرة', 'ألغاز', 'بوبي'],
     quizId: 'quiz-bobby-treasure',
     rewardPoints: 60,
-    contentVersion: 2,
+    contentVersion: 3,
     createdAt: Date.now() - 10000,
     chapters: [
       {
@@ -443,6 +534,13 @@ export const INITIAL_STORIES: Story[] = [
             textAr: 'في المنتصف هزّت الرياح الجسر: كرك… كرك… وظهر حجر مكتوب عليه «كذب». تراجع بوبي خطوة: لا! هذه ليست من معاني! وتجاوزها بحذر. تنفس الصعداء: فوووه… عبرت!',
             textEn: 'In the middle, the wind shook the bridge: creak… creak… and a stone appeared reading “Lie.” Bobby stepped back: No! That is not one of my meanings! He passed it carefully. He sighed: Phew… I made it!',
           },
+          {
+            id: 'p-bt-2c',
+            pageNumber: 5,
+            illustrationEmoji: '🗣️✨',
+            textAr: 'قال الصوت الخفي: أحسنت يا بوبي! من يعرف معاني الكلمات يمشي بأمان. رفع بوبي رأسه: أوه! أرى الصندوق الذهبي يلمع هناك!',
+            textEn: 'The hidden voice said: Well done, Bobby! Whoever knows the meaning of words walks safely. Bobby looked up: Oh! I can see the golden chest shining over there!',
+          },
         ],
       },
       {
@@ -452,17 +550,24 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-bt-3',
-            pageNumber: 5,
+            pageNumber: 6,
             illustrationEmoji: '💎📚✨',
             textAr: 'في آخر الطريق، فتح بوبي صندوقًا ذهبيًا كبيرًا: كريك… فوجد بداخله كتابًا يلمع كالشمس! كُتب على غلافه: «كل من يقرأه يصبح أذكى». ضحك بوبي وسعده عظيم، لأنه عرف أن الكنز الحقيقي هو الكلمات التي في رأسه.',
             textEn: 'At the end of the path, Bobby opened a big golden chest: creak… inside was a book shining like the sun! Its cover read: “Whoever reads it grows wiser.” Bobby laughed with joy, because he knew the real treasure was the words in his head.',
           },
           {
             id: 'p-bt-3b',
-            pageNumber: 6,
+            pageNumber: 7,
             illustrationEmoji: '📖🦉🌟',
             textAr: 'أغلق الصندوق، وحضن الكتاب، وقال: الكلمات التي تعلمتها من القصص هي الكنز. كل قصة قرأتها أضافت إليّ نورًا. وأنت؟ كم قصة قرأت اليوم؟',
             textEn: 'He closed the chest, hugged the book and said: The words I learned from stories are the treasure. Every story I read added light to me. And you? How many stories did you read today?',
+          },
+          {
+            id: 'p-bt-3c',
+            pageNumber: 8,
+            illustrationEmoji: '🏠📖🦉',
+            textAr: 'عاد بوبي إلى بيته يحمل الكتاب، وقرأ لأصدقائه: البومة والعصفور والأرنب. قال العصفور: كم قصة قرأت؟ ضحك بوبي: كل يوم قصة!',
+            textEn: 'Bobby went home with the book and read to his friends: the owl, the bird and the rabbit. The bird asked: How many stories did you read? Bobby laughed: One story every day!',
           },
         ],
       },
@@ -473,7 +578,7 @@ export const INITIAL_STORIES: Story[] = [
         pages: [
           {
             id: 'p-bt-lesson',
-            pageNumber: 7,
+            pageNumber: 9,
             illustrationEmoji: '🧠🗝️',
             textAr: 'الدرس المستفاد: الكنز الحقيقي هو المعرفة التي تجمعها من كل قصة. الصدق والأمانة والصبر هي حجارة الطريق. جرّب أنت: اكتب في دفترك أغلى كلمة تعلمتها من قصة.',
             textEn: 'The lesson: The real treasure is the knowledge you gather from every story. Honesty, trust and patience are the stones of the path. Try it yourself: write in your notebook the most precious word you learned from a story.',

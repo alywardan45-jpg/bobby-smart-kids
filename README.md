@@ -178,7 +178,7 @@ bobby-smart-kids/
 - ✅ **LCP**: 0.75s (< 2.5s)
 
 ### Bundle Size
-- ✅ **Initial JS**: 157.7 KB gzip (< 200 KB — `index` 89.7 + `vendor` 68.0)
+- ✅ **Initial JS**: 159.7 KB gzip (< 200 KB — `index` 91.7 + `vendor` 68.0)
 
 ### Tests
 - ✅ **Unit + Integration**: 30/30 passed (12 ملفات)

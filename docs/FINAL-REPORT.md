@@ -34,7 +34,7 @@
 - `scripts/lighthouse.mjs` أُعيد بناؤه: يشغّل `vite preview` على منفذ حر، ثم Chromium headless مباشرة (`--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --no-first-run --remote-debugging-port=<حر> --user-data-dir=<مؤقت>`) مع استطلاع `/json/version`، ثم Lighthouse API عبر `{port}` بإعدادات Mobile (شاشة 390×844، DSF 2، RTT 150ms، 1638.4 Kbps، CPU ×4).
 - يفشل السكربت إذا لم تتحقق الأهداف (Perf/A11y/BP ≥ 90/95/95، CLS < 0.05، LCP < 2500ms)، ويكتب `docs/lighthouse-report.json` ويستبدل بلوك `<!-- LIGHTHOUSE:START -->…<!-- LIGHTHOUSE:END -->` في `docs/quality-report.md`.
 - `vite.config.ts`: إضافة `fontPreloadPlugin()` الذي يحقن `<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous">` لملفي Cairo 700 (عربي + لاتيني) بعد fingerprinting.
-- **النتيجة الفعلية**: Performance 100، Accessibility 100، Best Practices 100، CLS 0، LCP/FCP 752.91ms، TBT 42ms (Lighthouse 13.9.1، `fetchTime: 2026-12-19T18:01:47.873Z`).
+- **النتيجة الفعلية**: Performance 100، Accessibility 100، Best Practices 100، CLS 0، LCP/FCP 752.37ms، TBT 42ms (Lighthouse 13.9.1، `fetchTime: 2026-12-19T18:47:21.092Z`).
 
 ### 3. الخطوة 9د — اللقطات والاستجابة
 
@@ -59,8 +59,8 @@
 - **طريقة الإثراء**: لا حذف لأي صفحة موجودة — نصوص الصفحات القديمة أُعيدت كتابتها بأسلوب حكائي حي (أصوات، حوار، تكرار، تفاصيل حسية، سؤال للطفل)، وأُضيفت صفحات جديدة **بعد** الصفحات القديمة داخل كل جزء، ثم جزء رابع موحّد «الدرس المستفاد» في كل قصة. لذلك تبقى مؤشرات التقدّم المحفوظة (`currentChapterIndex`/`currentPageIndex`) صالحة.
 - **التوصيل للمثبَّتات القديمة**: حقل جديد `contentVersion` في نوع `Story`؛ مسار الترقية في `ensureSeeded` و`syncRemoteStories` يستبدل نص القصة فقط عندما يكون الإصدار الجديد أحدث و**القصة غير مؤرشفة**، ولا يمس `readingProgress` أو المفضلة أو حالة الأرشفة. الترقية الكاملة للقاعدة لم تتغير (v1–v3).
 - **التحصين**: قصّ `chapterIdx`/`pageIdx` المستعادة في `StoriesView` حتى لا تتعطل قصة تغيّر محتواها.
-- **الإثبات**: اختبار تكامل جديد `tests/integration/story-content-upgrade.test.ts` (2 اختبار) يثبت أن التقدّم والمفضلة والأرشفة تبقى كما هي بعد تحديث النص، وأن القصة المؤرشفة لا تُحدّث.
-- **النتيجة**: 11 قصة × 4 أجزاء، صفحة الدرس في كل قصة، والحزمة الابتدائية 157.7 KB gzip (داخل السقف).
+- **الإثبات**: اختبار تكامل `tests/integration/story-content-upgrade.test.ts` (2 اختبار) يثبت أن كل قصة مزروعة = 8 صفحات سرد + الصفحة التاسعة «الدرس المستفاد»، وأن التقدّم والمفضلة والأرشفة تبقى كما هي بعد تحديث النص، وأن القصة المؤرشفة لا تُحدّث.
+- **النتيجة**: 11 قصة، كل واحدة 8 صفحات سرد ثم الصفحة التاسعة للدرس المستفاد (4 أجزاء لكل قصة)، والحزمة الابتدائية 159.7 KB gzip (داخل السقف).
 
 ---
 
@@ -135,18 +135,18 @@
 | Accessibility | 100 | ≥ 95 | ✅ |
 | Best Practices | 100 | ≥ 95 | ✅ |
 | CLS | 0.000 | < 0.05 | ✅ |
-| LCP | 752.8 ms | < 2500 ms | ✅ |
-| FCP | 752.8 ms | — | — |
+| LCP | 752.37 ms | < 2500 ms | ✅ |
+| FCP | 752.37 ms | — | — |
 | TBT | 42 ms | — | — |
-| Lighthouse | 13.9.1 — 2026-12-19T18:01:47.873Z | — | — |
+| Lighthouse | 13.9.1 — 2026-12-19T18:47:21.092Z | — | — |
 
 ### 2. حجم الحزمة — `npm run build` (يتضمن `check-bundle`)
 
 | Chunk | gzip |
 |---|---|
-| `assets/index-*.js` | 89.7 KB |
+| `assets/index-*.js` | 91.7 KB |
 | `assets/vendor-*.js` (React/ReactDOM/Scheduler/Zustand) | 68.0 KB |
-| **Initial JS** | **157.7 KB** (السقف 200 KB ✅) |
+| **Initial JS** | **159.7 KB** (السقف 200 KB ✅) |
 | `ParentDashboardView-*.js` (lazy) | 51.54 KB |
 | `books-4-6` / `books-7-9` / `books-10-12` (lazy) | 20.00 / 21.09 / 21.85 KB |
 | `BookReader-*.js` (lazy) | 7.81 KB |
@@ -204,10 +204,10 @@
 |---|---|
 | `npm run typecheck` | exit 0 |
 | `npm test` | 12 ملفًا / 30 اختبارًا PASS |
-| `npm run build` | exit 0 — 157.7 KB initial JS (≤ 200 KB) |
+| `npm run build` | exit 0 — 159.7 KB initial JS (≤ 200 KB) |
 | `npm run check:contrast` | exit 0 — 19/19 |
 | `reader-rtl` / `reader-speech` / `completion` / `offline` / `children` / `a11y` / `parent-gate` / `run-e2e` | كلها exit 0 — 0 FAIL |
-| `node scripts/lighthouse.mjs` | 100/100/100 — CLS 0 — LCP 752.91ms |
+| `node scripts/lighthouse.mjs` | 100/100/100 — CLS 0 — LCP 752.37ms |
 | `node scripts/screenshots.mjs` | exit 0 — 70 لقطة / 70 تدقيق PASS |
 
 ---

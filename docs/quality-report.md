@@ -8,7 +8,7 @@
 - **LCP**: 0.75s ✅
 - **FCP**: 0.75s
 - **TBT**: 42 ms
-- **Lighthouse version**: 13.9.1 — measured 2026-12-19T18:01:47.873Z
+- **Lighthouse version**: 13.9.1 — measured 2026-12-19T18:47:21.092Z
 
 <!-- LIGHTHOUSE:END -->
 
@@ -27,8 +27,8 @@
 | Accessibility | 100 | ≥ 95 | ✅ |
 | Best Practices | 100 | ≥ 95 | ✅ |
 | CLS | 0.000 | < 0.05 | ✅ |
-| LCP | 752.8 ms | < 2500 ms | ✅ |
-| FCP | 752.8 ms | — | — |
+| LCP | 752.37 ms | < 2500 ms | ✅ |
+| FCP | 752.37 ms | — | — |
 | TBT | 42 ms | — | — |
 
 - القياس محفوظ في `docs/lighthouse-report.json`؛ أوامر إعادة التوليد في الأسفل.
@@ -40,9 +40,9 @@
 
 | Chunk | الحجم المضغوط |
 |---|---|
-| `assets/index-*.js` | 89.7 KB |
+| `assets/index-*.js` | 91.7 KB |
 | `assets/vendor-*.js` (React/ReactDOM/Scheduler/Zustand) | 68.0 KB |
-| **الإجمالي الابتدائي** | **157.7 KB gzip** (السقف 200 KB) |
+| **الإجمالي الابتدائي** | **159.7 KB gzip** (السقف 200 KB) |
 
 - المسار الحرج يشمل أيضًا ملفّي خط Cairo 700 (عربي + لاتيني) مُحمَّلين مسبقًا عبر `<link rel="preload" as="font" crossorigin>` مُحقونين وقت البناء في `vite.config.ts` (`fontPreloadPlugin`).
 - الشاشات الثقيلة مفصولة: `ParentDashboardView` 51.54 KB gzip، `books-4-6/7-9/10-12` ≈ 20–22 KB gzip لكل فئة، `BookReader` 7.81 KB gzip — تُطلب عند الحاجة فقط.

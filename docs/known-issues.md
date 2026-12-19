@@ -24,7 +24,7 @@
 ## 3. Lighthouse يقيس صفحة `/` (شاشة الترحيب) فقط
 
 - **الأعراض**: `scripts/lighthouse.mjs` يفتح `/` بملف تعريف فارغ (شاشة الترحيب أول تشغيل) ويقيس Performance/Accessibility/Best Practices. المسارات الثقيلة (`ParentDashboardView` 51.54 KB gzip، `BookReader`، الكتب) تُحمّل lazy ولا تقع ضمن القياس.
-- **المحاولات**: قياس `/` أُعيد حتى ثبت (Perf 100، A11y 100، BP 100، CLS 0، LCP 752.91ms، TBT 42ms)؛ المسارات الثقيلة مغطاة بدلًا من ذلك بـ e2e (`parent-gate`, `reader-rtl`, `reader-speech`, `completion`, `a11y`) + `check-bundle` + قياس حجم chunks في البناء.
+- **المحاولات**: قياس `/` أُعيد حتى ثبت (Perf 100، A11y 100، BP 100، CLS 0، LCP 752.37ms، TBT 42ms)؛ المسارات الثقيلة مغطاة بدلًا من ذلك بـ e2e (`parent-gate`, `reader-rtl`, `reader-speech`, `completion`, `a11y`) + `check-bundle` + قياس حجم chunks في البناء.
 - **الحالة**: قيد معروف — النتيجة لا تمثل كل الشاشات؛ لا تُنقل الأرقام إلى مسارات غير مقيسة.
 
 ## 4. بقايا PIN قديمة بلا مستهلك في الواجهة (دين تقني)
