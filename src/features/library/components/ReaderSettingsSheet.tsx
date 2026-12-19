@@ -10,6 +10,7 @@ interface ReaderSettingsSheetProps {
   speechRate: 0.7 | 1 | 1.3;
   soundMuted: boolean;
   autoRead: boolean;
+  wordMode: boolean;
   voices: SpeechSynthesisVoice[];
   selectedVoiceUri: string | null;
   onClose: () => void;
@@ -18,6 +19,7 @@ interface ReaderSettingsSheetProps {
   onChangeRate: (rate: 0.7 | 1 | 1.3) => void;
   onToggleMute: () => void;
   onToggleAutoRead: () => void;
+  onToggleWordMode: () => void;
   onSelectVoice: (voiceUri: string | null) => void;
 }
 
@@ -56,6 +58,7 @@ export function ReaderSettingsSheet({
   speechRate,
   soundMuted,
   autoRead,
+  wordMode,
   voices,
   selectedVoiceUri,
   onClose,
@@ -64,6 +67,7 @@ export function ReaderSettingsSheet({
   onChangeRate,
   onToggleMute,
   onToggleAutoRead,
+  onToggleWordMode,
   onSelectVoice,
 }: ReaderSettingsSheetProps) {
   const ar = lang === 'ar';
@@ -259,6 +263,27 @@ export function ReaderSettingsSheet({
         >
           <span>{ar ? 'اقرأ الصفحة الجديدة تلقائياً' : 'Auto-read new pages'}</span>
           <span aria-hidden="true">{autoRead ? '🔊' : '🔇'}</span>
+        </button>
+
+        {/* Keyboard word mode */}
+        <button
+          type="button"
+          aria-pressed={wordMode}
+          onClick={onToggleWordMode}
+          className="flex w-full items-center justify-between"
+          style={{
+            minHeight: 'var(--tap-min)',
+            paddingInline: 'var(--space-4)',
+            borderRadius: 'var(--radius-sm)',
+            border: `1px solid ${wordMode ? 'var(--teal-700)' : 'var(--line)'}`,
+            backgroundColor: wordMode ? 'var(--mint-50)' : 'var(--surface-2)',
+            color: 'var(--ink)',
+            fontWeight: 800,
+            fontSize: 'var(--fs-sm)',
+          }}
+        >
+          <span>{ar ? 'وضع الكلمات (كيبورد)' : 'Word mode (keyboard)'}</span>
+          <span aria-hidden="true">{wordMode ? '⌨️' : '💤'}</span>
         </button>
 
         {/* Sound Effects Mute */}

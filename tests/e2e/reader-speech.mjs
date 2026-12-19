@@ -126,7 +126,11 @@ try {
     wordSpans.every((s) => s.text.trim().length > 0 && !/\s/.test(s.text)),
     JSON.stringify(wordSpans.filter((s) => /\s/.test(s.text))),
   );
-  check('first word highlighted on boundary', wordSpans[0]?.cls === 'is-reading', JSON.stringify(wordSpans[0]));
+  check(
+    'first word highlighted on boundary',
+    (wordSpans[0]?.cls ?? '').split(' ').includes('is-reading'),
+    JSON.stringify(wordSpans[0]),
+  );
   const letterSpacing = await paragraph.evaluate((el) => getComputedStyle(el).letterSpacing);
   check('no letter-spacing on Arabic text', letterSpacing === 'normal' || letterSpacing === '0px', letterSpacing);
 

@@ -25,6 +25,15 @@ const getAutoRead = (): boolean => {
   }
 };
 
+const WORD_MODE_KEY = 'bobby.wordMode';
+const getWordMode = (): boolean => {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(WORD_MODE_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
 const SPEECH_PREFS_KEY = 'bobby.speechPrefs';
 const DEFAULT_SPEECH_PREFS: Record<Lang, SpeechPref> = {
   ar: { voiceURI: null, rate: 1 },
@@ -89,6 +98,8 @@ interface AppState {
   fontScale: number;
   soundMuted: boolean;
   autoRead: boolean;
+  /** Keyboard word navigation in the reader (words become focusable buttons). */
+  wordMode: boolean;
   speechPrefs: Record<Lang, SpeechPref>;
   readerOpen: boolean;
   activeChild: ChildProfile | null;
@@ -107,6 +118,7 @@ interface AppState {
   setFontScale: (scale: number) => void;
   setSoundMuted: (muted: boolean) => void;
   setAutoRead: (enabled: boolean) => void;
+  setWordMode: (enabled: boolean) => void;
   setSpeechRate: (lang: Lang, rate: SpeechRate) => void;
   setSpeechVoice: (lang: Lang, voiceURI: string | null) => void;
   setReaderOpen: (open: boolean) => void;
@@ -135,6 +147,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   fontScale: 1,
   soundMuted: getSoundMuted(),
   autoRead: getAutoRead(),
+  wordMode: getWordMode(),
   speechPrefs: getSpeechPrefs(),
   readerOpen: false,
   activeChild: null,
@@ -237,6 +250,15 @@ export const useAppStore = create<AppState>((set, get) => ({
       /* private mode: keep it in memory only */
     }
     set({ autoRead });
+  },
+
+  setWordMode: (wordMode) => {
+    try {
+      localStorage.setItem(WORD_MODE_KEY, wordMode ? '1' : '0');
+    } catch {
+      /* private mode: keep it in memory only */
+    }
+    set({ wordMode });
   },
 
   setSpeechRate: (lang, rate) => {

@@ -33,11 +33,13 @@ export default function BookReader({
     fontScale,
     soundMuted,
     autoRead,
+    wordMode,
     speechPrefs,
     setReaderMode,
     setFontScale,
     setSoundMuted,
     setAutoRead,
+    setWordMode,
     setSpeechRate,
     setSpeechVoice,
     refreshChild,
@@ -84,6 +86,99 @@ export default function BookReader({
   const currentText = pages[pageIndex] ?? '';
   const words = useMemo(() => currentText.split(/(\s+)/), [currentText]);
   const isLastPage = pageIndex === totalPages - 1;
+
+  // ---- Tap a word to hear it + mini dictionary ----
+  const [focusWord, setFocusWord] = useState(0);
+  const [dictEntry, setDictEntry] = useState<{ word: string; meaning: string } | null>(null);
+  const dictCache = useRef<{ lang: 'ar' | 'en'; data: Record<string, string> } | null>(null);
+  const longPressTimer = useRef<number | null>(null);
+  const longPressFired = useRef(false);
+  const paragraphRef = useRef<HTMLParagraphElement | null>(null);
+
+  // Roving focus starts on the first real word of each page.
+  useEffect(() => {
+    setFocusWord(Math.max(0, words.findIndex((word) => word.trim())));
+  }, [pageIndex, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const speakWord = (word: string) => {
+    if (!speechAvailable || !word.trim()) return;
+    // Tapping a word stops the page narration; it never resumes by itself.
+    stopSpeech();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = ar ? 'ar-SA' : 'en-US';
+    utterance.rate = speechRate;
+    const selectedVoice = savedVoiceURI
+      ? voices.find((voice) => voice.voiceURI === savedVoiceURI)
+      : undefined;
+    if (selectedVoice) utterance.voice = selectedVoice;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const openDictionary = async (rawWord: string) => {
+    const clean = rawWord.replace(/[^\p{L}\p{N}]/gu, '');
+    if (!clean) return;
+    const langKey: 'ar' | 'en' = ar ? 'ar' : 'en';
+    if (!dictCache.current || dictCache.current.lang !== langKey) {
+      let data: Record<string, string> = {};
+      try {
+        const res = await fetch(`./content/dictionary.${langKey}.json`);
+        if (res.ok) data = (await res.json()) as Record<string, string>;
+      } catch {
+        /* offline without a cached dictionary: keep it empty */
+      }
+      dictCache.current = { lang: langKey, data };
+    }
+    const meaning = dictCache.current.data[clean];
+    setDictEntry({
+      word: clean,
+      meaning: meaning ?? (ar ? 'مفيش معنى مبسّط للكلمة دي لسه.' : 'No simple meaning for this word yet.'),
+    });
+  };
+
+  const cancelLongPress = () => {
+    if (longPressTimer.current !== null) {
+      window.clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  };
+
+  const startLongPress = (word: string) => {
+    longPressFired.current = false;
+    cancelLongPress();
+    longPressTimer.current = window.setTimeout(() => {
+      longPressFired.current = true;
+      void openDictionary(word);
+    }, 500);
+  };
+
+  const handleWordClick = (word: string) => {
+    if (longPressFired.current) {
+      // The long press already opened the dictionary: do not also speak.
+      longPressFired.current = false;
+      return;
+    }
+    speakWord(word);
+  };
+
+  const handleWordKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>, index: number) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      speakWord(words[index]);
+      return;
+    }
+    const forward = ar ? 'ArrowLeft' : 'ArrowRight';
+    const backward = ar ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key !== forward && event.key !== backward) return;
+    event.preventDefault();
+    const step = event.key === forward ? 1 : -1;
+    let next = index + step;
+    while (next > 0 && next < words.length && !words[next].trim()) next += step;
+    next = Math.max(0, Math.min(words.length - 1, next));
+    setFocusWord(next);
+    window.requestAnimationFrame(() => {
+      paragraphRef.current?.querySelector<HTMLElement>(`[data-i="${next}"]`)?.focus();
+    });
+  };
 
   const clearBoundaryTimer = () => {
     if (boundaryTimer.current !== null) {
@@ -517,7 +612,9 @@ export default function BookReader({
                 style={{
                   fontSize: 'var(--fs-xs)',
                   fontWeight: 800,
-                  color: 'var(--shelf-700)',
+                  // --shelf-700 follows the age palette (mint-700 is only 4.44:1
+                  // on white): ink keeps AA at every shelf.
+                  color: 'var(--ink)',
                   backgroundColor: 'var(--surface)',
                   padding: 'var(--space-1) var(--space-3)',
                   borderRadius: 'var(--radius-pill)',
@@ -542,6 +639,7 @@ export default function BookReader({
             }}
           >
             <p
+              ref={paragraphRef}
               className={`reader-text mx-auto w-full ${sentenceHighlight ? 'is-reading-sentence' : ''}`}
               lang={ar ? 'ar' : 'en'}
               dir={ar ? 'rtl' : 'ltr'}
@@ -551,11 +649,30 @@ export default function BookReader({
                 // between words, so Arabic letter joining is untouched.
                 if (!token.trim()) return token;
                 const isActive = isSpeaking && activeWordIndex === idx;
+                if (!speechAvailable) {
+                  return (
+                    <span key={idx} data-i={idx} className={isActive ? 'is-reading' : undefined}>
+                      {token}
+                    </span>
+                  );
+                }
                 return (
                   <span
                     key={idx}
                     data-i={idx}
-                    className={isActive ? 'is-reading' : undefined}
+                    className={`word-tap ${isActive ? 'is-reading' : ''}`}
+                    role={wordMode ? 'button' : undefined}
+                    tabIndex={wordMode ? (idx === focusWord ? 0 : -1) : undefined}
+                    aria-label={
+                      wordMode ? (ar ? `انطق كلمة ${token}` : `Say the word ${token}`) : undefined
+                    }
+                    onClick={() => handleWordClick(token)}
+                    onPointerDown={() => startLongPress(token)}
+                    onPointerUp={cancelLongPress}
+                    onPointerLeave={cancelLongPress}
+                    onPointerCancel={cancelLongPress}
+                    onKeyDown={wordMode ? (event) => handleWordKeyDown(event, idx) : undefined}
+                    onFocus={wordMode ? () => setFocusWord(idx) : undefined}
                   >
                     {token}
                   </span>
@@ -573,6 +690,57 @@ export default function BookReader({
         bottomOffset="calc(104px + env(safe-area-inset-bottom))"
         message={ar ? `كملت من صفحة ${pageIndex + 1}` : `Resumed from page ${pageIndex + 1}`}
       />
+
+      {/* Mini dictionary (long press on a word) */}
+      {dictEntry && (
+        <div
+          role="dialog"
+          aria-modal="false"
+          aria-label={ar ? `معنى كلمة ${dictEntry.word}` : `Meaning of ${dictEntry.word}`}
+          className="bobby-glass fixed inset-x-4 z-50 mx-auto flex max-w-md flex-col gap-2"
+          style={{
+            insetBlockEnd: 'calc(104px + env(safe-area-inset-bottom))',
+            padding: 'var(--space-4)',
+            borderRadius: 'var(--radius-md)',
+            color: 'var(--ink)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--line)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p style={{ fontWeight: 800, fontSize: 'var(--fs-md)' }}>💡 {dictEntry.word}</p>
+            <button
+              type="button"
+              aria-label={ar ? 'إغلاق المعنى' : 'Close meaning'}
+              onClick={() => setDictEntry(null)}
+              style={{
+                minWidth: 'var(--tap-min)',
+                minHeight: 'var(--tap-min)',
+                borderRadius: 'var(--radius-pill)',
+                backgroundColor: 'var(--surface-2)',
+                fontWeight: 800,
+              }}
+            >
+              ✕
+            </button>
+          </div>
+          <p style={{ fontSize: 'var(--fs-sm)', fontWeight: 700 }}>{dictEntry.meaning}</p>
+          <button
+            type="button"
+            onClick={() => speakWord(dictEntry.word)}
+            style={{
+              minHeight: 'var(--tap-min)',
+              borderRadius: 'var(--radius-pill)',
+              backgroundColor: 'var(--teal-700)',
+              color: 'var(--white)',
+              fontWeight: 800,
+              fontSize: 'var(--fs-sm)',
+            }}
+          >
+            🔊 {ar ? 'اسمعها' : 'Hear it'}
+          </button>
+        </div>
+      )}
 
       {/* Fixed Bottom Controls (bobby-glass) */}
       <footer
@@ -616,6 +784,7 @@ export default function BookReader({
         speechRate={speechRate}
         soundMuted={soundMuted}
         autoRead={autoRead}
+        wordMode={wordMode}
         voices={voices}
         selectedVoiceUri={
           voices.some((v) => v.voiceURI === savedVoiceURI) ? savedVoiceURI : null
@@ -626,6 +795,7 @@ export default function BookReader({
         onChangeRate={(rate) => setSpeechRate(lang, rate)}
         onToggleMute={() => setSoundMuted(!soundMuted)}
         onToggleAutoRead={() => setAutoRead(!autoRead)}
+        onToggleWordMode={() => setWordMode(!wordMode)}
         onSelectVoice={(voiceURI) => setSpeechVoice(lang, voiceURI)}
       />
 

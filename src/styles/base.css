@@ -204,3 +204,17 @@
     margin: 0;
   }
 }
+
+/* Tap-to-hear words: a transparent pseudo-element grows the vertical hit area
+   without changing the inline layout (horizontal overlap between neighbouring
+   Arabic words would steal taps, so only the block axis is expanded). */
+.reader-text .word-tap {
+  position: relative;
+  cursor: pointer;
+}
+.reader-text .word-tap::after {
+  content: '';
+  position: absolute;
+  inset-block: -8px;
+  inset-inline: 0;
+}

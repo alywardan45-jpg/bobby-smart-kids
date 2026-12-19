@@ -28,6 +28,7 @@ const SUITE = [
   'parent-gate',
   'stories',
   'certificate',
+  'tap-words',
 ];
 
 const outDir = path.resolve('test-results/e2e-screenshots');
