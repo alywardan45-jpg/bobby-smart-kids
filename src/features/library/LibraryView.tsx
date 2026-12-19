@@ -12,8 +12,10 @@ import {
 import { db } from '../../database/db';
 import { useAppStore } from '../../store/useAppStore';
 import type { AgeGroup, Book, ReadingProgress, Story } from '../../types/models';
+import { localizeDigits } from '../../utils/digits';
 import { playClickSound } from '../../utils/sound';
 import { LibraryHero } from './components/LibraryHero';
+import { progressKey, storyBadge } from './progressKey';
 
 // Reader is a full-screen experience: load it on demand, not with the library.
 const BookReader = lazy(() => import('./BookReader'));
@@ -65,9 +67,8 @@ export default function LibraryView() {
       .then((rows) => {
         const map: Record<string, ReadingProgress> = {};
         for (const r of rows) {
-          if (r.itemType === 'book') {
-            map[r.itemId] = r;
-          }
+          // Books and stories share the table: key by type so ids never collide.
+          map[progressKey(r.itemType, r.itemId)] = r;
         }
         setProgressMap(map);
       });
@@ -106,7 +107,7 @@ export default function LibraryView() {
       books.filter((b) => {
         if (ageFilter !== 'all' && b.ageGroup !== ageFilter) return false;
         if (categoryFilter !== 'all' && b.category !== categoryFilter) return false;
-        if (favoritesOnly && !progressMap[b.id]?.favorite) return false;
+        if (favoritesOnly && !progressMap[progressKey('book', b.id)]?.favorite) return false;
         if (search) {
           const hitAr = b.titleAr.toLowerCase().includes(search);
           const hitEn = b.titleEn.toLowerCase().includes(search);
@@ -120,13 +121,13 @@ export default function LibraryView() {
 
   const visibleBooks = filteredBooks.slice(0, visibleCount);
   const completedCount = useMemo(
-    () => Object.values(progressMap).filter((p) => p.completed).length,
+    () => Object.values(progressMap).filter((p) => p.itemType === 'book' && p.completed).length,
     [progressMap]
   );
 
   const resumeBook = useMemo(() => {
     const inProgress = Object.values(progressMap)
-      .filter((p) => !p.completed && p.currentPageIndex > 0)
+      .filter((p) => p.itemType === 'book' && !p.completed && p.currentPageIndex > 0)
       .sort((a, b) => b.lastReadAt - a.lastReadAt)[0];
     if (!inProgress) return null;
     return books.find((b) => b.id === inProgress.itemId) ?? null;
@@ -151,7 +152,7 @@ export default function LibraryView() {
     if (!activeChild) return;
     playClickSound();
     const id = `${activeChild.id}_book_${book.id}`;
-    const existing = progressMap[book.id];
+    const existing = progressMap[progressKey('book', book.id)];
     const nextFav = !(existing?.favorite ?? false);
     const updated: ReadingProgress = {
       id,
@@ -165,7 +166,7 @@ export default function LibraryView() {
       lastReadAt: Date.now(),
     };
     await db.readingProgress.put(updated);
-    setProgressMap((prev) => ({ ...prev, [book.id]: updated }));
+    setProgressMap((prev) => ({ ...prev, [progressKey('book', book.id)]: updated }));
   };
 
   const handleOpenBook = (book: Book) => {
@@ -190,7 +191,7 @@ export default function LibraryView() {
           b.id !== activeBook.id &&
           b.ageGroup === activeBook.ageGroup &&
           b.category === activeBook.category &&
-          !progressMap[b.id]?.completed
+          !progressMap[progressKey('book', b.id)]?.completed
       ) ?? null;
 
     return (
@@ -212,10 +213,10 @@ export default function LibraryView() {
         <BookReader
           key={activeBook.id}
           book={activeBook}
-          initialProgress={progressMap[activeBook.id]}
+          initialProgress={progressMap[progressKey('book', activeBook.id)]}
           onClose={() => setActiveBook(null)}
           onProgressUpdated={(prog) =>
-            setProgressMap((prev) => ({ ...prev, [prog.itemId]: prog }))
+            setProgressMap((prev) => ({ ...prev, [progressKey('book', prog.itemId)]: prog }))
           }
           onOpenNextBook={nextUnread ? () => setActiveBook(nextUnread) : undefined}
         />
@@ -230,7 +231,7 @@ export default function LibraryView() {
         lang={lang}
         childName={activeChild?.name ?? (ar ? 'بطل' : 'Friend')}
         resumeBook={resumeBook}
-        resumeProgress={resumeBook ? progressMap[resumeBook.id] : undefined}
+        resumeProgress={resumeBook ? progressMap[progressKey('book', resumeBook.id)] : undefined}
         onCtaClick={handleHeroCta}
       />
 
@@ -440,58 +441,134 @@ export default function LibraryView() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {stories
               .filter((s) => ageFilter === 'all' || s.ageGroup === ageFilter)
-              .map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  data-age={s.ageGroup}
-                  onClick={() => {
-                    playClickSound();
-                    openStory(s.id);
-                  }}
-                  className="group overflow-hidden text-start"
-                  style={{
-                    backgroundColor: 'var(--surface)',
-                    border: '1px solid var(--line)',
-                    borderRadius: 'var(--radius-md)',
-                    boxShadow: 'var(--shadow-sm)',
-                  }}
-                >
-                  {s.coverImage ? (
-                    <div className="h-36 w-full overflow-hidden" style={{ backgroundColor: 'var(--shelf-50)' }}>
-                      <img
-                        src={s.coverImage}
-                        alt={ar ? s.titleAr : s.titleEn}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      />
+              .map((s) => {
+                const totalPages = Math.max(
+                  1,
+                  s.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0),
+                );
+                const badge = storyBadge(progressMap[progressKey('story', s.id)], totalPages);
+                const title = ar ? s.titleAr : s.titleEn;
+                const statusLabel =
+                  badge.state === 'completed'
+                    ? ar
+                      ? 'مكتملة'
+                      : 'completed'
+                    : badge.state === 'reading'
+                      ? ar
+                        ? `وصلت لصفحة ${localizeDigits(badge.pageNumber, lang)} من ${localizeDigits(totalPages, lang)}`
+                        : `reached page ${badge.pageNumber} of ${totalPages}`
+                      : ar
+                        ? 'جديدة'
+                        : 'new';
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    data-age={s.ageGroup}
+                    aria-label={`${title}، ${statusLabel}`}
+                    onClick={() => {
+                      playClickSound();
+                      openStory(s.id);
+                    }}
+                    className="group overflow-hidden text-start"
+                    style={{
+                      backgroundColor: 'var(--surface)',
+                      border: '1px solid var(--line)',
+                      borderRadius: 'var(--radius-md)',
+                      boxShadow: 'var(--shadow-sm)',
+                    }}
+                  >
+                    {s.coverImage ? (
+                      <div className="h-36 w-full overflow-hidden" style={{ backgroundColor: 'var(--shelf-50)' }}>
+                        <img
+                          src={s.coverImage}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="flex h-36 w-full items-center justify-center text-5xl"
+                        style={{ backgroundColor: 'var(--shelf-100)' }}
+                      >
+                        {s.coverEmoji}
+                      </div>
+                    )}
+                    <div style={{ padding: 'var(--space-4)' }}>
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 style={{ fontWeight: 800, fontSize: 'var(--fs-sm)', color: 'var(--ink)' }}>
+                          {title}
+                        </h3>
+                        {badge.state === 'completed' && (
+                          <span
+                            className="inline-flex shrink-0 items-center gap-1"
+                            style={{
+                              padding: '2px var(--space-2)',
+                              borderRadius: 'var(--radius-pill)',
+                              backgroundColor: 'var(--mint-700)',
+                              color: 'var(--white)',
+                              fontSize: 'var(--fs-xs)',
+                              fontWeight: 800,
+                            }}
+                          >
+                            ✓ {ar ? 'مكتملة' : 'Done'}
+                          </span>
+                        )}
+                      </div>
+                      <p
+                        className="line-clamp-2"
+                        style={{
+                          marginBlockStart: 'var(--space-1)',
+                          fontSize: 'var(--fs-xs)',
+                          color: 'var(--ink-muted)',
+                        }}
+                      >
+                        {ar ? s.descriptionAr : s.descriptionEn}
+                      </p>
+                      {badge.state === 'reading' && (
+                        <div style={{ marginBlockStart: 'var(--space-2)' }}>
+                          <div
+                            role="progressbar"
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={badge.percent}
+                            aria-label={ar ? 'تقدّم القصة' : 'Story progress'}
+                            style={{
+                              height: '6px',
+                              borderRadius: 'var(--radius-pill)',
+                              backgroundColor: 'var(--shelf-100)',
+                              overflow: 'hidden',
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: `${badge.percent}%`,
+                                height: '100%',
+                                borderRadius: 'var(--radius-pill)',
+                                backgroundColor: 'var(--shelf-700)',
+                              }}
+                            />
+                          </div>
+                          <p
+                            style={{
+                              marginBlockStart: '4px',
+                              fontSize: 'var(--fs-xs)',
+                              fontWeight: 800,
+                              color: 'var(--shelf-700)',
+                            }}
+                          >
+                            {ar
+                              ? `كمّل من صفحة ${localizeDigits(badge.pageNumber, lang)}`
+                              : `Continue from page ${badge.pageNumber}`}
+                          </p>
+                        </div>
+                      )}
                     </div>
-                  ) : (
-                    <div
-                      className="flex h-36 w-full items-center justify-center text-5xl"
-                      style={{ backgroundColor: 'var(--shelf-100)' }}
-                    >
-                      {s.coverEmoji}
-                    </div>
-                  )}
-                  <div style={{ padding: 'var(--space-4)' }}>
-                    <h3 style={{ fontWeight: 800, fontSize: 'var(--fs-sm)', color: 'var(--ink)' }}>
-                      {ar ? s.titleAr : s.titleEn}
-                    </h3>
-                    <p
-                      className="line-clamp-2"
-                      style={{
-                        marginBlockStart: 'var(--space-1)',
-                        fontSize: 'var(--fs-xs)',
-                        color: 'var(--ink-muted)',
-                      }}
-                    >
-                      {ar ? s.descriptionAr : s.descriptionEn}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                  </button>
+                );
+              })}
           </div>
         </section>
       )}
@@ -568,7 +645,7 @@ export default function LibraryView() {
                   key={book.id}
                   book={book}
                   lang={lang}
-                  progress={progressMap[book.id]}
+                  progress={progressMap[progressKey('book', book.id)]}
                   index={idx % PAGE_SIZE}
                   onOpen={handleOpenBook}
                   onToggleFavorite={(b) => void handleToggleFavorite(b)}

@@ -23,10 +23,10 @@ export default function FavoritesView() {
     }
     const rows = await db.readingProgress.where('childId').equals(activeChild.id).toArray();
     const favorites = rows.filter((row) => row.favorite);
-    const favoriteIds = new Set(favorites.map((row) => row.itemId));
+    const favoriteIds = new Set(favorites.filter((row) => row.itemType === 'book').map((row) => row.itemId));
     const allBooks = await db.books.toArray();
     setBooks(allBooks.filter((book) => favoriteIds.has(book.id)));
-    setProgress(Object.fromEntries(rows.map((row) => [row.itemId, row])));
+    setProgress(Object.fromEntries(rows.map((row) => [`${row.itemType}:${row.itemId}`, row])));
   };
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function FavoritesView() {
   }, [activeChild]);
 
   const toggleFavorite = async (book: Book) => {
-    const record = progress[book.id];
+    const record = progress[`book:${book.id}`];
     if (!record) return;
     await db.readingProgress.put({ ...record, favorite: !record.favorite, lastReadAt: Date.now() });
     await load();
@@ -54,14 +54,14 @@ export default function FavoritesView() {
         <BookReader
           key={activeBook.id}
           book={activeBook}
-          initialProgress={progress[activeBook.id]}
+          initialProgress={progress[`book:${activeBook.id}`]}
           onClose={() => {
             setActiveBook(null);
             setReaderOpen(false);
             void load();
           }}
           onProgressUpdated={(updated) =>
-            setProgress((prev) => ({ ...prev, [updated.itemId]: updated }))
+            setProgress((prev) => ({ ...prev, [`book:${updated.itemId}`]: updated }))
           }
         />
       </Suspense>
@@ -133,7 +133,7 @@ export default function FavoritesView() {
               key={book.id}
               book={book}
               lang={lang}
-              progress={progress[book.id]}
+              progress={progress[`book:${book.id}`]}
               index={index}
               onOpen={(chosen) => {
                 setActiveBook(chosen);

@@ -8,8 +8,10 @@ import {
   getFunFactForStory,
   isMysteryUnlocked,
 } from '../../engines/teasers';
+import { Toast } from '../../components/ui';
 import { Narrator } from '../../utils/narrator';
 import { useAppStore } from '../../store/useAppStore';
+import { localizeDigits } from '../../utils/digits';
 import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
 import type { Story } from '../../types/models';
 
@@ -54,6 +56,7 @@ export default function StoriesView() {
   const [mysteryUnlocked, setMysteryUnlocked] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
   const [funFact, setFunFact] = useState<{ ar: string; en: string } | null>(null);
+  const [resumeToast, setResumeToast] = useState('');
   const ttsSupported = useMemo(() => Narrator.isSupported(), []);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const narratorRef = useRef<Narrator | null>(null);
@@ -84,16 +87,25 @@ export default function StoriesView() {
         setCompletedMsg('');
         setCelebrate(false);
         setFunFact(null);
+        setResumeToast('');
         if (activeChild) {
           const prog = await db.readingProgress.get(`${activeChild.id}_story_${found.id}`);
           if (prog) {
             // Clamp saved indexes: story content can be enriched between releases.
             const safeChapter = Math.min(prog.currentChapterIndex, Math.max(0, found.chapters.length - 1));
             const chapterPages = found.chapters[safeChapter]?.pages.length ?? 1;
+            const safePage = Math.min(prog.currentPageIndex, Math.max(0, chapterPages - 1));
             setChapterIdx(safeChapter);
-            setPageIdx(Math.min(prog.currentPageIndex, Math.max(0, chapterPages - 1)));
+            setPageIdx(safePage);
             setFavorite(prog.favorite);
             completedRef.current = prog.completed;
+            if (!prog.completed && safePage > 0) {
+              setResumeToast(
+                ar
+                  ? `كملنا من صفحة ${localizeDigits(safePage + 1, lang)}`
+                  : `Resumed from page ${safePage + 1}`,
+              );
+            }
           }
         }
       }
@@ -324,6 +336,7 @@ export default function StoriesView() {
   return (
     <div className="space-y-6">
       <audio ref={audioRef} className="hidden" />
+      <Toast open={Boolean(resumeToast)} onClose={() => setResumeToast('')} message={resumeToast} />
 
       {/* story picker */}
       <div className="flex flex-wrap gap-2">
