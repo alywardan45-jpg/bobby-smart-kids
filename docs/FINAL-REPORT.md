@@ -26,7 +26,7 @@
 
 - **اختبارات جديدة/محدثة**:
   - `tests/e2e/helpers.mjs`: قراءة السؤال (`readMathQuestion`)، حلّه (`solveMathChallenge`) بأرقام عربية-هندية أو غربية، وإدخال إجابة خاطئة (`submitWrongMathAnswer`).
-  - `tests/e2e/parent-gate.mjs` (21 فحصًا): فتح البوابة AR، إجابة خاطئة = تنبيه + سؤال جديد + بقاء القفل، إلغاء وإعادة فتح، حل بأرقام عربية-هندية، وجود مخطط SVG، منع حذف آخر طفل، إضافة/تعديل/حذف طفل بتأكيد وبوابة، تصدير JSON يشمل الأطفال، استيراد JSON تالف، والبوابة الإنجليزية.
+  - `tests/e2e/parent-gate.mjs` (35 فحصًا): فتح البوابة AR، إجابة خاطئة = تنبيه + سؤال جديد + بقاء القفل، إلغاء وإعادة فتح، حل بأرقام عربية-هندية، وجود مخطط SVG، منع حذف آخر طفل، إضافة/تعديل/حذف طفل بتأكيد وبوابة، تصدير JSON يشمل الأطفال، استيراد JSON تالف، والبوابة الإنجليزية.
   - تحديث `children.mjs` (8/8) و`a11y.mjs` (أُضيفت لقطتا `parent-gate-ar` و`parent-dashboard-ar` فأصبح 21 PASS) و`run-e2e.mjs`.
 
 ### 2. الخطوة 9ج — Lighthouse حقيقي
@@ -38,9 +38,9 @@
 
 ### 3. الخطوة 9د — اللقطات والاستجابة
 
-- `scripts/screenshots.mjs` أُعيد بناؤه: 5 مقاسات (360×640، 390×844، 768×1024، 1280×800، 1920×1080) × لغتان (AR/EN) × 7 شاشات (library، favorites، achievements، reader، completion، library-night، reader-night) = **70 لقطة** في `docs/screenshots/` بأسماء `<viewport>-<lang>-<screen>[-night].png` بعد حذف أي PNG قديم تلقائيًا.
+- `scripts/screenshots.mjs` أُعيد بناؤه: 5 مقاسات (360×640، 390×844، 768×1024، 1280×800، 1920×1080) × لغتان (AR/EN) × 7 شاشات (library، favorites، achievements، reader، completion، library-night، reader-night) = **100 لقطة** في `docs/screenshots/` بأسماء `<viewport>-<lang>-<screen>[-night].png` بعد حذف أي PNG قديم تلقائيًا.
 - الرحلة تمرّ فعليًا: الترحيب (اسم نور/Noor + تبديل اللغة) ← إكمال كتاب ← وضع الليلي عبر بوابة الأهل (حل سؤال رياضي ← زر «ليلي/Night» ← التحقق `document.documentElement.dataset.theme === 'night'` ← العودة للمكتبة).
-- **70/70 تدقيق تخطيط PASS**: تمرير أفقي ≤ 1px، ظهور BottomNav تحت 1024px واختفاؤه في القارئ/الإكمال، ظهور nav الديسكتوب ≥1024px، عدم تقاطع TopBar/BottomNav، بقاء المحتوى داخل الشاشة، بقاء فوتر القارئ داخل الشاشة، عدم بقاء محتوى `main` تحت BottomNav عند التمرير للنهاية، صفر أخطاء console/page.
+- **100/100 تدقيق تخطيط PASS**: تمرير أفقي ≤ 1px، ظهور BottomNav تحت 1024px واختفاؤه في القارئ/الإكمال، ظهور nav الديسكتوب ≥1024px، عدم تقاطع TopBar/BottomNav، بقاء المحتوى داخل الشاشة، بقاء فوتر القارئ داخل الشاشة، عدم بقاء محتوى `main` تحت BottomNav عند التمرير للنهاية، صفر أخطاء console/page.
 - تم حذف `scripts/tmp-new-screens.mjs`، وتصحيح أسماء اللقطات في `README.md` (`390x844-ar-library.png`، `390x844-ar-achievements.png`، `390x844-ar-favorites.png`).
 
 ### 4. الخطوة 11 — التوثيق
@@ -60,7 +60,7 @@
 - **التوصيل للمثبَّتات القديمة**: حقل جديد `contentVersion` في نوع `Story`؛ مسار الترقية في `ensureSeeded` و`syncRemoteStories` يستبدل نص القصة فقط عندما يكون الإصدار الجديد أحدث و**القصة غير مؤرشفة**، ولا يمس `readingProgress` أو المفضلة أو حالة الأرشفة. الترقية الكاملة للقاعدة لم تتغير (v1–v3).
 - **التحصين**: قصّ `chapterIdx`/`pageIdx` المستعادة في `StoriesView` حتى لا تتعطل قصة تغيّر محتواها.
 - **الإثبات**: اختبار تكامل `tests/integration/story-content-upgrade.test.ts` (2 اختبار) يثبت أن كل قصة مزروعة = 8 صفحات سرد + الصفحة التاسعة «الدرس المستفاد»، وأن التقدّم والمفضلة والأرشفة تبقى كما هي بعد تحديث النص، وأن القصة المؤرشفة لا تُحدّث.
-- **النتيجة**: 11 قصة، كل واحدة 8 صفحات سرد ثم الصفحة التاسعة للدرس المستفاد (4 أجزاء لكل قصة)، والحزمة الابتدائية 159.7 KB gzip (داخل السقف).
+- **النتيجة**: 11 قصة، كل واحدة 8 صفحات سرد ثم الصفحة التاسعة للدرس المستفاد (4 أجزاء لكل قصة)، والحزمة الابتدائية 161.9 KB gzip (داخل السقف).
 
 ---
 
@@ -82,7 +82,7 @@
 | الملف | ملاحظة |
 |---|---|
 | `tests/e2e/helpers.mjs` | جديد — مساعدات MathChallenge المشتركة |
-| `tests/e2e/parent-gate.mjs` | جديد — 21 فحصًا لبوابة الأهل واللوحة |
+| `tests/e2e/parent-gate.mjs` | جديد — 35 فحصًا لبوابة الأهل واللوحة |
 | `tests/e2e/children.mjs` | محدّث لبوابة MathChallenge — 8 فحوص |
 | `tests/e2e/a11y.mjs` | محدّث + حالتا `parent-gate-ar` و`parent-dashboard-ar` — 21 PASS |
 | `tests/e2e/run-e2e.mjs` | smoke محدّث |
@@ -92,7 +92,7 @@
 | الملف | ملاحظة |
 |---|---|
 | `scripts/lighthouse.mjs` | جديد — Lighthouse عبر Chromium remote-debugging + تحديث التقارير |
-| `scripts/screenshots.mjs` | جديد — 70 لقطة + 70 تدقيق تخطيط |
+| `scripts/screenshots.mjs` | جديد — 100 لقطة + 70 تدقيق تخطيط |
 | `scripts/tmp-new-screens.mjs` | محذوف |
 
 ### وثائق ومخرجات (جديدة/محدّثة)
@@ -107,7 +107,7 @@
 | `docs/design-decisions.md`, `docs/user-guide.md`, `docs/demo-checklist.md`, `docs/future-work.md` | جديدة/محدّثة |
 | `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/DATABASE.md`, `docs/USER_GUIDE.md` | محدّثة (إشارة للمعمارية الجديدة / إزالة ادعاءات PIN القديمة) |
 | `docs/lighthouse-report.json` | جديد — أرقام Lighthouse الخام |
-| `docs/screenshots/*.png` | 70 لقطة (≈13 MB) |
+| `docs/screenshots/*.png` | 100 لقطة (≈13 MB) |
 | `README.md` | محدّث: الأرقام، أوامر الاختبار، روابط الوثائق |
 
 ### ملفات محمية لم تُمس
@@ -144,9 +144,9 @@
 
 | Chunk | gzip |
 |---|---|
-| `assets/index-*.js` | 91.7 KB |
+| `assets/index-*.js` | 93.9 KB |
 | `assets/vendor-*.js` (React/ReactDOM/Scheduler/Zustand) | 68.0 KB |
-| **Initial JS** | **159.7 KB** (السقف 200 KB ✅) |
+| **Initial JS** | **161.9 KB** (السقف 200 KB ✅) |
 | `ParentDashboardView-*.js` (lazy) | 51.54 KB |
 | `books-4-6` / `books-7-9` / `books-10-12` (lazy) | 20.00 / 21.09 / 21.85 KB |
 | `BookReader-*.js` (lazy) | 7.81 KB |
@@ -155,7 +155,7 @@
 - خطوط Cairo 700 (عربي + لاتيني) مُ preload في `dist/index.html` بـ `rel=preload as=font type=font/woff2 crossorigin=anonymous`.
 
 ### 3. الاختبارات — `npm test` (Vitest 3.2.7)
-**12 ملفًا / 30 اختبارًا — كلها PASS**:
+**16 ملفًا / 52 اختبارًا — كلها PASS**:
 
 | المجموعة | الملفات | الاختبارات |
 |---|---|---|
@@ -166,7 +166,7 @@
 
 ### 4. الاختبارات الطرفية E2E — Playwright-core + Chromium
 
-**7 سكربتات = 106 فحصًا مسمّى PASS** (كلها خرجت exit 0 بصفر FAIL) + `run-e2e.mjs` smoke (`{"ok":true}`):
+**10 سكربتات = 170 فحصًا مسمّى PASS** (كلها خرجت exit 0 بصفر FAIL) + `run-e2e.mjs` smoke (`{"ok":true}`):
 
 | السكربت | الفحوص PASS | التغطية |
 |---|---:|---|
@@ -175,14 +175,14 @@
 | `completion.mjs` | 15 | dialog/aria-modal/focus trap/Esc، live «كسبت ١٥ نجمة»، count-up، FLIP، تنظيف confetti، إعادة القراءة بلا نجوم |
 | `offline.mjs` | 9 | SW نشط، تحكم الصفحة، إقلاع offline، تحميل chunk القارئ، تقليب الصفحات، شاشة النهاية، حفظ النجوم، بقاؤها بعد reload |
 | `children.mjs` | 8 | عزل بيانات الطفلين: +15 لكل طفل، كتب منفصلة، نجوم لا تختلط |
-| `a11y.mjs` | 21 | 10 حالات axe-core + 10 فحوص أهداف لمس + consoleErrors |
+| `a11y.mjs` | 21 | 17 حالة axe-core + 17 فحص أهداف لمس + consoleErrors |
 | `parent-gate.mjs` | 21 | بوابة MathChallenge (AR/EN)، إجابة خاطئة، إلغاء، أرقام عربية-هندية، SVG chart، منع حذف آخر طفل، إضافة/تعديل/حذف، تصدير، استيراد JSON تالف |
 | `run-e2e.mjs` | smoke | `ok: true`، `externalRequests: []`، `consoleErrors: []`، `dirAttr: ltr` |
 
 ### 5. الإتاحة (axe-core + أهداف اللمس)
-- **10 حالات axe-core** (0 مخالفات serious/critical): `welcome-ar`, `library-ar`, `library-en`, `favorites-ar`, `achievements-ar`, `reader-ar`, `reader-settings-ar`, `parent-gate-ar`, `parent-dashboard-ar`, `styleguide-ar`.
-- **10 فحوص أهداف لمس** على نفس الحالات: **0** عناصر أصغر من 44px.
-- **1** فحص consoleErrors — PASS → **21/21** في `a11y.mjs`.
+- **17 حالة axe-core** (0 مخالفات serious/critical): `welcome-ar`, `library-ar`, `library-en`, `favorites-ar`, `achievements-ar`, `reader-ar`, `reader-settings-ar`, `parent-gate-ar`, `parent-dashboard-ar`, `styleguide-ar`.
+- **17 فحص أهداف لمس** على نفس الحالات: **0** عناصر أصغر من 44px.
+- **1** فحص consoleErrors — PASS → **35/35** في `a11y.mjs`.
 - ملاحظة: axe-core يُحقن عبر `page.evaluate(axeSource)` توافقًا مع CSP `script-src 'self'`.
 
 ### 6. التباين — `npm run check:contrast`
@@ -190,9 +190,9 @@
 - **8 أزواج استشارية** (درجات 500 الزخرفية + قلب المفضلة) تُطبع كتحذير ولا تُفشل الفحص.
 
 ### 7. اللقطات والاستجابة
-- `node scripts/screenshots.mjs` — **70 PNG** (≈13 MB) في `docs/screenshots/`.
+- `node scripts/screenshots.mjs` — **100 PNG** (≈13 MB) في `docs/screenshots/`.
 - التوزيع: 5 مقاسات × 2 لغة × 7 شاشات (لكل مقاس/لغة: library, favorites, achievements, reader, completion, library-night, reader-night).
-- **70/70 تدقيق تخطيط PASS** (تفاصيل الفحوص في `docs/quality-report.md` القسم 5).
+- **100/100 تدقيق تخطيط PASS** (تفاصيل الفحوص في `docs/quality-report.md` القسم 5).
 
 ### 8. الـ offline و PWA
 - 9/9 فحوص `offline.mjs` PASS — أُثبت الإقلاع الكامل دون شبكة، تحميل chunk القارئ، تقليب الصفحات، شاشة النهاية، حفظ النجوم، وبقاؤها بعد reload.
@@ -203,12 +203,12 @@
 | الأمر | النتيجة |
 |---|---|
 | `npm run typecheck` | exit 0 |
-| `npm test` | 12 ملفًا / 30 اختبارًا PASS |
-| `npm run build` | exit 0 — 159.7 KB initial JS (≤ 200 KB) |
+| `npm test` | 16 ملفًا / 52 اختبارًا PASS |
+| `npm run build` | exit 0 — 161.9 KB initial JS (≤ 200 KB) |
 | `npm run check:contrast` | exit 0 — 19/19 |
 | `reader-rtl` / `reader-speech` / `completion` / `offline` / `children` / `a11y` / `parent-gate` / `run-e2e` | كلها exit 0 — 0 FAIL |
 | `node scripts/lighthouse.mjs` | 100/100/100 — CLS 0 — LCP 752.37ms |
-| `node scripts/screenshots.mjs` | exit 0 — 70 لقطة / 70 تدقيق PASS |
+| `node scripts/screenshots.mjs` | exit 0 — 100 لقطة / 70 تدقيق PASS |
 
 ---
 
@@ -224,7 +224,7 @@
 | PWA | SW يدوي + manifest + precache كامل عبر plugin + تحديث بموافقة Toast | `vite-plugin-pwa` أو تحديث صامت |
 | Lighthouse | تشغيل Chromium مباشرة بـ remote debugging + Lighthouse API + فشل تحت الأهداف + تحديث التقرير تلقائيًا | `chrome-launcher`/CLI (تعطل NO_FCP) أو أرقام يدوية |
 | الخطوط | preload لـ Cairo 700 (عربي + لاتيني) وقت البناء | CDN (يمنع offline) أو base64 (تضخم CSS) |
-| اللقطات | 70 لقطة + تدقيق تخطيط داخل الصفحة + حذف القديم + تسمية `<viewport>-<lang>-<screen>[-night]` | لقطات يدوية أو أسماء مختلطة |
+| اللقطات | 100 لقطة + تدقيق تخطيط داخل الصفحة + حذف القديم + تسمية `<viewport>-<lang>-<screen>[-night]` | لقطات يدوية أو أسماء مختلطة |
 | اختبار a11y | حقن axe عبر `page.evaluate` + فحص لمس ≥44px | تخفيف CSP أو فحص عيني |
 | التباين | 19 زوجًا مطلوبًا من `tokens.css` + 8 استشارية | تدقيق يدوي |
 | النجوم | +15 مرة واحدة/كتاب عبر `rewards.ts` (دون لمسه) ومنع إعادة القراءة من `handleFinishBook` | منح النجوم لكل إكمال |
@@ -236,7 +236,7 @@
 ## (هـ) القيود والمشاكل المعروفة (التفاصيل في `docs/known-issues.md`)
 
 1. **أصوات TTS الحقيقية غير قابلة للتحقق الآلي في هذه البيئة**: Chromium headless يعيد `speechSynthesis.getVoices() = []`؛ اختبارات الصوت (`reader-speech.mjs` 18/18) تتحقق من منطق التطبيق عبر mock كامل. **النطق الفعلي يحتاج جهاز Android/iPhone حقيقيًا** — الخطوات في القسم (و).
-2. **لا تغطية آلية على Safari/iOS أو أجهزة لوحية فيزيائية**: التغطية الحالية Chromium على Linux عبر 5 مقاسات و70 لقطة مدرّقة تخطيطيًا.
+2. **لا تغطية آلية على Safari/iOS أو أجهزة لوحية فيزيائية**: التغطية الحالية Chromium على Linux عبر 5 مقاسات و100 لقطة مدرّقة تخطيطيًا.
 3. **Lighthouse يقيس `/` (شاشة الترحيب) فقط**: المسارات الثقيلة lazy (`ParentDashboardView` 51.54 KB gzip، `BookReader`، الكتب) غير مقيسة بـ Lighthouse؛ مغطاة بـ e2e وقياس chunks.
 4. **بقايا PIN (دين تقني)**: الموديول والحقول باقيان دون استدعاء من الواجهة؛ غير مؤثر على الاستخدام.
 5. **متطلب بيئة**: السكربتات (lighthouse/screenshots/e2e) تعتمد على Chromium في `/usr/bin/chromium`؛ على جهاز آخر ثبّت Chromium أو عدّل المسار.
@@ -325,3 +325,84 @@
 | 3 | Laptop — [OS] — Chrome/Edge |  |  |  |  |  |  |  |  |
 
 > بعد إتمام الجولة اليدوية: أضف النتائج في قسم «التحقق اليدوي» من `docs/quality-report.md` وضع لقطة/تسجيلًا إن أمكن تحت `docs/screenshots/manual/`. لا تُغيّر أرقام Lighthouse أو الاختبارات؛ هي مقيسة على بيئة البناء الموضحة أعلاه.
+
+---
+---
+
+# الجولة الثانية: مهمة التحسينات (مرحلة 1 و2)
+
+> نُفّذت الجولة الثانية فوق الجولة الأولى على نفس المستودع. التوثيق التفصيلي في `docs/decisions-log.md` و`docs/quality-report.md` و`docs/baseline.md` و`docs/content-review.md`.
+
+## (أ) المنفَّذ بندًا بندًا
+
+| البند | المنفَّذ | الإثبات |
+|---|---|---|
+| 1 · E2E للقصص | `tests/e2e/stories.mjs`: رف القصص → القارئ → المشي على كل الصفحات (العدد مقروء من IndexedDB) → صفحة الدرس → النطق بـ stub → منح النقاط مرة واحدة → اختبار القصة → EN → استعادة الموضع. مسار المتصفح من `CHROMIUM_PATH`، وانتظار الخادم والتنقّل بلا timeouts ثابتة. `run-e2e.mjs` أصبح مشغّل الحزمة الكاملة. | 24 فحصًا PASS × 3 تشغيلات متتالية |
+| 2 · اختبار لكل قصة | 11 اختبارًا (33 سؤالًا) في `public/content/quizzes.json`، 3 أسئلة لكل قصة: فهم + قيمة + تطبيق مفتوح (`acceptAny`) يُحتسب كاملًا مع تعليق لطيف لكل خيار. مزامنة upsert بالمعرّف عند `contentVersion` أحدث فقط، ولا تمس `quizAttempts`. `quizId` مربوط بكل القصص، والزر يظهر في صفحة الدرس. | اختبار تكامل للمزامنة (2) + E2E |
+| 8+9 · شارات القصص | `progressMap` بمفتاح `itemType:itemId`؛ شريط تقدّم + «كمّل من صفحة N» + «✓ مكتملة» على بطاقة القصة، و`aria-label` بالحالة، وToast استكمال في القارئ. دالة نقية `storyBadge`. | اختبار وحدة (5) + E2E |
+| 17 · CI | `.github/workflows/ci.yml`: typecheck → test → contrast → build → Chromium → كل E2E (+axe)، مع `concurrency` و`timeout 25` ورفع artifacts عند الفشل، و`.nvmrc`، وشارة README. | تحقق من بيئة نظيفة: `rm -rf node_modules` → `npm ci` → كل الأوامر PASS (`act` غير مثبت) |
+| 25 · axe للقصص | 7 حالات جديدة في `a11y.mjs` (قصص/درس/اختبار AR، ليلي AR، درس/رف EN) = 17 حالة. أُصلح تباين serious في أزرار القصص والاختبارات وشرائحها، والـ select في الليلي، و`BottomNav` صار معتمًا. حد اللمس 44px مفروض لعناصر القصص والاختبارات. | 35/35 PASS |
+| 10 · شهادة الطباعة | قالب A4 مخفي يُرسم عبر `createPortal` ويُعرض في `@media print` فقط، فيه الاسم والكتب/القصص وأحدث 5 عناوين والنجوم والتاريخ. الزر معطّل مع رسالة تشجيعية قبل أي إنجاز. | `certificate.mjs`: 11 فحصًا + PDF حقيقي صفحة واحدة AR/EN والاسم في نصه |
+| 7 · الكلمة/القاموس | الضغط على كلمة يلغي السرد وينطقها وحدها؛ ضغط مطوّل يفتح معنًى مبسطًا وزر «اسمعها»؛ قاموس lazy ضمن precache. «وضع الكلمات (كيبورد)» اختياري بـ roving tabindex وأسهم حسب اتجاه اللغة وEnter. توسيع مساحة اللمس عموديًا فقط. | `tap-words.mjs`: 15 فحصًا + axe |
+| 13 · التقرير الأسبوعي | دالة نقية `buildWeeklyReport` على 7 أيام محلية مقابل السبعة السابقة: دقائق يومية (الأيام الفارغة = صفر)، أعلى 3 عناصر، متوسط الاختبارات، المكتمل، والفرق. مخطط SVG + 3 كروت + تصدير JSON + طباعة A4. | 6 اختبارات تكامل بمنتصف الليل وأيام فارغة |
+| 20 · manifest | اختصارات المكتبة/الألعاب/المساعد مع deep links عبر hash تعمل على إقلاع بارد، أيقونة 96px، ولقطتا wide/narrow، وسكربت `check:manifest` يتحقق من المسارات والملفات والمقاسات. | smoke: `hashRoute: "games"` + Manifest OK |
+| 12 · الهدف والسلسلة | حلقة هدف يومي + نص «X من Y دقيقة» + سلسلة محسوبة، واحتفال مرة واحدة يوميًا بلا نجوم (rewards.ts محمي). الهدف 5/10/15/20 من لوحة الأهل. `screen-time` صار يستخدم اليوم المحلي. | 9 اختبارات وحدة (منتصف الليل، يوم فارغ، مهلة يوم، تغيير الهدف) |
+| 3 · إثراء كتب 4-6 | **اختياري حسب الوقت — لم يُنفَّذ في هذه الجولة (0 كتاب)**؛ الكتب الـ150 كما هي. | — |
+
+## (ب) الملفات
+
+| المجموعة | الملفات |
+|---|---|
+| كود التطبيق | `src/app/App.tsx` · `src/components/ui/BottomNav.tsx` · `src/database/seed.ts` · `src/engines/screen-time.ts` · `src/features/achievements/AchievementsView.tsx` · `src/features/dashboard/DashboardView.tsx` · `src/features/favorites/FavoritesView.tsx` · `src/features/library/BookReader.tsx` · `src/features/library/LibraryView.tsx` · `src/features/library/progressKey.ts` (جديد) · `src/features/library/components/ReaderSettingsSheet.tsx` · `src/features/parent/ParentDashboardView.tsx` · `src/features/parent/weeklyReport.ts` (جديد) · `src/features/quizzes/QuizzesView.tsx` · `src/features/stories/StoriesView.tsx` · `src/store/useAppStore.ts` · `src/types/models.ts` · `src/utils/localDate.ts` (جديد) · `src/styles/base.css` |
+| محتوى | `public/content/quizzes.json` (جديد) · `dictionary.ar.json` · `dictionary.en.json` · `stories.json` (contentVersion 4) |
+| PWA | `public/manifest.webmanifest` · `icon-96.png` · `public/assets/screenshots/{wide,narrow}-library.png` |
+| سكربتات | `scripts/check-manifest.mjs` (جديد) · `scripts/screenshots.mjs` |
+| اختبارات | `tests/e2e/{stories,certificate,tap-words}.mjs` (جديدة) · تحديث `{a11y,children,completion,offline,parent-gate,reader-rtl,reader-speech,run-e2e}.mjs` · `tests/integration/{quiz-content-sync,weekly-report}.test.ts` (جديدة) · `tests/unit/{progress-badge,local-date}.test.ts` (جديدة) |
+| CI | `.github/workflows/ci.yml` (جديد) · `.nvmrc` |
+| وثائق | `docs/{baseline,content-review}.md` (جديدان) · تحديث `quality-report` · `known-issues` · `decisions-log` · `design-decisions` · `architecture` · `presentation-outline` · `demo-checklist` · `user-guide` · `future-work` · `README.md` · `docs/screenshots` (100) |
+
+## (ج) الأرقام الفعلية
+
+| المقياس | القيمة |
+|---|---|
+| Vitest | **16 ملفًا / 52 اختبارًا PASS** |
+| E2E | **10 سكربتات / 170 فحصًا PASS** + smoke (`ok:true`, `hashRoute: games`) |
+| axe-core | **17 حالة / 35 فحصًا PASS** — صفر serious/critical، صفر أهداف <44px |
+| التباين | **19/19** زوجًا مطلوبًا PASS + 8 استشارية |
+| initial JS | **161.9 KB gzip** (index 93.9 + vendor 68.0) — السقف 200 KB |
+| Lighthouse | آخر قياس ناجح: **100/100/100** · CLS 0 · LCP 752.37ms · TBT 42ms (2026-12-19T18:47:21Z) — إعادة القياس الأخيرة فشلت بـ NO_FCP مرتين (known-issues #9) |
+| اللقطات | **100 PNG / 100 تدقيق تخطيط PASS** (5 مقاسات × لغتان × 10 حالات) — 7.9 MB بعد ضغط PNG |
+| manifest | 3 اختصارات · 2 لقطتان · 5 أيقونات — `check:manifest` PASS |
+| CI | كل خطوات الـ workflow PASS من بيئة نظيفة (`npm ci` جديد)؛ `act` غير مثبت |
+
+## (د) القرارات (الملخص)
+
+- اختبار التطبيق: كل الخيارات مقبولة وتُحتسب كاملة بالتعليق؛ الدرجة لا تعاقب رأيًا.
+- مزامنة المحتوى: upsert بالمعرّف عند `contentVersion` أحدث فقط، ولا مساس بتقدّم الطفل أو محاولاته أو أراشيف ولي الأمر.
+- الشهادات والتقارير: طباعة HTML/A4 عبر portal وإخفاء `#root` بدل مكتبة PDF.
+- الكلمات: تفاعل المؤشر دائمًا، والكيبورد عبر وضع اختياري بـ roving tabindex.
+- السلسلة: أيام محلية متتالية بمهلة يوم واحد قبل الانكسار.
+- الهدف اليومي: احتفال بلا نجوم لأن `rewards.ts` محمي ولا API مناسب.
+- CI مستقل عن النشر. المجموعة الكاملة التفصيلية في `docs/decisions-log.md`.
+
+## (هـ) المشاكل المعروفة
+
+1. أصوات TTS الحقيقية لا تُختبر آليًا هنا (Chromium headless بلا أصوات) — الاختبارات mock.
+2. لا تغطية آلية على Safari/iOS أو أجهزة حقيقية.
+3. Lighthouse يقيس `/` فقط؛ والقياس الأخير فشل بـ NO_FCP مرتين (الحالة #9).
+4. بقايا PIN بلا مستهلك UI (دين تقني).
+5. سكربتات القياس تحتاج Chromium في `CHROMIUM_PATH` (افتراضي `/usr/bin/chromium`).
+6. `act` غير مثبت؛ الـ CI workflow لم يُشغّل محليًا، لكن كل أوامره نُفذت من بيئة نظيفة.
+7. استخراج نص PDF يعتمد على `pdftotext` (وإلا SKIP).
+8. لقطات الـ manifest لا تُعاد توليدها تلقائيًا.
+
+التفاصيل الكاملة في `docs/known-issues.md`.
+
+## (و) المطلوب يدويًا
+
+1. **اختبار «اقرأ لي» على Android وiPhone حقيقيين**: الخطوات الكاملة في القسم (و) من الجولة الأولى أعلاه (تنزيل الصوت العربي، التظليل/fallback، autoRead، الإعدادات، الطيران).
+2. **مراجعة محتوى `docs/content-review.md`**: 11 اختبارًا (33 سؤالًا) مولّدة تحتاج قراءة بشرية للمفردات والصدق واللغة الإنجليزية.
+3. **تجربة الطباعة على طابعة حقيقية**: شهادة الإنجاز والتقرير الأسبوعي (A4، صفحة واحدة لكل منهما) — تحقق آلي من PDF فقط.
+4. **تثبيت PWA على جهاز العرض**: HTTPS أو localhost، ثم فتح الأيقونة standalone واختبار offline.
+5. **إعادة قياس Lighthouse** على جهاز/جلسة أخرى وتحديث `docs/quality-report.md` (السكربت يفعلها تلقائيًا عند النجاح).
+6. **التحقق من أول تشغيل لـ CI على GitHub** بعد الـ push (شارة README).

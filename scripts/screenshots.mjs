@@ -3,7 +3,8 @@
  * Capture the visual QA matrix for Bobby Smart Kids.
  *
  * Matrix: 5 viewports × 2 languages × {library, favorites, achievements,
- * reader, completion, library-night, reader-night} = 70 screenshots.
+ * stories, story-lesson, reader, completion, library-night, reader-night,
+ * story-night} = 100 screenshots.
  * Files are written to docs/screenshots as
  *   <viewport>-<lang>-<screen>[-night].png
  *
@@ -148,6 +149,35 @@ async function finishCurrentBook(page, lang) {
   const dialog = page.getByRole('dialog');
   await dialog.waitFor({ timeout: 10000 });
   await page.waitForTimeout(750);
+}
+
+async function openFirstStory(page, lang) {
+  const ar = lang === 'ar';
+  const shelf = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: ar ? /القصص المصورة/ : /Illustrated Stories/ }) });
+  await shelf.getByRole('button').first().click();
+  await page.getByRole('button', { name: ar ? 'التالي →' : 'Next →' }).waitFor({ timeout: 15000 });
+  await page.waitForTimeout(400);
+}
+
+async function goToStoryLesson(page, lang) {
+  const next = page.getByRole('button', { name: lang === 'ar' ? 'التالي →' : 'Next →' });
+  for (let i = 0; i < 15; i += 1) {
+    if (await next.isDisabled()) break;
+    const before = Number(
+      ((await page.locator('body').innerText()).match(/(?:صفحة|Page) (\d+) (?:من|of)/) ?? [])[1] ?? 0,
+    );
+    await next.click();
+    await page.waitForFunction(
+      (previous) => {
+        const match = document.body.innerText.match(/(?:صفحة|Page) (\d+) (?:من|of)/);
+        return match && Number(match[1]) > previous;
+      },
+      before,
+    );
+  }
+  await page.waitForTimeout(300);
 }
 
 async function enableNightMode(page, lang) {
@@ -306,23 +336,35 @@ async function main() {
         await page.waitForTimeout(350);
         await capture('achievements');
 
-        // 4. Library -> Reader
+        // 4. Stories shelf -> story reader -> lesson page
+        await clickNav(page, lang, 'library');
+        await openFirstStory(page, lang);
+        await capture('stories');
+        await goToStoryLesson(page, lang);
+        await capture('story-lesson');
+
+        // 5. Library -> Reader
         await clickNav(page, lang, 'library');
         await page.locator('main button[aria-label*=" — "]').first().waitFor({ timeout: 15000 });
         await page.waitForTimeout(300);
         await openFirstBook(page, lang);
         await capture('reader');
 
-        // 5. Completion overlay (last page -> finish)
+        // 6. Completion overlay (last page -> finish)
         await finishCurrentBook(page, lang);
         await capture('completion');
         await closeOverlayToLibrary(page, lang);
 
-        // 6. Night mode: unlock parent dashboard -> night -> library
+        // 7. Night mode: unlock parent dashboard -> night -> library
         await enableNightMode(page, lang);
         await capture('library-night');
 
-        // 7. Night mode reader
+        // 8. Night mode story
+        await openFirstStory(page, lang);
+        await capture('story-night');
+        await clickNav(page, lang, 'library');
+
+        // 9. Night mode reader
         await openFirstBook(page, lang);
         await capture('reader-night');
 

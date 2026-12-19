@@ -168,6 +168,8 @@ sequenceDiagram
 - **v2**: يضيف `learningSessions` و`geminiTranscripts`، وفي `upgrade` يطبّع حقول `parentSettings` القديمة (`pinHash` غير PBKDF2 يُفرَّغ، `functionCallingEnabled`، `helplineNumber`).
 - **v3**: يضيف `meta` (مفتاح/قيمة: `seedVersion`).
 
+المحتوى القابل للتحديث لا يحتاج ترقية schema: `stories` و`quizzes` تحملان `contentVersion`، و`syncRemoteStories`/`syncRemoteQuizzes` تعملان upsert بالمعرّف عند وصول إصدار أحدث فقط، ولا تمسّان `readingProgress` أو `quizAttempts` أو حالة الأرشفة.
+
 ```mermaid
 erDiagram
   CHILDREN ||--o{ READING_PROGRESS : childId
@@ -326,14 +328,33 @@ flowchart LR
 ```mermaid
 flowchart LR
   T1["npm run typecheck<br/>tsc --noEmit"] --> B["npm run build<br/>tsc -b → vite → check-bundle"]
-  T2["npm test<br/>Vitest 3.2.7 — 12 ملف / 30 اختبار"] --> Q["بوابة الجودة"]
+  T2["npm test<br/>Vitest 3.2.7 — 16 ملف / 52 اختبار"] --> Q["بوابة الجودة"]
   B --> Q
   T3["npm run check:contrast<br/>19 زوجًا مطلوبًا"] --> Q
-  Q --> E2E["8 سكربتات E2E<br/>Playwright-core + /usr/bin/chromium"]
+  Q --> E2E["10 سكربتات E2E<br/>Playwright-core + /usr/bin/chromium"]
   Q --> LH["scripts/lighthouse.mjs"]
   Q --> SH["scripts/screenshots.mjs"]
 ```
 
-- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 159.7 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
+- **تقسيم الحزمة**: `vendor` (react/react-dom/scheduler/zustand) منفصل عبر `manualChunks`؛ كل الأعراض الثقيلة `React.lazy`؛ الكتب ثلاث chunks بفئة عمرية. initial JS = 161.9 KB gzip (السقف 200 KB مفروض في `scripts/check-bundle.mjs` داخل `build`).
 - **الخطوط**: Cairo محلية عبر `@font-face` في `src/styles/`، وتُ preload للوزن 700 فقط (عربي + لاتيني) عبر plugin.
 - **التوثيق**: `docs/architecture.md` (هذا الملف)، `docs/decisions-log.md`، `docs/quality-report.md`، `docs/known-issues.md`، `docs/FINAL-REPORT.md`.
+
+## 8. المحتوى الديناميكي والأدوات المساعدة
+
+```mermaid
+flowchart TD
+  A["public/content/stories.json"] -->|syncRemoteStories| DB[("IndexedDB<br/>stories · quizzes")]
+  B["public/content/quizzes.json"] -->|syncRemoteQuizzes| DB
+  C["public/content/dictionary.ar.json<br/>dictionary.en.json"] -->|lazy fetch عند أول ضغطة مطوّلة| R["BookReader"]
+  DB --> UI["المكتبة · القصة · الاختبار · لوحة الأهل"]
+  S["learningSessions · quizAttempts · readingProgress"] --> W["buildWeeklyReport (دالة نقية)"]
+  S --> G["Daily goal ring (localDayKey + computeStreak)"]
+  W --> P["لوحة الأهل: تقرير أسبوعي + طباعة A4"]
+```
+
+- **الأيام المحلية**: `src/utils/localDate.ts` (`localDayKey`, `addDays`, `computeStreak`, `dailyGoalProgress`) هو المصدر الوحيد لحدود اليوم — منتصف الليل المحلي لا UTC. يستخدمه `screen-time.ts` ولوحة الأهل والداشبورد.
+- **التقارير**: `src/features/parent/weeklyReport.ts` دالة نقية تُختبر بلا متصفح.
+- **الشهادة والتقرير**: يُرسمان عبر `createPortal` إلى `<body>` ويظهران فقط في `@media print` (صفحة A4 واحدة).
+- **الاختصارات**: `App.tsx` يقرأ `#library/#games/#voice/...` عند الإقلاع، والـ manifest يشير إليها، و`scripts/check-manifest.mjs` يتحقق من الروابط والملفات والمقاسات.
+- **CI**: `.github/workflows/ci.yml` (typecheck → test → contrast → build → Chromium → كل E2E) مستقل عن workflow النشر.

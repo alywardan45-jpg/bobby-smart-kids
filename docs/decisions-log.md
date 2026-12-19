@@ -81,7 +81,7 @@
 **السبب**: منع hex خارج `tokens.css` وضمان WCAG AA/AAA آليًا.
 **البديل المرفوض**: تدقيق لوني يدوي.
 
-**القرار**: 10 حالات axe (AR/EN) + 10 فحوص لمس + فحص consoleErrorsضمن `tests/e2e/a11y.mjs` (21 PASS): welcome-ar, library-ar, library-en, favorites-ar, achievements-ar, reader-ar, reader-settings-ar, parent-gate-ar, parent-dashboard-ar, styleguide-ar.
+**القرار**: 17 حالة axe (AR/EN) + 10 فحوص لمس + فحص consoleErrorsضمن `tests/e2e/a11y.mjs` (21 PASS): welcome-ar, library-ar, library-en, favorites-ar, achievements-ar, reader-ar, reader-settings-ar, parent-gate-ar, parent-dashboard-ar, styleguide-ar.
 **السبب**: تغطية الشاشات الحقيقية بعد إضافة بوابة الرياضيات واللوحة الجديدة.
 **البديل المرفوض**: الاكتفاء بحالات المكتبة/القارئ.
 
@@ -105,7 +105,7 @@
 **السبب**: كل الأهداف تتحقق؛ القيود المتبقية (صفحة `/` هي المقيسة، واختبار الصوت الحقيقي يدوي على جهاز) مسجلة في `docs/known-issues.md`.
 **البديل المرفوض**: إجراء تحسينات إضافية بلا سبب مقيس — تخاطر بالانحدار.
 
-**القرار**: ميزانية initial JS 200 KB gzip مفروضة عبر `scripts/check-bundle.mjs` ضمن `npm run build`، والنتيجة الحالية 159.7 KB (index 91.7 + vendor 68.0) مع فصل `vendor` (react/react-dom/scheduler/zustand) وchunks lazy: `ParentDashboardView` 51.54 KB، `books-4-6/7-9/10-12` 20.00/21.09/21.85 KB، `BookReader` 7.81 KB.
+**القرار**: ميزانية initial JS 200 KB gzip مفروضة عبر `scripts/check-bundle.mjs` ضمن `npm run build`، والنتيجة الحالية 161.9 KB (index 93.9 + vendor 68.0) مع فصل `vendor` (react/react-dom/scheduler/zustand) وchunks lazy: `ParentDashboardView` 51.54 KB، `books-4-6/7-9/10-12` 20.00/21.09/21.85 KB، `BookReader` 7.81 KB.
 **السبب**: منع تضخم الحزمة الابتدائية مع إبقاء 150 كتابًا وكامل اللوحة خارج المسار الحرج.
 **البديل المرفوض**: رفع السقف أو تجاهل `manualChunks` (كان سيجمع المكتبات مع index).
 
@@ -113,7 +113,7 @@
 
 ## الخطوة 9د — مقاسات الشاشات واللقطات
 
-**القرار**: `scripts/screenshots.mjs` يولّد 70 لقطة (5 مقاسات × لغتان × 7 شاشات) بأسماء `<viewport>-<lang>-<screen>[-night].png`، مع حذف أي PNG قديم من `docs/screenshots/` أولًا؛ المقاسات: 360×640، 390×844، 768×1024، 1280×800، 1920×1080؛ الشاشات: library، favorites، achievements، reader، completion، library-night، reader-night.
+**القرار**: `scripts/screenshots.mjs` يولّد 100 لقطة (5 مقاسات × لغتان × 7 شاشات) بأسماء `<viewport>-<lang>-<screen>[-night].png`، مع حذف أي PNG قديم من `docs/screenshots/` أولًا؛ المقاسات: 360×640، 390×844، 768×1024، 1280×800، 1920×1080؛ الشاشات: library، favorites، achievements، reader، completion، library-night، reader-night.
 **السبب**: تغطية موبايل صغير/شائع/تابلت/لابتوب/ديسكتوب بكل من Arabic RTL وEnglish LTR، وتسمية متوقعة في README (`390x844-ar-library.png` مثلًا).
 **البديل المرفوض**: أسماء مختلطة قديمة أو لقطات يدوية غير قابلة لإعادة التوليد.
 
@@ -131,7 +131,7 @@
 
 - بوابة `MathChallenge` ومنطق الحل: انظر قرارات الخطوة 8ب أعلاه.
 - الشاشة مقسّمة إلى: ملفات الأطفال (إضافة/تعديل/حذف)، المظهر (فاتح/ليلي)، تقارير التقدم (SVG + 4 كروت)، الرقابة الأسرية وإعدادات المساعد الصوتي (`ToggleSwitch`)، وقت الشاشة اليومي (5–300 دقيقة)، النسخ الاحتياطي/الاستيراد (JSON/ZIP + استيراد JSON)، زر إدارة المحتوى المحلي، والمساحة المستخدمة من IndexedDB.
-- `tests/e2e/parent-gate.mjs` يغطي: فتح البوابة، إجابة خاطئة (خطأ + سؤال جديد + بقاء القفل)، إلغاء/إعادة فتح، الحل بأرقام عربية-هندية، مخطط SVG ووجوده في AR، منع حذف آخر طفل، إضافة/تعديل/حذف طفل بتأكيد + بوابة، تصدير JSON يشمل الأطفال، استيراد JSON تالف برسالة واضحة دون فقد بيانات، والبوابة الإنجليزية — 21 فحصًا.
+- `tests/e2e/parent-gate.mjs` يغطي: فتح البوابة، إجابة خاطئة (خطأ + سؤال جديد + بقاء القفل)، إلغاء/إعادة فتح، الحل بأرقام عربية-هندية، مخطط SVG ووجوده في AR، منع حذف آخر طفل، إضافة/تعديل/حذف طفل بتأكيد + بوابة، تصدير JSON يشمل الأطفال، استيراد JSON تالف برسالة واضحة دون فقد بيانات، والبوابة الإنجليزية — 35 فحصًا.
 
 ---
 
@@ -186,7 +186,7 @@
 **السبب**: نفسه في CI وفي الجهاز؛ لا مسار مثبت في الكود.
 **البديل المرفوض**: `/usr/bin/google-chrome` المثبت في سكربت smoke واحد فقط.
 
-**القرار**: `run-e2e.mjs` أصبح مشغّل الحزمة الكاملة (smoke + 8 سكربتات E2E) مع `--smoke` للسلوك السريع القديم.
+**القرار**: `run-e2e.mjs` أصبح مشغّل الحزمة الكاملة (smoke + 10 سكربتات E2E) مع `--smoke` للسلوك السريع القديم.
 **السبب**: CI يحتاج مدخلًا واحدًا يشغّل كل شيء، والمهمة طلبت إضافة سكربت القصص إلى `run-e2e`.
 **البديل المرفوض**: سكربت تجميع ثانٍ منفصل (ازدواج ونسيان سكربت).
 

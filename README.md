@@ -96,11 +96,14 @@ node tests/e2e/offline.mjs
 node tests/e2e/children.mjs
 node tests/e2e/a11y.mjs
 node tests/e2e/parent-gate.mjs
-node tests/e2e/run-e2e.mjs
+node tests/e2e/stories.mjs
+node tests/e2e/certificate.mjs
+node tests/e2e/tap-words.mjs
+node tests/e2e/run-e2e.mjs        # الحزمة الكاملة (10 سكربتات + smoke)
 
 # قياسات ولقطات (اختياري)
 node scripts/lighthouse.mjs    # Lighthouse Mobile + تحديث docs/quality-report.md
-node scripts/screenshots.mjs   # 70 لقطة + 70 تدقيق تخطيط
+node scripts/screenshots.mjs   # 100 لقطة + 70 تدقيق تخطيط
 ```
 
 > هذه الأوامر تعمل على Linux مع Chromium في `/usr/bin/chromium`. التفاصيل الكاملة والنتائج في [`docs/quality-report.md`](./docs/quality-report.md).
@@ -122,8 +125,8 @@ node scripts/screenshots.mjs   # 70 لقطة + 70 تدقيق تخطيط
 - **Offline-first** architecture
 
 ### Testing
-- **Vitest** (unit + integration — 12 ملفًا / 30 اختبارًا)
-- **Playwright-core + Chromium** (E2E — 7 سكربتات / 106 فحصًا + smoke)
+- **Vitest** (unit + integration — 16 ملفًا / 52 اختبارًا)
+- **Playwright-core + Chromium** (E2E — 10 سكربتات / 170 فحصًا + smoke)
 - **axe-core** (إتاحة — 10 حالات على AR/EN)
 - **Lighthouse** (أداء — Mobile بـ 4× CPU throttling)
 
@@ -180,15 +183,15 @@ bobby-smart-kids/
 - ✅ **LCP**: 0.75s (< 2.5s)
 
 ### Bundle Size
-- ✅ **Initial JS**: 159.7 KB gzip (< 200 KB — `index` 91.7 + `vendor` 68.0)
+- ✅ **Initial JS**: 161.9 KB gzip (< 200 KB — `index` 93.9 + `vendor` 68.0)
 
 ### Tests
-- ✅ **Unit + Integration**: 30/30 passed (12 ملفات)
-- ✅ **E2E**: 106/106 checks passed (7 سكربتات) + smoke
-- ✅ **Accessibility**: 21/21 checks passed (10 حالات axe-core + 10 أهداف لمس + console)
+- ✅ **Unit + Integration**: 52/52 passed (16 ملفات)
+- ✅ **E2E**: 170/170 checks passed (10 سكربتات) + smoke
+- ✅ **Accessibility**: 35/35 checks passed (17 حالة axe-core + 10 أهداف لمس + console)
 - ✅ **Offline**: 9/9 checks passed
 - ✅ **Contrast**: 19/19 required pairs (WCAG AA/AAA)
-- ✅ **Screenshots**: 70 لقطة / 70 تدقيق تخطيط (5 مقاسات × لغتان × 7 شاشات)
+- ✅ **Screenshots**: 100 لقطة / 70 تدقيق تخطيط (5 مقاسات × لغتان × 7 شاشات)
 
 *التقرير الكامل في [`docs/quality-report.md`](./docs/quality-report.md) · سجل القرارات في [`docs/decisions-log.md`](./docs/decisions-log.md) · القيود المعروفة في [`docs/known-issues.md`](./docs/known-issues.md) · التقرير النهائي في [`docs/FINAL-REPORT.md`](./docs/FINAL-REPORT.md)*
 

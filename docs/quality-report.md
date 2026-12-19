@@ -40,9 +40,9 @@
 
 | Chunk | الحجم المضغوط |
 |---|---|
-| `assets/index-*.js` | 91.7 KB |
+| `assets/index-*.js` | 93.9 KB |
 | `assets/vendor-*.js` (React/ReactDOM/Scheduler/Zustand) | 68.0 KB |
-| **الإجمالي الابتدائي** | **159.7 KB gzip** (السقف 200 KB) |
+| **الإجمالي الابتدائي** | **161.9 KB gzip** (السقف 200 KB) |
 
 - المسار الحرج يشمل أيضًا ملفّي خط Cairo 700 (عربي + لاتيني) مُحمَّلين مسبقًا عبر `<link rel="preload" as="font" crossorigin>` مُحقونين وقت البناء في `vite.config.ts` (`fontPreloadPlugin`).
 - الشاشات الثقيلة مفصولة: `ParentDashboardView` 51.54 KB gzip، `books-4-6/7-9/10-12` ≈ 20–22 KB gzip لكل فئة، `BookReader` 7.81 KB gzip — تُطلب عند الحاجة فقط.
@@ -50,7 +50,7 @@
 
 ## 3. الاختبارات الآلية
 
-الأمر: `npm test` (Vitest 3.2.7) — **12 ملف اختبار / 30 اختبار ناجح**.
+الأمر: `npm test` (Vitest 3.2.7) — **16 ملف اختبار / 52 اختبار ناجح**.
 
 | المجموعة | الملفات | الاختبارات |
 |---|---|---|
@@ -63,7 +63,7 @@
 
 ### E2E (Playwright-core + Chromium حقيقي)
 
-الأمر: `npm run build` ثم كل سكربت من `tests/e2e/` على preview محلي. **7 سكربتات = 106 فحص مسمّى PASS + سكربت smoke واحد `ok: true`**، بصفر أخطاء console.
+الأمر: `npm run build` ثم كل سكربت من `tests/e2e/` على preview محلي. **10 سكربتات = 170 فحص مسمّى PASS + سكربت smoke واحد `ok: true`**، بصفر أخطاء console.
 
 | السكربت | الفحوص | ما يغطيه |
 |---|---|---|
@@ -72,15 +72,18 @@
 | `completion.mjs` | 15 | dialog/aria-modal/تركيز/focus trap/Esc، live "كسبت ١٥ نجمة"، count-up، FLIP النجمة، تنظيف confetti، مسار إعادة القراءة بلا نجوم |
 | `offline.mjs` | 9 | Service Worker نشط، تحكم الصفحة، إقلاع offline، تحميل reader chunk offline، تقليب الصفحات offline، شاشة النهاية offline، حفظ النجوم offline وبعد reload |
 | `children.mjs` | 8 | عزل بيانات الطفلين: +15 لكل طفل، كتب منفصلة، نجوم لا تختلط عند التبديل |
-| `a11y.mjs` | 21 | 10 فحوص axe-core (0 serious/critical) + 10 فحوص أهداف لمس (<44px = 0) على شاشات AR/EN + consoleErrors |
+| `a11y.mjs` | 35 | 17 فحص axe-core (0 serious/critical) + 17 فحص أهداف لمس (<44px = 0) على 17 حالة AR/EN (منها القصص والاختبار ووضع ليلي) + consoleErrors |
+| `stories.mjs` | 24 | رف القصص، عدد الصفحات من البيانات، صفحة الدرس، شارة التقدّم والاستكمال، Toast الاستكمال، النطق stub، نقاط مرة واحدة، اختبار القصة (خروج بلا محاولة، سؤال تطبيق، 100%، ظهور النتيجة في لوحة الأهل)، EN، واستعادة الموضع |
+| `certificate.mjs` | 11 | زر الطباعة معطّل قبل أي إنجاز، الشهادة تحتوي الاسم، PDF A4 حقيقي صفحة واحدة AR/EN، والاسم داخل نص PDF عبر pdftotext |
+| `tap-words.mjs` | 15 | الضغط على كلمة ينطقها بلغتها بعد إلغاء السابق، 5 ضغطات سريعة يبقى آخرها، القاموس طويل النقر، وضع الكلمات (roving tabindex، الأسهم، Enter)، وaxe |
 | `parent-gate.mjs` | 21 | بوابة الرياضيات AR (أرقام عربية-هندية)، إجابة خاطئة = خطأ + سؤال جديد + بقاء القفل، إلغاء/إعادة فتح، حلّ بأرقام عربية-هندية، مخطط SVG، منع حذف آخر طفل، إضافة/تعديل/حذف طفل بتأكيد + بوابة، تصدير JSON يشمل الأطفال، استيراد JSON تالف برسالة واضحة دون فقد بيانات، البوابة الإنجليزية |
-| `run-e2e.mjs` | smoke | `{"ok":true}`: تحميل الرئيسية، offline reload، جدول 768/LTR؛ `externalRequests: []` و`consoleErrors: []` |
+| `run-e2e.mjs` | smoke | `{"ok":true}`: تحميل الرئيسية، deep link `/#games` على تحميل بارد، offline reload، جدول 768/LTR؛ `externalRequests: []` و`consoleErrors: []` |
 
-### شاشات axe-core المفحوصة (10 حالات)
+### شاشات axe-core المفحوصة (17 حالة)
 
-`welcome-ar` · `library-ar` · `library-en` · `favorites-ar` · `achievements-ar` · `reader-ar` · `reader-settings-ar` · `parent-gate-ar` · `parent-dashboard-ar` · `styleguide-ar`
+`welcome-ar` · `library-ar` · `library-en` · `favorites-ar` · `achievements-ar` · `reader-ar` · `reader-settings-ar` · `parent-gate-ar` · `parent-dashboard-ar` · `stories-ar` · `story-lesson-ar` · `story-quiz-ar` · `stories-night-ar` · `story-lesson-night-ar` · `story-lesson-en` · `stories-en` · `styleguide-ar`
 
-النتيجة: **صفر مخالفات serious/critical** في العشر حالات، و**صفر أهداف لمس أصغر من 44px** في نفس الحالات (الفحص يقيس `getBoundingClientRect` لكل عنصر تفاعلي مرئي). axe يُحقن عبر `page.evaluate(axeSource)` لا عبر `addScriptTag` كي يظل متوافقًا مع CSP `script-src 'self'`.
+النتيجة: **صفر مخالفات serious/critical** في الـ17 حالة، و**صفر أهداف لمس أصغر من 44px** في نفس الحالات (الفحص يقيس `getBoundingClientRect` لكل عنصر تفاعلي مرئي). axe يُحقن عبر `page.evaluate(axeSource)` لا عبر `addScriptTag` كي يظل متوافقًا مع CSP `script-src 'self'`.
 
 ## 4. التباين (check:contrast)
 
@@ -92,20 +95,20 @@
 
 ## 5. تدقيق اللقطات والتخطيط (9د)
 
-الأمر: `node scripts/screenshots.mjs` — يمسح ملفات PNG القديمة ثم يولّد **70 لقطة** في `docs/screenshots/` (≈13 MB):
+الأمر: `node scripts/screenshots.mjs` — يمسح ملفات PNG القديمة ثم يولّد **100 لقطة** في `docs/screenshots/` (7.9 MB بعد ضغط PNG إلى 256 لونًا):
 
 - 5 مقاسات: 360×640، 390×844، 768×1024، 1280×800، 1920×1080
 - لغتان: AR، EN
-- 7 حالات: library، favorites، achievements، reader، completion، library-night، reader-night
+- 10 حالات: library، favorites، achievements، stories، story-lesson، reader، completion، library-night، story-night، reader-night
 - التسمية: `<viewport>-<lang>-<screen>[-night].png`
 
-**تدقيق تخطيط لكل حالة: 70/70 PASS**، وكل فحص يجب أن يكون صفرًا:
+**تدقيق تخطيط لكل حالة: 100/100 PASS**، وكل فحص يجب أن يكون صفرًا:
 
 | الفحص | النتيجة |
 |---|---|
 | تمرير أفقي على مستوى المستند (`scrollWidth - clientWidth`) | 0 |
-| ظهور BottomNav تحت 1024px واختفاؤه عند 1024px+ (وخلال القارئ) | مطابق في 70/70 |
-| ظهور تنقّل TopBar من 1024px+ | مطابق في 70/70 |
+| ظهور BottomNav تحت 1024px واختفاؤه عند 1024px+ (وخلال القارئ) | مطابق في 100/100 |
+| ظهور تنقّل TopBar من 1024px+ | مطابق في 100/100 |
 | تقاطع TopBar مع BottomNav | 0 |
 | بقاء محتوى `main` تحت BottomNav عند التمرير للنهاية | 0 |
 | خروج فوتر القارئ الثابت عن الشاشة | 0 |
@@ -139,7 +142,7 @@ node tests/e2e/run-e2e.mjs
 
 # قياسات ولقطات
 node scripts/lighthouse.mjs    # يحدّث بلوك Lighthouse أعلاه + docs/lighthouse-report.json
-node scripts/screenshots.mjs   # يعيد توليد 70 لقطة + التدقيق
+node scripts/screenshots.mjs   # يعيد توليد 100 لقطة + التدقيق
 ```
 
 لأي سكربت E2E: أوقف أي `vite preview` قديم أولًا (`pkill -f "[v]ite preview"`)، فكل سكربت يفتح preview على منفذه ثم يغلقه.
