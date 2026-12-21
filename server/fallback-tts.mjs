@@ -9,7 +9,7 @@
  */
 
 export const FALLBACK_VOICES = {
-  ar: 'ar-EG-SalmaNeural',
+  ar: 'ar-SA-HamedNeural',
   en: 'en-US-AriaNeural',
 };
 
