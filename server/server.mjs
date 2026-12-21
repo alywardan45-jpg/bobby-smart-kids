@@ -113,7 +113,12 @@ export function resolveConfig(config = {}, env = process.env) {
       pick(config, 'apiBaseUrl', 'ELEVENLABS_API_BASE_URL', env) || DEFAULTS.apiBaseUrl
     ).replace(/\/+$/, ''),
     distDir: config.distDir || DEFAULTS.distDir,
-    cacheDir: config.cacheDir || DEFAULTS.cacheDir,
+    // Vercel's filesystem is read-only except /tmp; disk cache is best-effort
+    // there and the in-memory cache still works within a warm instance.
+    cacheDir:
+      config.cacheDir ||
+      env.CACHE_DIR ||
+      (env.VERCEL ? '/tmp/bobby-voice-cache' : DEFAULTS.cacheDir),
     allowedOrigins,
     rateLimitMax: toPositiveInt(
       pick(config, 'rateLimitMax', 'RATE_LIMIT_MAX', env),
@@ -606,13 +611,20 @@ async function serveStatic(req, res, cfg, pathname) {
 
 // ------------------------------------------------------------------ server ---
 
-export function createServer(config = {}) {
+/**
+ * Build the (req, res) request handler shared by the standalone Node server
+ * and serverless hosts (Vercel: api/[...path].mjs). Pass
+ * { serveStaticFiles: false } on hosts that serve dist/ themselves.
+ */
+export function createHandler(config = {}) {
   const cfg = resolveConfig(config, config.env ?? process.env);
   const memoryCache = new Map();
   const rateBuckets = new Map();
+  const serveStaticFiles = config.serveStaticFiles !== false;
 
   function rateLimited(req) {
-    const ip = req.socket.remoteAddress ?? 'unknown';
+    const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+    const ip = forwarded || req.socket?.remoteAddress || 'unknown';
     const now = Date.now();
     let bucket = rateBuckets.get(ip);
     if (!bucket || now >= bucket.resetAt) {
@@ -630,7 +642,7 @@ export function createServer(config = {}) {
       : 0;
   }
 
-  const server = http.createServer(async (req, res) => {
+  const handler = async (req, res) => {
     try {
       applyCors(req, res, cfg);
       if (req.method === 'OPTIONS') {
@@ -673,6 +685,7 @@ export function createServer(config = {}) {
         return sendError(res, 404, 'not_found');
       }
 
+      if (!serveStaticFiles) return sendError(res, 404, 'not_found');
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return sendError(res, 405, 'method_not_allowed');
       }
@@ -682,9 +695,16 @@ export function createServer(config = {}) {
       if (!res.headersSent) return sendError(res, 500, 'internal_error');
       return res.end();
     }
-  });
+  };
 
-  server.bobbyConfig = cfg;
+  handler.bobbyConfig = cfg;
+  return handler;
+}
+
+export function createServer(config = {}) {
+  const handler = createHandler(config);
+  const server = http.createServer(handler);
+  server.bobbyConfig = handler.bobbyConfig;
   return server;
 }
 
