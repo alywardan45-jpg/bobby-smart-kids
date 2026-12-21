@@ -10,9 +10,8 @@
 - **CSP**: سياسة أمان محتوى صارمة في `index.html`: `default-src 'self'` و`script-src 'self'` (لذلك تُحقن axe-core عبر `page.evaluate` في الاختبارات) و`connect-src` مقصور على `'self'` و`127.0.0.1:4001`/`localhost:4001` و`wss://generativelanguage.googleapis.com`.
 
 ## سلامة الأطفال
-- فلتر محلي من 3 طبقات (`src/integrations/gemini-live/safety.ts`) يفحص الإدخال والإخراج مع تطبيع العربية ورسائل مساعدة هادئة ورقم نجدة قابل للتعديل (`helplineNumber`، الافتراضي 16000). هذا الفلتر طبقة مساعدة ولا يضمن حماية كاملة بمفرده.
+- فلتر محلي من 3 طبقات (`src/integrations/elevenlabs/safety.ts`) يفحص الإدخال والإخراج مع تطبيع العربية ورسائل مساعدة هادئة ورقم نجدة قابل للتعديل (`helplineNumber`، الافتراضي 16000). هذا الفلتر طبقة مساعدة ولا يضمن حماية كاملة بمفرده.
 
-## مفتاح Gemini API
-- في وضع **Backend Ephemeral Token**، يبقى `GEMINI_API_KEY` داخل `token-broker/server.mjs` فقط ولا يصل للمتصفح.
+## مفتاح ElevenLabs API
+- يبقى `ELEVENLABS_API_KEY` داخل `server/.env` على الخادم فقط ولا يصل للمتصفح أبدًا؛ الواجهة تتصل بخادمنا (`/api/tts`، `/api/assistant/*`) فقط.
 - في وضع **BYOK** اليدوي، يُحفظ المفتاح في الذاكرة فقط ويُمسح عند إنهاء الجلسة أو `pagehide`، لكن يمكن استخراجه من DevTools أثناء الاتصال المباشر.
-- لاستضافة ثابتة (GitHub Pages) يمكن حقن `VITE_GEMINI_API_KEY` وقت البناء عبر سر الـ workflow (`src/config/gemini.ts`)؛ يُقرأ في المتصفح ولا يُعد سرًا ضد مالك الجهاز.

@@ -22,7 +22,7 @@ export async function deleteChildCompletely(childId: string): Promise<void> {
       db.learningSessions,
       db.conversations,
       db.messages,
-      db.geminiTranscripts,
+      db.voiceTranscripts,
     ],
     async () => {
       const conversationIds = (
@@ -37,7 +37,7 @@ export async function deleteChildCompletely(childId: string): Promise<void> {
       await db.quizAttempts.where('childId').equals(childId).delete();
       await db.gameResults.where('childId').equals(childId).delete();
       await db.learningSessions.where('childId').equals(childId).delete();
-      await db.geminiTranscripts.where('childId').equals(childId).delete();
+      await db.voiceTranscripts.where('childId').equals(childId).delete();
       await db.children.delete(childId);
     },
   );

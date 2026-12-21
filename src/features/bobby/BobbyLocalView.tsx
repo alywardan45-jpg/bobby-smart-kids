@@ -80,7 +80,7 @@ export default function BobbyLocalView() {
           onClick={() => setRoute('voice')}
           className="rounded-xl bg-pink-50 px-3 py-1.5 text-xs font-bold text-pink-600"
         >
-          🎙️ {ar ? 'المساعد الصوتي (Gemini)' : 'Voice (Gemini)'}
+          🎙️ {ar ? 'المساعد الصوتي' : 'Voice Assistant'}
         </button>
       </div>
 

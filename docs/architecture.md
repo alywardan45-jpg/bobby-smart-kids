@@ -13,15 +13,15 @@ flowchart TB
     Views["12 عرض/مسار<br/>lazy chunks عبر React.lazy"]
     Store["Zustand store<br/>route/lang/theme/reader/speechPrefs"]
     Engines["Engines<br/>rewards.ts · learning.ts · screen-time.ts · teasers.ts"]
-    DB[("IndexedDB — Dexie v3<br/>BobbySmartKidsDB<br/>15 جدولًا + meta")]
+    DB[("IndexedDB — Dexie v5<br/>BobbySmartKidsDB<br/>15 جدولًا + meta")]
     SW["Service Worker + Cache API<br/>public/sw.js (precache كامل)"]
     LS["localStorage<br/>bobby.autoRead · bobby.speechPrefs<br/>bobby.appTheme · mute"]
     Backup["src/storage/backup.ts<br/>JSON / ZIP (zod + JSZip)"]
-    TTS["Web Speech API<br/>أصوات النظام المحلية فقط"]
+    TTS["ElevenLabs TTS/STT<br/>عبر خادم server/ فقط"]
   end
 
   subgraph External["حد خارجي وحيد — تشغيل صريح من المستخدم"]
-    Gemini["Gemini Live<br/>wss://generativelanguage.googleapis.com"]
+    VoiceServer["Bobby Voice Server<br/>server/ + ElevenLabs API"]
     Broker["Token broker اختياري<br/>127.0.0.1:4001 (اختباري)"]
   end
 
@@ -36,15 +36,15 @@ flowchart TB
   Backup --> DB
   UI -. "طلب أصول" .-> SW
   SW -. "cache-first للـ assets" .-> UI
-  Views -. "ميكروفون + WebSocket (فقط GeminiVoiceView)" .-> Gemini
+  Views -. "ميكروفون + HTTPS إلى خادمنا (مساعد صوتي + قراءة)" .-> VoiceServer
   Views -. "token مؤقت (اختياري)" .-> Broker
 ```
 
 **مبادئ ثابتة:**
 
 - **Local-first**: كل البيانات الوظيفية (ملفات الأطفال، التقدم، الإنجازات، المحتوى المخصص، النسخ) في IndexedDB. لا يوجد backend.
-- **شبكة اختيارية**: الاتصال الوحيد بالإنترنت هو `src/integrations/gemini-live/*` عند فتح المساعد الصوتي صراحةً مع موافقة ولي الأمر ومفتاح/وسيط؛ كل ما عداه يعمل offline.
-- **حدود أمنية**: `index.html` يفرض CSP (`default-src 'self'`، `script-src 'self'`، `connect-src` يشمل Gemini WS ووسيط محلي فقط). لا CDN ولا خطوط خارجية — خطوط Cairo وكل الأصول محلية.
+- **شبكة اختيارية**: الاتصال الوحيد بالإنترنت هو صوت ElevenLabs عبر خادمنا `server/` (`src/integrations/elevenlabs/*`) عند قراءة قصة أو فتح المساعد الصوتي بموافقة ولي الأمر؛ المفتاح على الخادم فقط، وكل ما عداه يعمل offline. راجع `docs/ELEVENLABS_VOICE.md`.
+- **حدود أمنية**: `index.html` يفرض CSP (`default-src 'self'`، `script-src 'self'`، `connect-src` يشمل نفس الأصل + HTTPS لخادم الصوت المنشور + localhost:8787 للتطوير). لا CDN ولا خطوط خارجية — خطوط Cairo وكل الأصول محلية.
 - **حدود تصميم**: hex فقط في `src/styles/tokens.css`؛ المكوّنات تستهلك متغيرات CSS منطقية (`margin-inline`, `padding-block`, ...) لتعمل RTL/LTR.
 
 ---
@@ -62,7 +62,7 @@ flowchart LR
   Shell --> Quizzes["quizzes"]
   Shell --> Games["games"]
   Shell --> Bobby["bobby (محلي)"]
-  Shell --> Voice["voice (Gemini Live)"]
+  Shell --> Voice["voice (ElevenLabs)"]
   Shell --> Parent["parent (لوحة الأهل)"]
   Shell --> Content["content (مدير المحتوى)"]
   Shell --> Style["styleguide"]
@@ -80,7 +80,7 @@ flowchart LR
 | `achievements` | `features/achievements/AchievementsView` | يقرأ النجوم والكتب المكتملة والشارات |
 | `stories` / `quizzes` / `games` | `features/stories`, `quizzes`, `games` | محتوى تفاعلي محلي |
 | `bobby` | `features/bobby/BobbyLocalView` | مساعد محلي بلا شبكة (ردود بحث/حساب) |
-| `voice` | `features/gemini-voice/GeminiVoiceView` + `integrations/gemini-live` | الشبكة الوحيدة؛ يظهر "غير متاح (أوفلاين)" بلا إنترنت |
+| `voice` | `features/voice-assistant/VoiceAssistantView` + `integrations/elevenlabs` | مساعد صوتي ElevenLabs عبر خادمنا؛ يظهر حالة الخدمة بوضوح بلا إنترنت/إعداد |
 | `parent` | `features/parent/ParentDashboardView` | خلف بوابة `MathChallenge` دائمًا (`unlocked=false` عند كل دخول) |
 | `content` | `features/content-manager/ContentManagerView` | إدارة المحتوى المحلي (كتب/قصص مخصصة) |
 | `styleguide` | `features/styleguide/StyleguideView` | مرجع المكونات والـ tokens، يُفحص في a11y |
@@ -100,14 +100,14 @@ sequenceDiagram
   participant Rew as engines/rewards.ts
   participant Learn as engines/learning.ts
   participant DB as IndexedDB (Dexie)
-  participant TTS as speechSynthesis
+  participant TTS as ElevenLabs via server/
 
   Child->>UI: اختيار كتاب من المكتبة
   UI->>Store: openStory / readerOpen=true
   UI->>DB: قراءة readingProgress(childId, bookId)
   UI-->>Child: عرض الصفحة (RTL/LTR حسب اللغة)
   Child->>UI: 🔊 "اقرأ لي"
-  UI->>TTS: SpeechSynthesisUtterance(lang=ar/en, rate)
+  UI->>TTS: POST /api/tts {text, lang} (جملة جملة + cache)
   TTS-->>UI: onboundary (تظليل الكلمة) أو fallback جملة بعد 900ms
   Child->>UI: تقليب الصفحة (swipe / ← →)
   UI->>DB: saveProgress(pageIndex, favorite, completed)
@@ -160,12 +160,12 @@ sequenceDiagram
 
 ---
 
-## 4. نموذج البيانات (IndexedDB — Dexie v3)
+## 4. نموذج البيانات (IndexedDB — Dexie v5)
 
 `BobbyDatabase` في `src/database/db.ts`: اسم القاعدة `BobbySmartKidsDB`، إصدارها 3.
 
 - **v1**: 13 جدولًا أساسيًا.
-- **v2**: يضيف `learningSessions` و`geminiTranscripts`، وفي `upgrade` يطبّع حقول `parentSettings` القديمة (`pinHash` غير PBKDF2 يُفرَّغ، `functionCallingEnabled`، `helplineNumber`).
+- **v2**: يضيف `learningSessions` وجدول نصوص المساعد (أصبح `voiceTranscripts` في v4/v5)، وفي `upgrade` يطبّع حقول `parentSettings` القديمة (`pinHash` غير PBKDF2 يُفرَّغ، `helplineNumber`).
 - **v3**: يضيف `meta` (مفتاح/قيمة: `seedVersion`).
 
 المحتوى القابل للتحديث لا يحتاج ترقية schema: `stories` و`quizzes` تحملان `contentVersion`، و`syncRemoteStories`/`syncRemoteQuizzes` تعملان upsert بالمعرّف عند وصول إصدار أحدث فقط، ولا تمسّان `readingProgress` أو `quizAttempts` أو حالة الأرشفة.
@@ -178,7 +178,7 @@ erDiagram
   CHILDREN ||--o{ ACHIEVEMENTS : childId
   CHILDREN ||--o{ CONVERSATIONS : childId
   CHILDREN ||--o{ LEARNING_SESSIONS : childId
-  CHILDREN ||--o{ GEMINI_TRANSCRIPTS : childId
+  CHILDREN ||--o{ VOICE_TRANSCRIPTS : childId
   CONVERSATIONS ||--o{ MESSAGES : conversationId
   STORIES ||--o{ QUIZZES : storyId
   QUIZZES ||--o{ QUIZ_ATTEMPTS : quizId
@@ -196,9 +196,8 @@ erDiagram
   PARENT_SETTINGS {
     string id PK
     int dailyScreenTimeMinutes
-    boolean geminiConsent
-    string geminiModel
-    string helplineNumber
+    boolean voiceConsentGiven
+        string helplineNumber
     string pinHash "قديم — لا تستخدمه الواجهة"
   }
   BOOKS {
@@ -262,7 +261,7 @@ erDiagram
     string date
     int minutes
   }
-  GEMINI_TRANSCRIPTS {
+  VOICE_TRANSCRIPTS {
     string id PK
     string childId FK
   }
@@ -283,7 +282,7 @@ erDiagram
   }
 ```
 
-**حالة الواجهة (Zustand)** في `src/store/useAppStore.ts`: `route`, `lang`, `appTheme`, `showWelcome`, `readerMode`, `fontScale`, `soundMuted`, `autoRead`, `speechPrefs` (لكل لغة: `voiceURI`, `rate`), `readerOpen`, `activeChild`, `parentSettings`, `geminiApiKey` (ذاكرة فقط), `tokenBrokerUrl`, `selectedStoryId`, `selectedQuizId`.
+**حالة الواجهة (Zustand)** في `src/store/useAppStore.ts`: `route`, `lang`, `appTheme`, `showWelcome`, `readerMode`, `fontScale`, `soundMuted`, `autoRead`, `speechPrefs` (لكل لغة: `rate` فقط — صوت ElevenLabs واحد للغتين), `readerOpen`, `activeChild`, `parentSettings`, `selectedStoryId`, `selectedQuizId`.
 
 **localStorage** (تفضيلات جهاز فقط، لا بيانات طفل): `bobby.appTheme`, `bobby.autoRead`, `bobby.speechPrefs`, `bobby-sound-muted` (داخل `utils/sound.ts`).
 
@@ -313,11 +312,11 @@ flowchart LR
 
 | الوحدة | الاتجاه | الضوابط |
 |---|---|---|
-| `src/integrations/gemini-live/client.ts` | WS نحو `generativelanguage.googleapis.com` (أو وسيط token محلي) | موافقة ولي الأمر (`geminiConsent`) + مفتاح BYOK في الذاكرة فقط أو مفتاح مبني وقت النشر عبر `VITE_GEMINI_API_KEY` لاستضافة ثابتة؛ CSP يسمح فقط بنطاق Gemini والوسيط المحلي |
-| `src/integrations/gemini-live/safety.ts` | محلي | فلتر 3 طبقات للإدخال/الإخراج مع تطبيع عربي ورقم نجدة قابل للتعديل؛ طبقة مساعدة لا ضمان كامل |
+| `src/integrations/elevenlabs/client.ts` | HTTPS إلى خادمنا `server/` فقط (`/api/tts`, `/api/assistant/*`) | موافقة ولي الأمر للمساعد؛ مفتاح ElevenLabs في `server/.env` على الخادم فقط ولا يصل للمتصفح |
+| `src/integrations/elevenlabs/safety.ts` | محلي | فلتر 3 طبقات للإدخال/الإخراج مع تطبيع عربي ورقم نجدة قابل للتعديل؛ طبقة مساعدة لا ضمان كامل |
 | `src/storage/file-storage.ts` | محلي | رفض `image/svg+xml` والتحقق من Magic Bytes وحدود الحجم (3MB صور / 5MB صوت) |
 | `src/storage/backup.ts` | محلي | تصدير/استيراد JSON (وZIP مع media) مع تحقق Zod وتنفيذ داخل transaction ومنع تصدير مفاتيح API |
-| CSP في `index.html` | المتصفح | `default-src 'self'`; `script-src 'self'`; `style-src 'self' 'unsafe-inline'`; `img-src 'self' data: blob:`; `media-src 'self' blob:`; `connect-src 'self' http://127.0.0.1:4001 http://localhost:4001 wss://generativelanguage.googleapis.com`; `object-src 'none'`; `base-uri 'self'` |
+| CSP في `index.html` | المتصفح | `default-src 'self'`; `script-src 'self'`; `style-src 'self' 'unsafe-inline'`; `img-src 'self' data: blob:`; `media-src 'self' blob:`; `connect-src 'self' https: http://127.0.0.1:8787 http://localhost:8787` (https لخادم الصوت المنشور عند فصل الواجهة عنه); `object-src 'none'`; `base-uri 'self'` |
 
 **بوابة الأهل ليست حدًا تشفيريًا**؛ هي حاجز استخدام للأطفال (سؤال حسابي متجدد). من يملك الجهاز والـ DevTools يستطيع تجاوز أي بوابة محلية — موثّق كذلك في الواجهة نفسها وفي `docs/SECURITY.md`.
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hashPin, isValidPinFormat, verifyPin } from '../../src/security/pin';
-import { checkChildSafetyText } from '../../src/integrations/gemini-live/safety';
+import { checkChildSafetyText } from '../../src/integrations/elevenlabs/safety';
 import { detectMagicMime } from '../../src/storage/file-storage';
 
 describe('Parent PIN PBKDF2 Security', () => {

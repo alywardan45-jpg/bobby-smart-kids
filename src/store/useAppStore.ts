@@ -1,8 +1,6 @@
-import { BUILTIN_GEMINI_API_KEY } from '../config/gemini';
 import { create } from 'zustand';
 import { db } from '../database/db';
 import { ensureSeeded } from '../database/seed';
-import { DEFAULT_TOKEN_BROKER_URL } from '../integrations/gemini-live/client';
 import { requestPersistentStorage } from '../storage/file-storage';
 import { getSoundMuted, setSoundMuted as persistSoundMuted } from '../utils/sound';
 import type { AgeGroup, ChildProfile, Lang, ParentSettings } from '../types/models';
@@ -12,7 +10,6 @@ export type ReaderMode = 'light' | 'warm' | 'night';
 export type SpeechRate = 0.7 | 1 | 1.3;
 
 export interface SpeechPref {
-  voiceURI: string | null;
   rate: SpeechRate;
 }
 
@@ -36,8 +33,8 @@ const getWordMode = (): boolean => {
 
 const SPEECH_PREFS_KEY = 'bobby.speechPrefs';
 const DEFAULT_SPEECH_PREFS: Record<Lang, SpeechPref> = {
-  ar: { voiceURI: null, rate: 1 },
-  en: { voiceURI: null, rate: 1 },
+  ar: { rate: 1 },
+  en: { rate: 1 },
 };
 
 const getSpeechPrefs = (): Record<Lang, SpeechPref> => {
@@ -45,9 +42,10 @@ const getSpeechPrefs = (): Record<Lang, SpeechPref> => {
     const raw = localStorage.getItem(SPEECH_PREFS_KEY);
     if (!raw) return DEFAULT_SPEECH_PREFS;
     const parsed = JSON.parse(raw) as Partial<Record<Lang, Partial<SpeechPref>>>;
+    const rate = (v: unknown): SpeechRate => (v === 0.7 || v === 1.3 ? v : 1);
     return {
-      ar: { ...DEFAULT_SPEECH_PREFS.ar, ...parsed.ar },
-      en: { ...DEFAULT_SPEECH_PREFS.en, ...parsed.en },
+      ar: { rate: rate(parsed.ar?.rate) },
+      en: { rate: rate(parsed.en?.rate) },
     };
   } catch {
     return DEFAULT_SPEECH_PREFS;
@@ -104,8 +102,6 @@ interface AppState {
   readerOpen: boolean;
   activeChild: ChildProfile | null;
   parentSettings: ParentSettings | null;
-  geminiApiKey: string; // Optional manual BYOK fallback, memory-only
-  tokenBrokerUrl: string;
   selectedStoryId: string | null;
   selectedQuizId: string | null;
 
@@ -120,12 +116,9 @@ interface AppState {
   setAutoRead: (enabled: boolean) => void;
   setWordMode: (enabled: boolean) => void;
   setSpeechRate: (lang: Lang, rate: SpeechRate) => void;
-  setSpeechVoice: (lang: Lang, voiceURI: string | null) => void;
   setReaderOpen: (open: boolean) => void;
   setActiveChild: (child: ChildProfile) => void;
   refreshChild: () => Promise<void>;
-  setGeminiApiKey: (key: string) => void;
-  setTokenBrokerUrl: (url: string) => void;
   openStory: (storyId: string) => void;
   openQuiz: (quizId: string) => void;
 }
@@ -152,8 +145,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   readerOpen: false,
   activeChild: null,
   parentSettings: null,
-  geminiApiKey: BUILTIN_GEMINI_API_KEY, // build-time key for static hosting; parent can override in-memory from the PIN-gated dashboard
-  tokenBrokerUrl: DEFAULT_TOKEN_BROKER_URL,
   selectedStoryId: null,
   selectedQuizId: null,
 
@@ -267,12 +258,6 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ speechPrefs });
   },
 
-  setSpeechVoice: (lang, voiceURI) => {
-    const speechPrefs = { ...get().speechPrefs, [lang]: { ...get().speechPrefs[lang], voiceURI } };
-    persistSpeechPrefs(speechPrefs);
-    set({ speechPrefs });
-  },
-
   setReaderOpen: (readerOpen) => set({ readerOpen }),
 
   setActiveChild: (child) => {
@@ -286,9 +271,6 @@ export const useAppStore = create<AppState>((set, get) => ({
     const updated = await db.children.get(current.id);
     if (updated) set({ activeChild: updated });
   },
-
-  setGeminiApiKey: (geminiApiKey) => set({ geminiApiKey }),
-  setTokenBrokerUrl: (tokenBrokerUrl) => set({ tokenBrokerUrl }),
 
   openStory: (storyId) => set({ selectedStoryId: storyId, route: 'stories' }),
   openQuiz: (quizId) => set({ selectedQuizId: quizId, route: 'quizzes' }),

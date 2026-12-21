@@ -6,6 +6,8 @@ import { useAppStore } from '../../store/useAppStore';
 import type { Book, ReadingProgress } from '../../types/models';
 import { localizeDigits } from '../../utils/digits';
 import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
+import { Narrator, type NarratorState } from '../../utils/narrator';
+import { speakLine, voiceErrorMessage } from '../../integrations/elevenlabs/client';
 import { ReaderSettingsSheet } from './components/ReaderSettingsSheet';
 
 const FOCUSABLE_SELECTOR =
@@ -41,12 +43,11 @@ export default function BookReader({
     setAutoRead,
     setWordMode,
     setSpeechRate,
-    setSpeechVoice,
+    setLang,
     refreshChild,
   } = useAppStore();
 
   const ar = lang === 'ar';
-  const speechAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
   const pages = ar ? book.contentAr : book.contentEn;
   const totalPages = Math.max(1, pages.length);
 
@@ -57,7 +58,9 @@ export default function BookReader({
   const [favorite, setFavorite] = useState(initialProgress?.favorite ?? false);
   const [completed, setCompleted] = useState(initialProgress?.completed ?? false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [narrState, setNarrState] = useState<NarratorState>('idle');
+  const [voiceError, setVoiceError] = useState('');
+  const isSpeaking = narrState === 'playing' || narrState === 'loading';
   const [activeWordIndex, setActiveWordIndex] = useState<number | null>(null);
   const [showCompletionOverlay, setShowCompletionOverlay] = useState(false);
   const [earnedStarsNow, setEarnedStarsNow] = useState(false);
@@ -65,7 +68,6 @@ export default function BookReader({
     Boolean(initialProgress && !initialProgress.completed && initialProgress.currentPageIndex > 0)
   );
   const [turn, setTurn] = useState<{ dir: 'next' | 'prev'; nonce: number } | null>(null);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [sentenceHighlight, setSentenceHighlight] = useState(false);
   const [starCount, setStarCount] = useState(0);
   const completionTitleId = useId();
@@ -73,15 +75,18 @@ export default function BookReader({
   const starSourceRef = useRef<HTMLSpanElement | null>(null);
 
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
-  const boundarySeen = useRef(false);
-  const boundaryTimer = useRef<number | null>(null);
+  const narratorRef = useRef<Narrator | null>(null);
+  const wordStopRef = useRef<(() => void) | null>(null);
   const prevPageIndex = useRef(pageIndex);
   const isSpeakingRef = useRef(isSpeaking);
   isSpeakingRef.current = isSpeaking;
+  const pagesRef = useRef(pages);
+  pagesRef.current = pages;
+  const pageIndexRef = useRef(pageIndex);
+  pageIndexRef.current = pageIndex;
 
   const speechPref = speechPrefs[lang];
   const speechRate = speechPref.rate;
-  const savedVoiceURI = speechPref.voiceURI;
 
   const currentText = pages[pageIndex] ?? '';
   const words = useMemo(() => currentText.split(/(\s+)/), [currentText]);
@@ -101,17 +106,14 @@ export default function BookReader({
   }, [pageIndex, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const speakWord = (word: string) => {
-    if (!speechAvailable || !word.trim()) return;
-    // Tapping a word stops the page narration; it never resumes by itself.
+    if (!word.trim()) return;
     stopSpeech();
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = ar ? 'ar-SA' : 'en-US';
-    utterance.rate = speechRate;
-    const selectedVoice = savedVoiceURI
-      ? voices.find((voice) => voice.voiceURI === savedVoiceURI)
-      : undefined;
-    if (selectedVoice) utterance.voice = selectedVoice;
-    window.speechSynthesis.speak(utterance);
+    setVoiceError('');
+    const line = speakLine(word.trim(), lang, {
+      speed: 0.95 * speechRate,
+      onError: (err) => setVoiceError(voiceErrorMessage(lang, err)),
+    });
+    wordStopRef.current = line.stop;
   };
 
   const openDictionary = async (rawWord: string) => {
@@ -180,22 +182,38 @@ export default function BookReader({
     });
   };
 
-  const clearBoundaryTimer = () => {
-    if (boundaryTimer.current !== null) {
-      window.clearTimeout(boundaryTimer.current);
-      boundaryTimer.current = null;
-    }
+  const stopSpeech = () => {
+    narratorRef.current?.stop();
+    wordStopRef.current?.();
+    wordStopRef.current = null;
+    setSentenceHighlight(false);
+    setActiveWordIndex(null);
   };
 
-  const stopSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+  const ensureNarrator = () => {
+    if (!narratorRef.current) {
+      narratorRef.current = new Narrator({
+        onState: (s) => {
+          setNarrState(s);
+          setSentenceHighlight(s === 'playing');
+          if (s === 'idle' || s === 'error') setActiveWordIndex(null);
+        },
+        onWord: (_page, charStart) => {
+          let cursor = 0;
+          const tokens = (pagesRef.current[pageIndexRef.current] ?? '').split(/(\s+)/);
+          for (let i = 0; i < tokens.length; i++) {
+            if (charStart >= cursor && charStart < cursor + tokens[i].length) {
+              if (tokens[i].trim()) setActiveWordIndex(i);
+              break;
+            }
+            cursor += tokens[i].length;
+          }
+        },
+        onError: (message) => setVoiceError(message),
+        onFinish: () => setActiveWordIndex(null),
+      });
     }
-    clearBoundaryTimer();
-    boundarySeen.current = false;
-    setSentenceHighlight(false);
-    setIsSpeaking(false);
-    setActiveWordIndex(null);
+    return narratorRef.current;
   };
 
   // Apply age palette while reading this book & clean up speech on unmount
@@ -208,24 +226,12 @@ export default function BookReader({
     };
   }, [book.ageGroup]);
 
-  // Voices arrive asynchronously in most browsers
-  useEffect(() => {
-    if (!speechAvailable) return;
-    const synth = window.speechSynthesis;
-    const load = () => setVoices(synth.getVoices());
-    load();
-    synth.onvoiceschanged = load;
-    return () => {
-      synth.onvoiceschanged = null;
-    };
-  }, [speechAvailable]);
-
   // Auto-read: after the page-turn animation, start the new page (never the last).
   // A second turn cancels the pending timer through the effect cleanup.
   useEffect(() => {
     const changed = prevPageIndex.current !== pageIndex;
     prevPageIndex.current = pageIndex;
-    if (!changed || !autoRead || isLastPage || !speechAvailable || !currentText) return;
+    if (!changed || !autoRead || isLastPage || !currentText) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const delay = reduced
       ? 200
@@ -409,58 +415,38 @@ export default function BookReader({
     void saveProgress(pageIndex, nextFav, completed);
   };
 
+  const startNarration = (forLang: 'ar' | 'en', forPages: string[]) => {
+    if (!forPages[pageIndex]) return;
+    setVoiceError('');
+    const narrator = ensureNarrator();
+    narrator.setLang(forLang);
+    narrator.setRate(speechRate);
+    narrator.setVolume(1);
+    narrator.play(forPages.map((text) => ({ text })), pageIndex, 'page');
+  };
+
   const toggleSpeak = () => {
-    if (!speechAvailable) return;
-    if (isSpeaking) {
-      stopSpeech();
-      return;
-    }
-    if (!currentText) return;
-    window.speechSynthesis.cancel();
-    clearBoundaryTimer();
-    boundarySeen.current = false;
-    setSentenceHighlight(false);
-    const utterance = new SpeechSynthesisUtterance(currentText);
-    utterance.lang = ar ? 'ar-SA' : 'en-US';
-    utterance.rate = speechRate;
-    const selectedVoice = savedVoiceURI
-      ? voices.find((v) => v.voiceURI === savedVoiceURI)
-      : undefined;
-    if (selectedVoice) utterance.voice = selectedVoice;
+    const narrator = ensureNarrator();
+    if (narrState === 'playing') { narrator.pause(); return; }
+    if (narrState === 'paused') { narrator.resume(); return; }
+    startNarration(lang, pages);
+  };
 
-    // Map character index to word index for live word highlighting
-    utterance.onboundary = (event) => {
-      boundarySeen.current = true;
-      setSentenceHighlight(false);
-      clearBoundaryTimer();
-      if (event.name !== 'word') return;
-      let cursor = 0;
-      for (let i = 0; i < words.length; i++) {
-        const w = words[i];
-        if (event.charIndex >= cursor && event.charIndex < cursor + w.length) {
-          if (w.trim().length > 0) setActiveWordIndex(i);
-          break;
-        }
-        cursor += w.length;
-      }
-    };
-    const resetHighlight = () => {
-      clearBoundaryTimer();
-      boundarySeen.current = false;
-      setSentenceHighlight(false);
-      setIsSpeaking(false);
-      setActiveWordIndex(null);
-    };
-    utterance.onend = resetHighlight;
-    utterance.onerror = resetHighlight;
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+  const replaySpeak = () => {
+    setVoiceError('');
+    const narrator = ensureNarrator();
+    narrator.setLang(lang);
+    narrator.setRate(speechRate);
+    if (narrState === 'idle' || narrState === 'error') startNarration(lang, pages);
+    else narrator.replay();
+  };
 
-    // Fallback when the engine never emits boundary events: highlight the
-    // whole page text instead of a single word.
-    boundaryTimer.current = window.setTimeout(() => {
-      if (!boundarySeen.current) setSentenceHighlight(true);
-    }, 900);
+  const toggleNarrationLang = () => {
+    const next = ar ? 'en' : 'ar';
+    stopSpeech();
+    setLang(next);
+    const nextPages = next === 'ar' ? book.contentAr : book.contentEn;
+    window.setTimeout(() => startNarration(next, nextPages), 60);
   };
 
   const handleFinishBook = async () => {
@@ -649,13 +635,6 @@ export default function BookReader({
                 // between words, so Arabic letter joining is untouched.
                 if (!token.trim()) return token;
                 const isActive = isSpeaking && activeWordIndex === idx;
-                if (!speechAvailable) {
-                  return (
-                    <span key={idx} data-i={idx} className={isActive ? 'is-reading' : undefined}>
-                      {token}
-                    </span>
-                  );
-                }
                 return (
                   <span
                     key={idx}
@@ -761,9 +740,16 @@ export default function BookReader({
           lang={lang}
         />
 
+        {voiceError && (
+          <p role="alert" className="max-w-md rounded-2xl px-4 py-2 text-center text-sm font-bold"
+            style={{ backgroundColor: 'var(--peach-50)', color: 'var(--peach-700)', border: '1px solid var(--peach-300)' }}>
+            {voiceError}
+          </p>
+        )}
+
         <ReaderControls
           lang={lang}
-          speechState={!speechAvailable ? 'unavailable' : isSpeaking ? 'speaking' : 'idle'}
+          speechState={narrState === 'playing' ? 'speaking' : narrState === 'loading' ? 'loading' : narrState === 'paused' ? 'paused' : narrState === 'error' ? 'error' : 'idle'}
           isLastPage={isLastPage}
           completed={completed}
           prevDisabled={pageIndex === 0}
@@ -772,6 +758,8 @@ export default function BookReader({
           onNext={() => goToPage(pageIndex + 1)}
           onToggleSpeak={toggleSpeak}
           onFinish={() => void handleFinishBook()}
+          onReplay={replaySpeak}
+          onToggleLang={toggleNarrationLang}
         />
       </footer>
 
@@ -785,10 +773,6 @@ export default function BookReader({
         soundMuted={soundMuted}
         autoRead={autoRead}
         wordMode={wordMode}
-        voices={voices}
-        selectedVoiceUri={
-          voices.some((v) => v.voiceURI === savedVoiceURI) ? savedVoiceURI : null
-        }
         onClose={() => setSettingsOpen(false)}
         onChangeMode={setReaderMode}
         onChangeFontScale={setFontScale}
@@ -796,7 +780,6 @@ export default function BookReader({
         onToggleMute={() => setSoundMuted(!soundMuted)}
         onToggleAutoRead={() => setAutoRead(!autoRead)}
         onToggleWordMode={() => setWordMode(!wordMode)}
-        onSelectVoice={(voiceURI) => setSpeechVoice(lang, voiceURI)}
       />
 
       {/* Completion Celebration Overlay */}

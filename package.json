@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Bobby Smart Kids — Complete Offline-First Educational Web App with IndexedDB & Gemini Live Voice",
+  "description": "Bobby Smart Kids — Offline-first educational web app with ElevenLabs voice narration & assistant",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/check-bundle.mjs",
@@ -12,7 +12,9 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
     "test": "vitest run",
-    "check:manifest": "node scripts/check-manifest.mjs"
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "start": "node server/server.mjs",
+    "server": "node server/server.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",

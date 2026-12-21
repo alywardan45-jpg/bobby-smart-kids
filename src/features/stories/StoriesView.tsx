@@ -9,7 +9,7 @@ import {
   isMysteryUnlocked,
 } from '../../engines/teasers';
 import { Toast } from '../../components/ui';
-import { Narrator } from '../../utils/narrator';
+import { Narrator, type NarratorState } from '../../utils/narrator';
 import { useAppStore } from '../../store/useAppStore';
 import { localizeDigits } from '../../utils/digits';
 import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
@@ -38,7 +38,7 @@ function tokenize(text: string): WordToken[] {
 }
 
 export default function StoriesView() {
-  const { lang, activeChild, selectedStoryId, refreshChild, openQuiz } = useAppStore();
+  const { lang, setLang, activeChild, selectedStoryId, refreshChild, openQuiz } = useAppStore();
   const ar = lang === 'ar';
   const [stories, setStories] = useState<Story[]>([]);
   const [activeStory, setActiveStory] = useState<Story | null>(null);
@@ -51,7 +51,8 @@ export default function StoriesView() {
   const [volume, setVolume] = useState(0.9);
   const [completedMsg, setCompletedMsg] = useState('');
   const [celebrate, setCelebrate] = useState(false);
-  const [narrState, setNarrState] = useState<'idle' | 'playing' | 'paused' | 'unsupported'>('idle');
+  const [narrState, setNarrState] = useState<NarratorState>('idle');
+  const [voiceError, setVoiceError] = useState('');
   const [activeChar, setActiveChar] = useState(-1);
   const [mysteryUnlocked, setMysteryUnlocked] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
@@ -152,7 +153,7 @@ export default function StoriesView() {
     });
   };
 
-  // ---- audio fallback (only used when speech synthesis is unavailable) ----
+  // ---- attached-audio fallback (only if the device cannot play web audio) ----
   const stopAudioEl = () => {
     if (audioRef.current) {
       audioRef.current.pause();
@@ -170,9 +171,6 @@ export default function StoriesView() {
   useEffect(() => {
     return () => {
       narratorRef.current?.stop();
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
       stopAudioEl();
     };
   }, []);
@@ -249,6 +247,7 @@ export default function StoriesView() {
         },
         onWord: (_pageIdx, charStart) => setActiveChar(charStart),
         onState: (s) => setNarrState(s),
+        onError: (message) => setVoiceError(message),
         onFinish: () => {
           setActiveChar(-1);
           if (lastModeRef.current === 'all' && !completedRef.current) {
@@ -263,6 +262,7 @@ export default function StoriesView() {
 
   const playPage = () => {
     if (!currentPage) return;
+    setVoiceError('');
     playClickSound();
     if (!ttsSupported) {
       // legacy wav fallback only
@@ -283,6 +283,7 @@ export default function StoriesView() {
 
   const playWholeStory = () => {
     if (!activeStory || flatPages.length === 0) return;
+    setVoiceError('');
     playClickSound();
     if (!ttsSupported) {
       playPage();
@@ -300,6 +301,42 @@ export default function StoriesView() {
     const narrator = narratorRef.current;
     if (!narrator) return;
     narrator.togglePause();
+  };
+
+  const replayNarration = () => {
+    setVoiceError('');
+    const narrator = ensureNarrator();
+    narrator.setRate(speed);
+    narrator.setVolume(volume);
+    narrator.setLang(ar ? 'ar' : 'en');
+    if (narrState === 'idle' || narrState === 'error') {
+      lastModeRef.current = 'page';
+      narrator.play(flatPages, currentFlatIdx, 'page');
+    } else {
+      narrator.replay();
+    }
+  };
+
+  const toggleNarrationLang = () => {
+    const next = ar ? 'en' : 'ar';
+    stopNarration();
+    setLang(next);
+    setVoiceError('');
+    // Re-read the current page in the newly chosen language, same voice.
+    window.setTimeout(() => {
+      const story = liveRef.current.activeStory;
+      if (!story) return;
+      const pages: FlatPage[] = [];
+      story.chapters.forEach((ch, ci) => ch.pages.forEach((pg, pi) =>
+        pages.push({ chIdx: ci, pgIdx: pi, text: next === 'ar' ? pg.textAr : pg.textEn })));
+      const idx = Math.max(0, pages.findIndex((pg) => pg.chIdx === chapterIdx && pg.pgIdx === pageIdx));
+      const narrator = ensureNarrator();
+      narrator.setRate(speed);
+      narrator.setVolume(volume);
+      narrator.setLang(next);
+      lastModeRef.current = 'page';
+      narrator.play(pages, idx, 'page');
+    }, 60);
   };
 
   const goToPage = (nextCh: number, nextPg: number) => {
@@ -503,7 +540,7 @@ export default function StoriesView() {
               <button
                 type="button"
                 onClick={playWholeStory}
-                disabled={narrState === 'playing' || narrState === 'paused'}
+                disabled={narrState === 'playing' || narrState === 'paused' || narrState === 'loading'}
                 className="rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 px-5 py-2.5 text-sm font-extrabold text-white shadow transition hover:scale-105 disabled:opacity-40"
               >
                 📖 {ar ? 'اقرأ لي القصة' : 'Read Whole Story'}
@@ -511,7 +548,7 @@ export default function StoriesView() {
               <button
                 type="button"
                 onClick={playPage}
-                disabled={narrState === 'playing' || narrState === 'paused'}
+                disabled={narrState === 'playing' || narrState === 'paused' || narrState === 'loading'}
                 className="rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-purple-700 shadow-sm ring-1 ring-purple-200 transition hover:bg-purple-50 disabled:opacity-40"
               >
                 🔊 {ar ? 'هذه الصفحة' : 'This Page'}
@@ -526,11 +563,22 @@ export default function StoriesView() {
                   ▶️ {ar ? 'استكمال' : 'Resume'}
                 </button>
               )}
-              {(narrState === 'playing' || narrState === 'paused') && (
+              {(narrState === 'playing' || narrState === 'paused' || narrState === 'loading') && (
                 <button type="button" onClick={stopNarration} className="rounded-2xl bg-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700">
                   ⏹️ {ar ? 'توقف' : 'Stop'}
                 </button>
               )}
+              {narrState === 'loading' && (
+                <span className="text-sm font-bold text-purple-700" role="status">⏳ {ar ? 'جاري تجهيز الصوت…' : 'Preparing audio…'}</span>
+              )}
+              <button type="button" onClick={replayNarration} aria-label={ar ? 'إعادة القراءة من البداية' : 'Replay from the start'}
+                className="rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-purple-700 shadow-sm ring-1 ring-purple-200 transition hover:bg-purple-50">
+                ↻ {ar ? 'إعادة' : 'Replay'}
+              </button>
+              <button type="button" onClick={toggleNarrationLang} aria-label={ar ? 'القراءة بالإنجليزية' : 'Read in Arabic'}
+                className="rounded-2xl bg-white px-4 py-2.5 text-sm font-extrabold text-purple-700 shadow-sm ring-1 ring-purple-200 transition hover:bg-purple-50">
+                {ar ? 'EN 🇬🇧' : 'عربي 🇪🇬'}
+              </button>
               <select
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
@@ -557,11 +605,20 @@ export default function StoriesView() {
               </div>
             </div>
 
+            {voiceError && (
+              <div role="alert" className="mb-4 rounded-2xl bg-amber-50 p-3 text-center text-sm font-bold text-amber-800 ring-1 ring-amber-200">
+                {voiceError}{' '}
+                <button type="button" onClick={replayNarration} className="underline">
+                  {ar ? 'حاول مرة أخرى' : 'Try again'}
+                </button>
+              </div>
+            )}
+
             {!ttsSupported && (
               <div className="mb-4 rounded-2xl bg-amber-50 p-3 text-center text-xs font-bold text-amber-800">
                 {ar
-                  ? 'متصفحك لا يدعم السرد الصوتي — سيتم تشغيل المقاطع الصوتية المرفقة بدلًا منه.'
-                  : 'Your browser does not support speech narration — attached audio clips will play instead.'}
+                  ? 'جهازك لا يدعم تشغيل الصوت — سيتم تشغيل المقاطع الصوتية المرفقة بدلًا منه.'
+                  : 'Your device cannot play web audio — attached audio clips will play instead.'}
               </div>
             )}
 

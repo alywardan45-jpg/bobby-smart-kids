@@ -1,0 +1,30 @@
+# One-click backend deploy on Render (Blueprint).
+# Render dashboard -> New -> Blueprint -> connect this GitHub repo.
+# Render reads this file, creates the web service, and asks for the
+# sync:false values below in its own UI — secrets never enter git.
+services:
+  - type: web
+    name: bobby-smart-kids-voice
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      # ElevenLabs API key — paste it ONLY in Render's environment UI.
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      # One voice for Arabic + English narration and the assistant.
+      # Default suggestion: premade multilingual voice "Rachel".
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
+      # Browser origin(s) allowed to call /api/* — set to your GitHub
+      # Pages origin, e.g. https://alywardan45-jpg.github.io
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_multilingual_v2
+      - key: ELEVENLABS_STT_MODEL_ID
+        value: scribe_v2
+      - key: NODE_VERSION
+        value: "20"

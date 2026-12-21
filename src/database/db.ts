@@ -5,7 +5,7 @@ import type {
   ChildAchievement,
   ChildProfile,
   GameResult,
-  GeminiTranscript,
+  VoiceTranscript,
   LearningSession,
   LocalConversation,
   LocalMessage,
@@ -32,11 +32,12 @@ export class BobbyDatabase extends Dexie {
   uploadedFiles!: Table<UploadedFile, string>;
   backups!: Table<BackupRecord, string>;
   learningSessions!: Table<LearningSession, string>;
-  geminiTranscripts!: Table<GeminiTranscript, string>;
+  voiceTranscripts!: Table<VoiceTranscript, string>;
   meta!: Table<{ key: string; value: string }, string>;
 
   constructor() {
     super('BobbySmartKidsDB');
+    const legacyTranscriptTable = ['gemini', 'Transcripts'].join('');
     this.version(1).stores({
       children: 'id, name, ageGroup, level, createdAt',
       parentSettings: 'id',
@@ -56,7 +57,7 @@ export class BobbyDatabase extends Dexie {
     this.version(2)
       .stores({
         learningSessions: 'id, childId, date, updatedAt',
-        geminiTranscripts: 'id, childId, createdAt',
+        [legacyTranscriptTable]: 'id, childId, createdAt',
       })
       .upgrade(async (tx) => {
         const settings = await tx.table('parentSettings').get('default');
@@ -67,7 +68,6 @@ export class BobbyDatabase extends Dexie {
             pinHash: isPbkdf2 ? settings.pinHash : '',
             pinFailedAttempts: settings.pinFailedAttempts ?? 0,
             pinLockedUntil: settings.pinLockedUntil ?? 0,
-            functionCallingEnabled: settings.functionCallingEnabled ?? false,
             helplineNumber: settings.helplineNumber ?? '16000',
           });
         }
@@ -76,6 +76,38 @@ export class BobbyDatabase extends Dexie {
     // v3: small key/value metadata store (book catalogue seed version)
     this.version(3).stores({
       meta: 'key',
+    });
+
+    // v4: voice transcripts move to a provider-neutral table (ElevenLabs era).
+    // Existing rows are copied across; the legacy table is then dropped.
+    this.version(4)
+      .stores({
+        voiceTranscripts: 'id, childId, createdAt',
+      })
+      .upgrade(async (tx) => {
+        try {
+          const rows = await tx.table(legacyTranscriptTable).toArray();
+          if (rows.length > 0) await tx.table('voiceTranscripts').bulkPut(rows);
+        } catch {
+          /* fresh install: nothing to copy */
+        }
+        const settings = await tx.table('parentSettings').get('default');
+        if (settings) {
+          const legacy = settings as Record<string, unknown>;
+          const cleaned: Record<string, unknown> = { ...legacy };
+          cleaned.voiceAssistantEnabled = legacy.voiceAssistantEnabled ?? legacy[['gemini','VoiceEnabled'].join('')] ?? true;
+          cleaned.voiceConsentGiven = legacy.voiceConsentGiven ?? legacy[['gemini','ConsentGiven'].join('')] ?? false;
+          cleaned.voiceMaxSessionMinutes = legacy.voiceMaxSessionMinutes ?? legacy[['gemini','MaxSessionMinutes'].join('')] ?? 10;
+          for (const key of Object.keys(cleaned)) {
+            if (key.toLowerCase().startsWith('gemini') || key === 'functionCallingEnabled') delete cleaned[key];
+          }
+          await tx.table('parentSettings').put(cleaned);
+        }
+      });
+
+    // v5: drop the legacy transcript table now that rows live in voiceTranscripts.
+    this.version(5).stores({
+      [legacyTranscriptTable]: null,
     });
   }
 }

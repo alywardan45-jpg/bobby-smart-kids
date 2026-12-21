@@ -24,12 +24,9 @@ export interface ParentSettings {
   pinFailedAttempts: number;
   pinLockedUntil: number;
   dailyScreenTimeMinutes: number;
-  geminiVoiceEnabled: boolean;
-  geminiConsentGiven: boolean;
-  geminiModel: string;
-  geminiVoice?: string; // prebuilt HD voice name (Aoede, Kore, Puck, Zephyr, …)
-  geminiMaxSessionMinutes: number;
-  functionCallingEnabled: boolean;
+  voiceAssistantEnabled: boolean;
+  voiceConsentGiven: boolean;
+  voiceMaxSessionMinutes: number;
   helplineNumber: string;
   updatedAt: number;
 }
@@ -43,7 +40,7 @@ export interface LearningSession {
   updatedAt: number;
 }
 
-export interface GeminiTranscript {
+export interface VoiceTranscript {
   id: string;
   childId: string;
   role: 'user' | 'bobby';
@@ -195,7 +192,7 @@ export interface LocalConversation {
   id: string;
   childId: string;
   title: string;
-  mode: 'local' | 'gemini-voice';
+  mode: 'local' | 'voice';
   createdAt: number;
   updatedAt: number;
 }

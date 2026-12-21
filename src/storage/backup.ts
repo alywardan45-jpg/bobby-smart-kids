@@ -92,7 +92,7 @@ const BackupSchema = z.object({
     quizAttempts: z.array(z.object({ id: z.string(), childId: z.string(), quizId: z.string(), score: z.number(), totalQuestions: z.number(), correctCount: z.number(), answers: z.record(z.string()), pointsAwarded: z.number(), completedAt: z.number() })).default([]),
     gameResults: z.array(z.object({ id: z.string(), childId: z.string(), gameKey: z.string(), difficulty: z.enum(['easy', 'medium', 'hard']), score: z.number(), pointsAwarded: z.number(), durationSeconds: z.number(), completedAt: z.number() })).default([]),
     achievements: z.array(z.object({ id: z.string(), childId: z.string(), achievementKey: z.string(), titleAr: SafeString, titleEn: SafeString, icon: z.string(), unlockedAt: z.number() })).default([]),
-    conversations: z.array(z.object({ id: z.string(), childId: z.string(), title: SafeString, mode: z.enum(['local', 'gemini-voice']), createdAt: z.number(), updatedAt: z.number() })).default([]),
+    conversations: z.array(z.object({ id: z.string(), childId: z.string(), title: SafeString, mode: z.enum(['local', 'voice', 'gemini-voice']).transform((m) => (m === 'local' ? 'local' : 'voice')), createdAt: z.number(), updatedAt: z.number() })).default([]),
     messages: z.array(z.object({ id: z.string(), conversationId: z.string(), role: z.enum(['user', 'bobby']), text: SafeString, createdAt: z.number() })).default([]),
   }),
 });
@@ -116,7 +116,7 @@ export async function exportBackupJson(includeConversations = false): Promise<st
   };
 
   const json = JSON.stringify(payload, null, 2);
-  if (/AIza[0-9A-Za-z-_]{20,}/.test(json)) {
+  if (/AIza[0-9A-Za-z-_]{20,}|sk_[0-9a-f]{32,}/.test(json)) {
     throw new Error('تم رصد مفتاح غير مسموح بتصديره في النسخة الاحتياطية');
   }
   await db.backups.add({

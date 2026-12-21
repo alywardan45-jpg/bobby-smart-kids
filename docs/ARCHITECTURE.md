@@ -4,4 +4,4 @@
 
 ➡️ **[`docs/architecture.md`](./architecture.md)**
 
-ملخص سريع: React 19 + TypeScript strict + Vite 6 + Zustand 5 + Dexie 4 (IndexedDB v3) + PWA يدوي (SW + manifest) + Web Speech API محلي؛ الحد الشبكي الوحيد هو Gemini Live عند تشغيله صراحةً؛ لا backend ولا تتبع.
+ملخص سريع: React 19 + TypeScript strict + Vite 6 + Zustand 5 + Dexie 4 (IndexedDB v5) + PWA يدوي (SW + manifest) + صوت ElevenLabs عبر خادم `server/` (المفتاح في `server/.env` فقط) لقراءة القصص والمساعد الصوتي؛ باقي التطبيق أوفلاين بلا تتبع. راجع `docs/ELEVENLABS_VOICE.md`.

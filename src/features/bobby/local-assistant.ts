@@ -1,5 +1,5 @@
 import { db } from '../../database/db';
-import { checkChildSafetyText, getCrisisSupportMessage } from '../../integrations/gemini-live/safety';
+import { checkChildSafetyText, getCrisisSupportMessage } from '../../integrations/elevenlabs/safety';
 import type { Lang } from '../../types/models';
 
 export interface LocalAssistantReply {

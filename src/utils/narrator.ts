@@ -1,62 +1,41 @@
-// Narration engine — sentence-chunked Web Speech Synthesis with karaoke word
-// highlighting and automatic page chaining. Pure client-side, zero network.
-// Replaces the old double-audio bug (wav chime + TTS speaking simultaneously).
+// Narration engine — ElevenLabs text-to-speech via our backend (server/),
+// sentence-chunked with prefetching, page chaining, pause/resume/stop/replay
+// and approximate word highlighting driven by playback time.
+// The same ElevenLabs voice narrates in Arabic and English; the API key
+// never reaches the browser (see src/integrations/elevenlabs/client.ts).
 
-export type NarratorState = 'idle' | 'playing' | 'paused' | 'unsupported';
+import { fetchSpeechAudio, prefetchSpeech, voiceErrorMessage } from '../integrations/elevenlabs/client';
+import type { Lang } from '../types/models';
+
+export type NarratorState = 'idle' | 'loading' | 'playing' | 'paused' | 'error' | 'unsupported';
 
 export interface NarrationPage {
   text: string;
 }
 
 export interface NarratorHandlers {
-  /** Fired when narration moves to a new page (flat index across the story). */
   onPageChange?: (pageIndex: number) => void;
-  /** Fired on word boundaries with the page-level char offset of the word start. */
   onWord?: (pageIndex: number, charStart: number) => void;
   onState?: (state: NarratorState) => void;
-  /** Fired when the queued narration fully completes. */
   onFinish?: () => void;
+  onError?: (message: string) => void;
 }
 
 interface Sentence {
   text: string;
-  /** char offset of this sentence inside the full page text */
   offset: number;
 }
 
-function splitSentences(text: string): Sentence[] {
+export function splitSentences(text: string): Sentence[] {
   const out: Sentence[] = [];
   const re = /[^.!?؟…۔\n]+[.!?؟…۔]*[\s]*/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    const chunk = m[0];
-    if (chunk.trim().length === 0) continue;
-    out.push({ text: chunk.trim(), offset: m.index });
+    if (m[0].trim().length === 0) continue;
+    out.push({ text: m[0].trim(), offset: m.index });
   }
-  if (out.length === 0 && text.trim().length > 0) {
-    out.push({ text: text.trim(), offset: 0 });
-  }
+  if (out.length === 0 && text.trim().length > 0) out.push({ text: text.trim(), offset: 0 });
   return out;
-}
-
-function pickVoice(langTag: string): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return null;
-  const base = langTag.split('-')[0].toLowerCase();
-  const exact = voices.find((v) => v.lang.toLowerCase().replace('_', '-') === langTag.toLowerCase());
-  const sameLang = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(base));
-  // Prefer network/high-quality Arabic voices when present (e.g. "Google", "Hamed", "Zariyah", "Hoda")
-  const ranked = (list: SpeechSynthesisVoice[]) =>
-    list.sort((a, b) => {
-      const score = (v: SpeechSynthesisVoice) =>
-        (/google|majed|hamed|zariyah|hoda|laila|maged|female/i.test(v.name) ? 1 : 0) +
-        (/ar-(SA|EG)/i.test(v.lang) ? 1 : 0);
-      return score(b) - score(a);
-    });
-  if (exact) return exact;
-  const candidates = ranked([...sameLang]);
-  return candidates[0] ?? null;
 }
 
 export class Narrator {
@@ -66,48 +45,36 @@ export class Narrator {
   private sentences: Sentence[] = [];
   private mode: 'page' | 'all' = 'page';
   private state: NarratorState = 'idle';
-  private stopped = false;
-  /** bumped on every play()/stop() so callbacks from cancelled utterances are ignored */
   private generation = 0;
   private rate = 1;
   private volume = 0.9;
-  private lang = 'ar-SA';
-  private voice: SpeechSynthesisVoice | null = null;
-  private voicesReady = false;
+  private lang: Lang = 'ar';
+  private audio: HTMLAudioElement | null = null;
+  private objectUrl = '';
+  private wordTimer: number | null = null;
+  private lastPlay: { pages: NarrationPage[]; startPage: number; mode: 'page' | 'all' } | null = null;
   private readonly handlers: NarratorHandlers;
 
   constructor(handlers: NarratorHandlers = {}) {
     this.handlers = handlers;
-    if (!Narrator.isSupported()) {
-      this.setState('unsupported');
-      return;
-    }
-    // Chrome loads voices asynchronously — refresh when they arrive.
-    const refresh = () => {
-      this.voicesReady = window.speechSynthesis.getVoices().length > 0;
-      this.voice = pickVoice(this.lang);
-    };
-    refresh();
-    if (!this.voicesReady) {
-      window.speechSynthesis.addEventListener('voiceschanged', refresh, { once: true });
-    }
+    if (!Narrator.isSupported()) this.setState('unsupported');
   }
 
   static isSupported(): boolean {
-    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+    return typeof window !== 'undefined' && typeof Audio !== 'undefined' && typeof fetch !== 'undefined';
   }
 
-  setLang(lang: 'ar' | 'en'): void {
-    this.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
-    this.voice = pickVoice(this.lang);
+  setLang(lang: Lang): void {
+    this.lang = lang;
   }
 
   setRate(rate: number): void {
-    this.rate = Math.min(2, Math.max(0.5, rate));
+    this.rate = Math.min(1.3, Math.max(0.7, rate));
   }
 
   setVolume(volume: number): void {
     this.volume = Math.min(1, Math.max(0, volume));
+    if (this.audio) this.audio.volume = this.volume;
   }
 
   getState(): NarratorState {
@@ -120,42 +87,41 @@ export class Narrator {
     this.handlers.onState?.(next);
   }
 
-  private preparePage(idx: number): void {
-    const page = this.pages[idx];
-    this.sentences = page ? splitSentences(page.text) : [];
-    this.sentenceIdx = 0;
+  private speed(): number {
+    return Math.min(1.2, Math.max(0.7, 0.95 * this.rate));
   }
 
-  /**
-   * Narrate starting at `startPage`.
-   * mode='page' narrates only that page, mode='all' chains through every page.
-   */
   play(pages: NarrationPage[], startPage = 0, mode: 'page' | 'all' = 'page'): void {
     if (!Narrator.isSupported() || pages.length === 0) {
       this.setState(Narrator.isSupported() ? 'idle' : 'unsupported');
       return;
     }
-    this.stopInternal(false);
-    this.stopped = false;
+    this.lastPlay = { pages, startPage, mode };
     this.generation += 1;
+    this.teardownAudio();
     this.pages = pages;
     this.mode = mode;
     this.pageIdx = Math.min(Math.max(0, startPage), pages.length - 1);
     this.preparePage(this.pageIdx);
     this.handlers.onPageChange?.(this.pageIdx);
-    this.setState('playing');
-    this.speakCurrent();
+    void this.speakCurrent(this.generation);
+  }
+
+  replay(): void {
+    if (this.lastPlay) this.play(this.lastPlay.pages, this.lastPlay.startPage, this.lastPlay.mode);
   }
 
   pause(): void {
-    if (!Narrator.isSupported() || this.state !== 'playing') return;
-    window.speechSynthesis.pause();
+    if (this.state !== 'playing' || !this.audio) return;
+    this.audio.pause();
+    this.clearWordTimer();
     this.setState('paused');
   }
 
   resume(): void {
-    if (!Narrator.isSupported() || this.state !== 'paused') return;
-    window.speechSynthesis.resume();
+    if (this.state !== 'paused' || !this.audio) return;
+    void this.audio.play().catch(() => undefined);
+    this.startWordTimer(this.generation);
     this.setState('playing');
   }
 
@@ -165,72 +131,136 @@ export class Narrator {
   }
 
   stop(): void {
-    this.stopInternal(true);
-    if (this.state !== 'unsupported') {
-      this.setState('idle');
+    this.generation += 1;
+    this.teardownAudio();
+    if (this.state !== 'unsupported') this.setState('idle');
+  }
+
+  private preparePage(idx: number): void {
+    const page = this.pages[idx];
+    this.sentences = page ? splitSentences(page.text) : [];
+    this.sentenceIdx = 0;
+  }
+
+  private teardownAudio(): void {
+    this.clearWordTimer();
+    if (this.audio) {
+      this.audio.pause();
+      this.audio.removeAttribute('src');
+      this.audio = null;
+    }
+    if (this.objectUrl) {
+      URL.revokeObjectURL(this.objectUrl);
+      this.objectUrl = '';
     }
   }
 
-  private stopInternal(clearHandlers: boolean): void {
-    this.stopped = true;
-    if (!Narrator.isSupported()) return;
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // ignore cancel failures
-    }
-    if (clearHandlers) {
-      // drop pending callbacks from cancelled utterances
-      this.sentences = [];
+  private clearWordTimer(): void {
+    if (this.wordTimer !== null) {
+      window.clearInterval(this.wordTimer);
+      this.wordTimer = null;
     }
   }
 
-  private speakCurrent(): void {
-    if (this.stopped || !Narrator.isSupported()) return;
-    const gen = this.generation;
+  private startWordTimer(gen: number): void {
+    this.clearWordTimer();
+    const sentence = this.sentences[this.sentenceIdx];
+    if (!sentence || !this.audio) return;
+    const words: { start: number }[] = [];
+    const re = /\S+/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(sentence.text)) !== null) words.push({ start: m.index });
+    if (words.length === 0) return;
+    const totalChars = sentence.text.length || 1;
+    this.wordTimer = window.setInterval(() => {
+      if (gen !== this.generation || !this.audio || this.state !== 'playing') return;
+      const dur = this.audio.duration;
+      if (!dur || !Number.isFinite(dur)) return;
+      const charPos = (this.audio.currentTime / dur) * totalChars;
+      let current = words[0];
+      for (const w of words) {
+        if (charPos >= w.start) current = w;
+        else break;
+      }
+      this.handlers.onWord?.(this.pageIdx, sentence.offset + current.start);
+    }, 120);
+  }
+
+  private prefetchNext(): void {
+    const nextSentence = this.sentences[this.sentenceIdx + 1];
+    if (nextSentence) {
+      prefetchSpeech(nextSentence.text, this.lang, this.speed());
+      return;
+    }
+    if (this.mode === 'all') {
+      const nextPage = this.pages[this.pageIdx + 1];
+      if (nextPage) {
+        const first = splitSentences(nextPage.text)[0];
+        if (first) prefetchSpeech(first.text, this.lang, this.speed());
+      }
+    }
+  }
+
+  private async speakCurrent(gen: number): Promise<void> {
+    if (gen !== this.generation) return;
     if (this.sentenceIdx >= this.sentences.length) {
       if (this.mode === 'all' && this.pageIdx + 1 < this.pages.length) {
         this.pageIdx += 1;
         this.preparePage(this.pageIdx);
         this.handlers.onPageChange?.(this.pageIdx);
-        // natural pause between pages so the page transition feels deliberate
-        window.setTimeout(() => {
-          if (!this.stopped) this.speakCurrent();
-        }, 400);
+        window.setTimeout(() => void this.speakCurrent(gen), 350);
       } else {
+        this.teardownAudio();
         this.setState('idle');
         this.handlers.onFinish?.();
       }
       return;
     }
-
-    const synth = window.speechSynthesis;
-    if (!this.voice) this.voice = pickVoice(this.lang);
     const sentence = this.sentences[this.sentenceIdx];
-    const utter = new SpeechSynthesisUtterance(sentence.text);
-    utter.lang = this.lang;
-    if (this.voice) utter.voice = this.voice;
-    utter.rate = this.rate;
-    utter.volume = this.volume;
-    utter.pitch = 1.05;
-
-    utter.onboundary = (ev: SpeechSynthesisEvent) => {
-      if (this.stopped || gen !== this.generation) return;
-      if (typeof ev.name === 'string' && ev.name && ev.name !== 'word') return;
-      const absStart = sentence.offset + ev.charIndex;
-      this.handlers.onWord?.(this.pageIdx, absStart);
-    };
-    utter.onend = () => {
-      if (this.stopped || gen !== this.generation) return;
+    this.setState('loading');
+    let blob: Blob;
+    try {
+      blob = await fetchSpeechAudio(sentence.text, this.lang, this.speed());
+    } catch (err) {
+      if (gen !== this.generation) return;
+      this.teardownAudio();
+      this.setState('error');
+      this.handlers.onError?.(voiceErrorMessage(this.lang, err));
+      return;
+    }
+    if (gen !== this.generation) return;
+    this.prefetchNext();
+    this.teardownAudio();
+    this.objectUrl = URL.createObjectURL(blob);
+    const audio = new Audio(this.objectUrl);
+    audio.volume = this.volume;
+    this.audio = audio;
+    audio.onended = () => {
+      if (gen !== this.generation) return;
+      this.clearWordTimer();
       this.sentenceIdx += 1;
-      this.speakCurrent();
+      void this.speakCurrent(gen);
     };
-    utter.onerror = () => {
-      if (this.stopped || gen !== this.generation) return;
+    audio.onerror = () => {
+      if (gen !== this.generation) return;
+      this.clearWordTimer();
       this.sentenceIdx += 1;
-      this.speakCurrent();
+      void this.speakCurrent(gen);
     };
-
-    synth.speak(utter);
+    try {
+      await audio.play();
+    } catch {
+      if (gen !== this.generation) return;
+      this.setState('error');
+      this.handlers.onError?.(
+        this.lang === 'ar'
+          ? 'تعذر تشغيل الصوت على هذا الجهاز. اضغط زر القراءة مرة أخرى.'
+          : 'Audio playback was blocked on this device. Press the read button again.',
+      );
+      return;
+    }
+    if (gen !== this.generation) return;
+    this.setState('playing');
+    this.startWordTimer(gen);
   }
 }

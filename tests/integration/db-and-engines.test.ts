@@ -5,7 +5,7 @@ import { ensureSeeded, INITIAL_CHILD, INITIAL_QUIZZES } from '../../src/database
 import { submitQuizAttempt } from '../../src/engines/rewards';
 import { computeLearningSummary } from '../../src/engines/learning';
 import { exportBackupJson, restoreBackupJson } from '../../src/storage/backup';
-import { checkChildSafetyText } from '../../src/integrations/gemini-live/safety';
+import { checkChildSafetyText } from '../../src/integrations/elevenlabs/safety';
 
 describe('IndexedDB, Engines & Backup Integration', () => {
   beforeEach(async () => {

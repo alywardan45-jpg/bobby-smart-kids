@@ -11,8 +11,6 @@ interface ReaderSettingsSheetProps {
   soundMuted: boolean;
   autoRead: boolean;
   wordMode: boolean;
-  voices: SpeechSynthesisVoice[];
-  selectedVoiceUri: string | null;
   onClose: () => void;
   onChangeMode: (mode: ReaderMode) => void;
   onChangeFontScale: (scale: number) => void;
@@ -20,7 +18,6 @@ interface ReaderSettingsSheetProps {
   onToggleMute: () => void;
   onToggleAutoRead: () => void;
   onToggleWordMode: () => void;
-  onSelectVoice: (voiceUri: string | null) => void;
 }
 
 const MODES: { id: ReaderMode; icon: string; labelAr: string; labelEn: string; bg: string; fg: string }[] = [
@@ -59,8 +56,6 @@ export function ReaderSettingsSheet({
   soundMuted,
   autoRead,
   wordMode,
-  voices,
-  selectedVoiceUri,
   onClose,
   onChangeMode,
   onChangeFontScale,
@@ -68,13 +63,8 @@ export function ReaderSettingsSheet({
   onToggleMute,
   onToggleAutoRead,
   onToggleWordMode,
-  onSelectVoice,
 }: ReaderSettingsSheetProps) {
   const ar = lang === 'ar';
-  const voiceLangPrefix = ar ? 'ar' : 'en';
-  const hasLanguageVoice = voices.some((v) =>
-    v.lang.toLowerCase().startsWith(voiceLangPrefix),
-  );
 
   return (
     <BottomSheet
@@ -179,69 +169,14 @@ export function ReaderSettingsSheet({
           </div>
         </section>
 
-        {/* Voice picker */}
+        {/* Voice: one natural ElevenLabs voice for Arabic and English */}
         <section>
           <SectionLabel>{ar ? 'صوت القراءة' : 'Read-Aloud Voice'}</SectionLabel>
-          {voices.length > 1 ? (
-            <select
-              aria-label={ar ? 'اختيار صوت القراءة' : 'Choose read-aloud voice'}
-              value={selectedVoiceUri ?? ''}
-              onChange={(event) => onSelectVoice(event.target.value || null)}
-              style={{
-                width: '100%',
-                minHeight: 'var(--tap-min)',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--line)',
-                backgroundColor: 'var(--surface-2)',
-                color: 'var(--ink)',
-                fontWeight: 700,
-                fontSize: 'var(--fs-sm)',
-                paddingInline: 'var(--space-3)',
-              }}
-            >
-              <option value="">{ar ? 'الافتراضي حسب اللغة' : 'Default for the language'}</option>
-              {voices.map((v) => (
-                <option key={v.voiceURI} value={v.voiceURI}>
-                  {v.name} ({v.lang})
-                </option>
-              ))}
-            </select>
-          ) : (
-            <p
-              style={{
-                fontSize: 'var(--fs-xs)',
-                color: 'var(--ink-muted)',
-                fontWeight: 700,
-              }}
-            >
-              {voices.length === 0
-                ? ar
-                  ? 'مفيش أصوات متاحة على الجهاز ده، هنستخدم الصوت الافتراضي.'
-                  : 'No voices available on this device; the default voice is used.'
-                : ar
-                  ? 'صوت واحد متاح على الجهاز ده.'
-                  : 'A single voice is available on this device.'}
-            </p>
-          )}
-          {!hasLanguageVoice && voices.length > 0 && (
-            <p
-              role="status"
-              style={{
-                marginBlockStart: 'var(--space-2)',
-                padding: 'var(--space-2) var(--space-3)',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--peach-300)',
-                backgroundColor: 'var(--peach-50)',
-                color: 'var(--peach-700)',
-                fontSize: 'var(--fs-xs)',
-                fontWeight: 700,
-              }}
-            >
-              {ar
-                ? 'مفيش صوت عربي على الجهاز ده — القراءة هتستخدم الصوت الافتراضي.'
-                : 'No English voice on this device - read-aloud will use the default voice.'}
-            </p>
-          )}
+          <p style={{ fontSize: 'var(--fs-xs)', color: 'var(--ink-muted)', fontWeight: 700 }}>
+            {ar
+              ? 'يقرأ بوبي بصوت بشري طبيعي واحد بالعربية والإنجليزية (ElevenLabs). بدّل اللغة من زر EN / عربي في شاشة القراءة.'
+              : 'Bobby reads with one natural human voice in Arabic and English (ElevenLabs). Switch language with the EN / عربي button in the reader.'}
+          </p>
         </section>
 
         {/* Auto read */}

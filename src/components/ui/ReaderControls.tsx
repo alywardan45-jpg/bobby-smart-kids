@@ -2,7 +2,7 @@ import type { Lang } from '../../types/models';
 import { Button } from './Button';
 import { IconButton } from './IconButton';
 
-export type ReadAloudState = 'idle' | 'speaking' | 'unavailable';
+export type ReadAloudState = 'idle' | 'loading' | 'speaking' | 'paused' | 'error' | 'unavailable';
 
 interface ReaderControlsProps {
   lang: Lang;
@@ -15,6 +15,10 @@ interface ReaderControlsProps {
   onNext: () => void;
   onToggleSpeak: () => void;
   onFinish: () => void;
+  /** Restart narration of the current page from the beginning. */
+  onReplay?: () => void;
+  /** Switch narration/UI language (ar <-> en) and re-read in it. */
+  onToggleLang?: () => void;
 }
 
 const SPEECH_COPY: Record<
@@ -22,10 +26,13 @@ const SPEECH_COPY: Record<
   { ar: string; en: string; icon: string; ring: boolean; pressed: boolean }
 > = {
   idle: { ar: 'اقرأ لي', en: 'Read aloud', icon: '▶', ring: false, pressed: false },
-  speaking: { ar: 'إيقاف القراءة', en: 'Pause reading', icon: '⏸', ring: true, pressed: true },
+  speaking: { ar: 'إيقاف مؤقت', en: 'Pause reading', icon: '⏸', ring: true, pressed: true },
+  loading: { ar: 'جاري تجهيز الصوت…', en: 'Preparing audio…', icon: '⏳', ring: true, pressed: true },
+  paused: { ar: 'استكمال القراءة', en: 'Resume reading', icon: '▶', ring: false, pressed: false },
+  error: { ar: 'حاول القراءة مرة أخرى', en: 'Retry reading', icon: '↻', ring: false, pressed: false },
   unavailable: {
-    ar: 'الصوت مش متاح على جهازك',
-    en: 'Speech unavailable on this device',
+    ar: 'خدمة الصوت غير متاحة الآن',
+    en: 'Voice service unavailable right now',
     icon: '▶',
     ring: false,
     pressed: false,
@@ -48,6 +55,8 @@ export function ReaderControls({
   onNext,
   onToggleSpeak,
   onFinish,
+  onReplay,
+  onToggleLang,
 }: ReaderControlsProps) {
   const ar = lang === 'ar';
   const copy = SPEECH_COPY[speechState];
@@ -106,6 +115,27 @@ export function ReaderControls({
         >
           <span aria-hidden="true">{copy.icon}</span>
         </button>
+      )}
+
+      {(onReplay || onToggleLang) && (
+        <div className="flex flex-col items-center gap-1">
+          {onReplay && (
+            <IconButton size={44} label={ar ? 'إعادة القراءة من البداية' : 'Replay from the start'} onClick={onReplay}>
+              <span className="text-base" aria-hidden="true">↻</span>
+            </IconButton>
+          )}
+          {onToggleLang && (
+            <button
+              type="button"
+              onClick={onToggleLang}
+              aria-label={ar ? 'القراءة بالإنجليزية' : 'Read in Arabic'}
+              className="rounded-full px-3 py-1 text-xs font-extrabold"
+              style={{ backgroundColor: 'var(--surface-2)', color: 'var(--ink)', border: '1px solid var(--line)', minHeight: '32px' }}
+            >
+              {ar ? 'EN' : 'عربي'}
+            </button>
+          )}
+        </div>
       )}
 
       <IconButton

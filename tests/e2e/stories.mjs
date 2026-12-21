@@ -53,33 +53,25 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     // Deterministic speech engine: records every utterance.
     await context.addInitScript(() => {
+      // Mock the backend voice API: record every TTS request the app makes.
       const speech = { spoken: [], cancellations: 0 };
       window.__speech = speech;
-      class FakeUtterance {
-        constructor(text) {
-          this.text = text;
-          this.onboundary = null;
-          this.onend = null;
-          this.onerror = null;
-          this.voice = null;
-        }
-      }
-      const fake = {
-        getVoices: () => [
-          { name: 'Arabic Test Voice', lang: 'ar-EG', voiceURI: 'ar-test', default: false, localService: true },
-          { name: 'English Test Voice', lang: 'en-US', voiceURI: 'en-test', default: true, localService: true },
-        ],
-        speak(u) {
-          speech.spoken.push({ text: u.text, lang: u.lang, rate: u.rate });
-          setTimeout(() => u.onend?.(), 10);
-        },
-        cancel() {
+      const realFetch = window.fetch.bind(window);
+      window.fetch = async (input, init) => {
+        const url = typeof input === 'string' ? input : input.url;
+        if (url.includes('/api/tts')) {
+          const body = JSON.parse(init?.body ?? '{}');
+          speech.spoken.push({ text: body.text, lang: body.lang, rate: body.speed });
           speech.cancellations += 1;
-        },
-        onvoiceschanged: null,
+          const wav = await realFetch('/assets/audio/welcome.wav');
+          const blob = await wav.blob();
+          return new Response(blob, { status: 200, headers: { 'Content-Type': 'audio/mpeg' } });
+        }
+        if (url.includes('/api/health')) {
+          return new Response(JSON.stringify({ ok: true, configured: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return realFetch(input, init);
       };
-      Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: FakeUtterance, configurable: true });
-      Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
     });
     const page = await context.newPage();
     const consoleErrors = [];

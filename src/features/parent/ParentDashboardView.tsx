@@ -63,7 +63,7 @@ function ToggleSwitch({
 }
 
 export default function ParentDashboardView() {
-  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, tokenBrokerUrl, setTokenBrokerUrl, geminiApiKey, setGeminiApiKey, appTheme, setAppTheme } = useAppStore();
+  const { lang, activeChild, parentSettings, setActiveChild, setRoute, init, appTheme, setAppTheme } = useAppStore();
   const ar = lang === 'ar';
   const [unlocked, setUnlocked] = useState(false);
   const [gateOpen, setGateOpen] = useState(true);
@@ -73,7 +73,6 @@ export default function ParentDashboardView() {
   const [statusIsError, setStatusIsError] = useState(false);
   const [storageMb, setStorageMb] = useState('0');
   const [weekly, setWeekly] = useState<WeeklyReport | null>(null);
-  const [keyDraft, setKeyDraft] = useState(geminiApiKey);
 
   const [newName, setNewName] = useState('');
   const [newAge, setNewAge] = useState<AgeGroup>('7-9');
@@ -86,13 +85,10 @@ export default function ParentDashboardView() {
     { type: 'delete-child'; childId: string } | { type: 'import-backup'; json: string } | null
   >(null);
 
-  const [geminiEnabled, setGeminiEnabled] = useState(parentSettings?.geminiVoiceEnabled ?? true);
-  const [geminiConsent, setGeminiConsent] = useState(parentSettings?.geminiConsentGiven ?? false);
-  const [geminiModel, setGeminiModel] = useState(parentSettings?.geminiModel ?? 'gemini-4-live');
-  const [geminiVoice, setGeminiVoice] = useState(parentSettings?.geminiVoice ?? 'Aoede');
-  const [maxSessionMin, setMaxSessionMin] = useState(parentSettings?.geminiMaxSessionMinutes ?? 10);
+  const [voiceEnabled, setVoiceEnabled] = useState(parentSettings?.voiceAssistantEnabled ?? true);
+  const [voiceConsent, setVoiceConsent] = useState(parentSettings?.voiceConsentGiven ?? false);
+  const [maxSessionMin, setMaxSessionMin] = useState(parentSettings?.voiceMaxSessionMinutes ?? 10);
   const [screenLimit, setScreenLimit] = useState(parentSettings?.dailyScreenTimeMinutes ?? 60);
-  const [fcEnabled, setFcEnabled] = useState(parentSettings?.functionCallingEnabled ?? false);
   const [helpline, setHelpline] = useState(parentSettings?.helplineNumber ?? '16000');
 
   const notify = (msg: string, isError = false) => {
@@ -232,12 +228,9 @@ export default function ParentDashboardView() {
     await db.parentSettings.put({
       ...parentSettings,
       dailyScreenTimeMinutes: Math.max(5, screenLimit),
-      geminiVoiceEnabled: geminiEnabled,
-      geminiConsentGiven: geminiConsent,
-      geminiModel: geminiModel.trim() || 'gemini-4-live',
-      geminiVoice: geminiVoice.trim() || 'Aoede',
-      geminiMaxSessionMinutes: Math.max(1, maxSessionMin),
-      functionCallingEnabled: fcEnabled,
+      voiceAssistantEnabled: voiceEnabled,
+      voiceConsentGiven: voiceConsent,
+      voiceMaxSessionMinutes: Math.max(1, maxSessionMin),
       helplineNumber: helpline.trim() || '16000',
       updatedAt: Date.now(),
     });
@@ -679,63 +672,17 @@ export default function ParentDashboardView() {
         <h3 className="font-extrabold text-[var(--ink)]">🛡️ {ar ? 'الرقابة الأسرية وإعدادات المساعد الصوتي' : 'Parental Controls & Voice Assistant Settings'}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <ToggleSwitch
-            checked={geminiEnabled}
-            onChange={setGeminiEnabled}
+            checked={voiceEnabled}
+            onChange={setVoiceEnabled}
             label={ar ? 'تفعيل المساعد الصوتي' : 'Enable Voice Assistant'}
           />
           <ToggleSwitch
-            checked={geminiConsent}
-            onChange={setGeminiConsent}
+            checked={voiceConsent}
+            onChange={setVoiceConsent}
             label={ar ? 'موافقة ولي الأمر على إرسال الصوت للخدمة السحابية' : 'Parental consent to send audio to the cloud service'}
           />
-          <ToggleSwitch
-            checked={fcEnabled}
-            onChange={setFcEnabled}
-            label={ar ? 'السماح بقراءة الكتب/القصص عبر Function Calling' : 'Allow read-only Function Calling'}
-          />
         </div>
-        <div className="grid gap-3 sm:grid-cols-4">
-          <div>
-            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'الموديل الصوتي' : 'Voice model ID'}</label>
-            <input
-              value={geminiModel}
-              onChange={(e) => setGeminiModel(e.target.value)}
-              aria-label={ar ? 'الموديل الصوتي' : 'Voice model ID'}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
-              style={{ minHeight: 'var(--tap-min)' }}
-              spellCheck={false}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'اسم الصوت (HD)' : 'HD voice name'}</label>
-            <select
-              value={geminiVoice}
-              onChange={(e) => setGeminiVoice(e.target.value)}
-              aria-label={ar ? 'اسم الصوت (HD)' : 'HD voice name'}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
-              style={{ minHeight: 'var(--tap-min)' }}
-            >
-              <option value="Aoede">Aoede (هادئ)</option>
-              <option value="Kore">Kore (واضح/حازم)</option>
-              <option value="Puck">Puck (حيوي)</option>
-              <option value="Zephyr">Zephyr (ناعم)</option>
-              <option value="Charon">Charon (إخباري)</option>
-              <option value="Fenrir">Fenrir (متوسط)</option>
-              <option value="Orus">Orus (واضح)</option>
-              <option value="Leda">Leda (شبابي)</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}</label>
-            <input
-              value={tokenBrokerUrl}
-              onChange={(e) => setTokenBrokerUrl(e.target.value)}
-              aria-label={ar ? 'عنوان خادم بوبي الآمن' : 'Bobby secure server URL'}
-              className="mt-1 w-full rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
-              style={{ minHeight: 'var(--tap-min)' }}
-              spellCheck={false}
-            />
-          </div>
+        <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <label className="block text-xs font-bold text-[var(--ink-muted)]">{ar ? 'مدة الجلسة (دقيقة)' : 'Voice Max (min)'}</label>
             <input
@@ -774,52 +721,16 @@ export default function ParentDashboardView() {
           </div>
         </div>
 
-        {/* Optional fallback key — visible to parents only, held in memory, never written to disk */}
+        {/* ElevenLabs voice service — key lives on the server only */}
         <div className="rounded-2xl p-3" style={{ backgroundColor: 'var(--surface-2)' }}>
-          <label className="block text-xs font-bold text-[var(--ink-muted)]">
-            {ar ? 'مفتاح بديل (اختياري — يُستخدم فقط إذا تعذر الوصول إلى الخادم)' : 'Fallback key (optional — used only if the server is unreachable)'}
-          </label>
-          <p className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
-            {ar
-              ? 'يُحفظ في ذاكرة المتصفح المؤقتة فقط ولا يُكتب على القرص ولا يُرسل لأي جهة غير الخدمة نفسها، ويُمسح تلقائيًا عند إغلاق الصفحة. الطريقة الأكثر أمانًا هي وضعه في متغير GEMINI_API_KEY على الخادم.'
-              : 'Held in browser memory only — never written to disk, never sent anywhere except the service itself, and wiped when the page closes. The most secure option is setting GEMINI_API_KEY on the server.'}
+          <p className="text-xs font-bold text-[var(--ink)]">
+            {ar ? '🔊 صوت بوبي (ElevenLabs)' : '🔊 Bobby voice (ElevenLabs)'}
           </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <input
-              type="password"
-              value={keyDraft}
-              onChange={(e) => setKeyDraft(e.target.value)}
-              aria-label={ar ? 'مفتاح بديل اختياري' : 'Optional fallback key'}
-              placeholder={ar ? 'مفتاح اختياري…' : 'Optional key…'}
-              className="flex-1 rounded-xl border border-[var(--line)] px-3 py-2 text-sm"
-              style={{ minHeight: 'var(--tap-min)' }}
-              autoComplete="off"
-              spellCheck={false}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                setGeminiApiKey(keyDraft.trim());
-                notify(keyDraft.trim() ? (ar ? 'تم تخزين المفتاح البديل في الذاكرة ✅' : 'Fallback key held in memory ✅') : ar ? 'تم مسح المفتاح 🧹' : 'Key cleared 🧹');
-              }}
-              className="rounded-xl bg-[var(--teal-700)] px-4 py-2 text-xs font-bold text-white"
-              style={{ minHeight: 'var(--tap-min)' }}
-            >
-              {ar ? 'تطبيق' : 'Apply'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setKeyDraft('');
-                setGeminiApiKey('');
-                notify(ar ? 'تم مسح المفتاح من الذاكرة 🧹' : 'Key cleared from memory 🧹');
-              }}
-              className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-xs font-bold text-[var(--heart-700)]"
-              style={{ minHeight: 'var(--tap-min)' }}
-            >
-              {ar ? 'مسح' : 'Clear'}
-            </button>
-          </div>
+          <p className="mt-1 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+            {ar
+              ? 'قراءة القصص والمساعد الصوتي يستخدمان صوتًا بشريًا طبيعيًا واحدًا بالعربية والإنجليزية. مفتاح ElevenLabs يُحفظ على الخادم فقط داخل ملف server/.env ولا يصل إلى المتصفح أبدًا. راجع دليل الإعداد في docs/ELEVENLABS_VOICE.md، وانتبه لرصيد الحروف في الخطة المجانية قبل المناقشة.'
+              : 'Story narration and the voice assistant share one natural human voice in Arabic and English. The ElevenLabs key lives only on the server in server/.env and never reaches the browser. See docs/ELEVENLABS_VOICE.md and watch free-plan character credits before the defense.'}
+          </p>
         </div>
 
         <button
@@ -881,7 +792,7 @@ export default function ParentDashboardView() {
             type="button"
             onClick={async () => {
               await db.messages.clear();
-              await db.geminiTranscripts.clear();
+              await db.voiceTranscripts.clear();
               notify(ar ? 'تم مسح سجل المحادثات 🧹' : 'Chat history cleared 🧹');
             }}
             className="rounded-xl bg-[var(--surface-2)] px-4 py-2 text-sm font-bold text-[var(--heart-700)]"

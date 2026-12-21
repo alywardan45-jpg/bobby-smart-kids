@@ -12,7 +12,7 @@ import StoriesView from '../features/stories/StoriesView';
 import QuizzesView from '../features/quizzes/QuizzesView';
 import GamesView from '../features/games/GamesView';
 import BobbyLocalView from '../features/bobby/BobbyLocalView';
-import GeminiVoiceView from '../features/gemini-voice/GeminiVoiceView';
+import VoiceAssistantView from '../features/voice-assistant/VoiceAssistantView';
 import ContentManagerView from '../features/content-manager/ContentManagerView';
 
 // Route-level code splitting: heavy, rarely-first screens load on demand.
@@ -82,7 +82,6 @@ function AppShell() {
     setLang,
     setSoundMuted,
     init,
-    setGeminiApiKey,
     showWelcome,
   } = useAppStore();
   const ar = lang === 'ar';
@@ -109,12 +108,7 @@ function AppShell() {
 
   useEffect(() => {
     void init();
-    const onHide = () => setGeminiApiKey('');
-    window.addEventListener('pagehide', onHide);
-    return () => {
-      window.removeEventListener('pagehide', onHide);
-    };
-  }, [init, setGeminiApiKey]);
+  }, [init]);
 
   // Deep links used by the PWA shortcuts (and the #styleguide preview).
   // Works on a cold start: the hash is read before the first paint.
@@ -434,7 +428,7 @@ function AppShell() {
               {route === 'quizzes' && <QuizzesView />}
               {route === 'games' && <GamesView />}
               {route === 'bobby' && <BobbyLocalView />}
-              {route === 'voice' && <GeminiVoiceView />}
+              {route === 'voice' && <VoiceAssistantView />}
               {route === 'parent' && <ParentDashboardView />}
               {route === 'content' && <ContentManagerView />}
               {route === 'styleguide' && <StyleguideView />}

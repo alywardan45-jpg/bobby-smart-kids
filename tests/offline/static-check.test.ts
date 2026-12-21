@@ -16,10 +16,9 @@ describe('Strict Offline & Security Static Audit', () => {
   const srcDir = path.resolve(__dirname, '../../src');
   const files = walkDir(srcDir);
 
-  it('has zero external CDN, font, image, or API URLs outside Gemini Live client', () => {
+  it('has zero external CDN, font, image, or API URLs in the frontend (voice goes via our backend)', () => {
     const violations: string[] = [];
     for (const file of files) {
-      if (file.endsWith(path.join('integrations', 'gemini-live', 'client.ts'))) continue;
       const content = fs.readFileSync(file, 'utf8');
       if (/https?:\/\/|wss?:\/\//i.test(content)) {
         violations.push(path.relative(srcDir, file));
@@ -28,11 +27,23 @@ describe('Strict Offline & Security Static Audit', () => {
     expect(violations).toEqual([]);
   });
 
-  it('has zero hardcoded Google AI API keys (AIza...)', () => {
+  it('has zero hardcoded API keys (Google AI or ElevenLabs style)', () => {
     const hits: string[] = [];
     for (const file of files) {
       const content = fs.readFileSync(file, 'utf8');
-      if (/AIza[0-9A-Za-z-_]{20,}/.test(content)) hits.push(file);
+      if (/AIza[0-9A-Za-z-_]{20,}|sk_[0-9a-f]{32,}/.test(content)) hits.push(file);
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it('has no browser speech-synthesis voices and no legacy voice provider integration', () => {
+    const hits: string[] = [];
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      if (/speechSynthesis|SpeechSynthesisUtterance/.test(content)) hits.push(file);
+      // Migration shims in db.ts/backup.ts may mention the legacy table/mode
+      // name solely to upgrade existing installs; no integration may remain.
+      if (/gemini-live|GeminiLive|VITE_GEMINI|BUILTIN_GEMINI/.test(content)) hits.push(file);
     }
     expect(hits).toEqual([]);
   });

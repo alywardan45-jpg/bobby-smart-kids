@@ -25,12 +25,9 @@ export const INITIAL_PARENT_SETTINGS: ParentSettings = {
   pinFailedAttempts: 0,
   pinLockedUntil: 0,
   dailyScreenTimeMinutes: 60,
-  geminiVoiceEnabled: true,
-  geminiConsentGiven: false,
-  geminiModel: 'gemini-4-live',
-  geminiVoice: 'Aoede',
-  geminiMaxSessionMinutes: 10,
-  functionCallingEnabled: false,
+  voiceAssistantEnabled: true,
+  voiceConsentGiven: false,
+  voiceMaxSessionMinutes: 10,
   helplineNumber: '16000',
   updatedAt: Date.now(),
 };
@@ -833,14 +830,6 @@ export async function ensureSeeded(): Promise<void> {
   const settings = await db.parentSettings.get('default');
   if (!settings) {
     await db.parentSettings.add(INITIAL_PARENT_SETTINGS);
-  } else if (settings.geminiModel === 'gemini-3.8-live') {
-    // One-time voice-quality upgrade: move untouched installs to gemini-4-live
-    // (clearer native audio, 3x faster first-audio). Users with a custom model keep theirs.
-    await db.parentSettings.update('default', {
-      geminiModel: 'gemini-4-live',
-      geminiVoice: settings.geminiVoice ?? 'Aoede',
-      updatedAt: Date.now(),
-    });
   }
   const storyCount = await db.stories.count();
   if (storyCount === 0) {
