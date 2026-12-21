@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { createAssistantReply } from './assistant-engine.mjs';
+import { FALLBACK_VOICES, synthesizeFallback } from './fallback-tts.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -137,6 +138,18 @@ export function resolveConfig(config = {}, env = process.env) {
       DEFAULTS.memoryCacheMaxEntries,
     ),
     fetchImpl: config.fetchImpl || globalThis.fetch,
+    // Free Edge-voice fallback when ElevenLabs is unavailable (quota/auth/
+    // upstream failure or no key). Disable with FALLBACK_TTS_ENABLED=false.
+    fallbackEnabled:
+      config.fallbackEnabled !== undefined
+        ? Boolean(config.fallbackEnabled)
+        : String(env.FALLBACK_TTS_ENABLED ?? 'true').toLowerCase() !== 'false',
+    fallbackVoices: {
+      ar: pick(config, 'fallbackVoiceAr', 'FALLBACK_VOICE_AR', env) || FALLBACK_VOICES.ar,
+      en: pick(config, 'fallbackVoiceEn', 'FALLBACK_VOICE_EN', env) || FALLBACK_VOICES.en,
+    },
+    fallbackTtsImpl: config.fallbackTtsImpl || synthesizeFallback,
+    fallbackTimeoutMs: toPositiveInt(config.fallbackTimeoutMs, DEFAULTS.ttsTimeoutMs),
   };
 }
 
@@ -234,7 +247,7 @@ function applyCors(req, res, cfg) {
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Lang, X-Language');
-  res.setHeader('Access-Control-Expose-Headers', 'X-Cache');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Cache, X-Voice-Provider');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
@@ -321,41 +334,89 @@ async function handleTts(req, res, cfg, memoryCache) {
   }
   speed = Math.round(speed * 100) / 100;
 
-  if (!cfg.apiKey || !cfg.voiceId) return sendError(res, 503, 'not_configured');
-
-  const cacheKey = crypto
-    .createHash('sha256')
-    .update(JSON.stringify([text, lang, cfg.voiceId, cfg.ttsModel, speed]))
-    .digest('hex');
-
-  const sendAudio = (buffer, cacheState) => {
+  const sendAudio = (buffer, cacheState, provider) => {
     res.writeHead(200, {
       'Content-Type': 'audio/mpeg',
       'Content-Length': buffer.length,
       'Cache-Control': 'private, max-age=86400',
       'X-Cache': cacheState,
+      'X-Voice-Provider': provider,
     });
     res.end(buffer);
   };
 
-  const fromMemory = memoryCache.get(cacheKey);
-  if (fromMemory) {
-    // Refresh LRU position.
-    memoryCache.delete(cacheKey);
-    memoryCache.set(cacheKey, fromMemory);
-    return sendAudio(fromMemory, 'HIT');
+  const cacheKeyFor = (provider) =>
+    crypto
+      .createHash('sha256')
+      .update(
+        JSON.stringify(
+          provider === 'elevenlabs'
+            ? [provider, text, lang, cfg.voiceId, cfg.ttsModel, speed]
+            : [provider, text, lang, cfg.fallbackVoices[lang], speed],
+        ),
+      )
+      .digest('hex');
+
+  const readCache = async (cacheKey) => {
+    const fromMemory = memoryCache.get(cacheKey);
+    if (fromMemory) {
+      memoryCache.delete(cacheKey);
+      memoryCache.set(cacheKey, fromMemory);
+      return fromMemory;
+    }
+    try {
+      const fromDisk = await fsp.readFile(path.join(cfg.cacheDir, `${cacheKey}.mp3`));
+      if (fromDisk.length) {
+        remember(memoryCache, cacheKey, fromDisk, cfg.memoryCacheMaxEntries);
+        return fromDisk;
+      }
+    } catch {
+      /* cache miss */
+    }
+    return null;
+  };
+
+  const writeCache = (cacheKey, audio) => {
+    remember(memoryCache, cacheKey, audio, cfg.memoryCacheMaxEntries);
+    fsp
+      .mkdir(cfg.cacheDir, { recursive: true })
+      .then(() => fsp.writeFile(path.join(cfg.cacheDir, `${cacheKey}.mp3`), audio))
+      .catch(() => {}); // disk cache is best-effort
+  };
+
+  // Free fallback: keeps narration/assistant speaking when ElevenLabs
+  // credits run out or the key is missing. Returns true if audio was sent.
+  const tryFallback = async () => {
+    if (!cfg.fallbackEnabled) return false;
+    const cacheKey = cacheKeyFor('fallback');
+    const cached = await readCache(cacheKey);
+    if (cached) {
+      sendAudio(cached, 'HIT', 'fallback');
+      return true;
+    }
+    try {
+      const audio = await cfg.fallbackTtsImpl(text, lang, {
+        speed,
+        voices: cfg.fallbackVoices,
+        timeoutMs: cfg.fallbackTimeoutMs,
+      });
+      if (!audio?.length) return false;
+      writeCache(cacheKey, audio);
+      sendAudio(audio, 'MISS', 'fallback');
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  if (!cfg.apiKey || !cfg.voiceId) {
+    if (await tryFallback()) return;
+    return sendError(res, 503, 'not_configured');
   }
 
-  const cacheFile = path.join(cfg.cacheDir, `${cacheKey}.mp3`);
-  try {
-    const fromDisk = await fsp.readFile(cacheFile);
-    if (fromDisk.length) {
-      remember(memoryCache, cacheKey, fromDisk, cfg.memoryCacheMaxEntries);
-      return sendAudio(fromDisk, 'HIT');
-    }
-  } catch {
-    /* cache miss */
-  }
+  const cacheKey = cacheKeyFor('elevenlabs');
+  const cachedPrimary = await readCache(cacheKey);
+  if (cachedPrimary) return sendAudio(cachedPrimary, 'HIT', 'elevenlabs');
 
   const url =
     `${cfg.apiBaseUrl}/v1/text-to-speech/${encodeURIComponent(cfg.voiceId)}` +
@@ -389,25 +450,25 @@ async function handleTts(req, res, cfg, memoryCache) {
       cfg.ttsTimeoutMs,
     );
   } catch (err) {
+    if (await tryFallback()) return;
     return sendError(res, isTimeout(err) ? 504 : 502,
       isTimeout(err) ? 'upstream_timeout' : 'upstream_error');
   }
 
   if (!upstream.ok) {
     await upstream.text().catch(() => ''); // drain, never forward upstream body
+    if (await tryFallback()) return;
     return upstreamError(res, upstream.status);
   }
 
   const audio = Buffer.from(await upstream.arrayBuffer());
-  if (!audio.length) return sendError(res, 502, 'upstream_error');
+  if (!audio.length) {
+    if (await tryFallback()) return;
+    return sendError(res, 502, 'upstream_error');
+  }
 
-  remember(memoryCache, cacheKey, audio, cfg.memoryCacheMaxEntries);
-  fsp
-    .mkdir(cfg.cacheDir, { recursive: true })
-    .then(() => fsp.writeFile(cacheFile, audio))
-    .catch(() => {}); // disk cache is best-effort
-
-  return sendAudio(audio, 'MISS');
+  writeCache(cacheKey, audio);
+  return sendAudio(audio, 'MISS', 'elevenlabs');
 }
 
 function remember(cache, key, value, maxEntries) {
@@ -668,6 +729,7 @@ export function createHandler(config = {}) {
             model: cfg.ttsModel,
             ttsModel: cfg.ttsModel,
             sttModel: cfg.sttModel,
+            fallbackConfigured: cfg.fallbackEnabled,
           });
         }
         if (pathname === '/api/tts') {

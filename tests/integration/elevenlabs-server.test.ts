@@ -13,6 +13,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-ignore
 import { createServer } from '../../server/server.mjs';
 
+const FALLBACK_MP3 = Buffer.concat([
+  Buffer.from('ID3'),
+  Buffer.from([0xff, 0xfb, 0x90, 0x00]),
+  Buffer.alloc(32, 9),
+]);
+
 const FAKE_MP3 = Buffer.concat([
   Buffer.from('ID3'),
   Buffer.from([0xff, 0xfb, 0x90, 0x00]),
@@ -72,6 +78,11 @@ beforeAll(async () => {
         body,
       });
       if (req.url?.startsWith('/v1/text-to-speech/')) {
+        if (body.includes('QUOTA_EXCEEDED')) {
+          res.writeHead(429, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ detail: 'quota exceeded' }));
+          return;
+        }
         res.writeHead(200, { 'Content-Type': 'audio/mpeg' });
         res.end(FAKE_MP3);
       } else if (req.url === '/v1/speech-to-text') {
@@ -91,6 +102,7 @@ beforeAll(async () => {
   fs.mkdirSync(path.join(distDir, 'assets'));
   fs.writeFileSync(path.join(distDir, 'assets', 'app.js'), 'console.log(1)');
 
+  const fallbackTtsImpl = async () => FALLBACK_MP3;
   configured = createServer({
     env: {},
     apiKey: 'test-key-not-real',
@@ -98,10 +110,11 @@ beforeAll(async () => {
     apiBaseUrl: mockBaseUrl,
     cacheDir,
     distDir,
+    fallbackTtsImpl,
   });
   configuredUrl = await listen(configured);
 
-  unconfigured = createServer({ env: {}, apiBaseUrl: mockBaseUrl, cacheDir, distDir });
+  unconfigured = createServer({ env: {}, apiBaseUrl: mockBaseUrl, cacheDir, distDir, fallbackTtsImpl });
   unconfiguredUrl = await listen(unconfigured);
 });
 
@@ -150,6 +163,7 @@ describe('POST /api/tts', () => {
     expect(first.status).toBe(200);
     expect(first.headers.get('content-type')).toContain('audio/mpeg');
     expect(first.headers.get('x-cache')).toBe('MISS');
+    expect(first.headers.get('x-voice-provider')).toBe('elevenlabs');
     expect(Buffer.from(await first.arrayBuffer()).equals(FAKE_MP3)).toBe(true);
 
     const second = await fetch(`${configuredUrl}/api/tts`, {
@@ -207,15 +221,37 @@ describe('POST /api/tts', () => {
     }
   });
 
-  it('returns 503 when not configured', async () => {
+  it('serves free fallback audio when not configured', async () => {
     const res = await fetch(`${unconfiguredUrl}/api/tts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: 'مرحبا', lang: 'ar' }),
     });
-    expect(res.status).toBe(503);
-    const data = await res.json();
-    expect(data.error.code).toBe('not_configured');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-voice-provider')).toBe('fallback');
+    expect(Buffer.from(await res.arrayBuffer()).equals(FALLBACK_MP3)).toBe(true);
+  });
+
+  it('serves free fallback audio when ElevenLabs quota is exhausted (429)', async () => {
+    const payload = { text: 'QUOTA_EXCEEDED قصة قصيرة', lang: 'ar' };
+    const first = await fetch(`${configuredUrl}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    expect(first.status).toBe(200);
+    expect(first.headers.get('x-voice-provider')).toBe('fallback');
+    expect(first.headers.get('x-cache')).toBe('MISS');
+    expect(Buffer.from(await first.arrayBuffer()).equals(FALLBACK_MP3)).toBe(true);
+
+    const second = await fetch(`${configuredUrl}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    expect(second.status).toBe(200);
+    expect(second.headers.get('x-voice-provider')).toBe('fallback');
+    expect(Buffer.from(await second.arrayBuffer()).equals(FALLBACK_MP3)).toBe(true);
   });
 });
 
