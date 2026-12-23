@@ -1349,5 +1349,305 @@
     ],
     "contentVersion": 2,
     "quizId": "quiz-wishing-star"
+  },
+  {
+    "id": "story-nono-carrots",
+    "titleAr": "نونو الأرنب والجزر",
+    "titleEn": "Nono the Bunny and the Carrots",
+    "descriptionAr": "أرنب صغير يتعلم أن المشاركة تجعل الجزر ألذ والأصدقاء أسعد.",
+    "descriptionEn": "A baby bunny learns that sharing makes carrots tastier and friends happier.",
+    "coverEmoji": "🐰",
+    "coverImage": "./assets/illustrations/story-nono-carrots/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "الحيوانات",
+      "المشاركة"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1766700000000,
+    "chapters": [
+      {
+        "id": "story-nono-carrots-c1",
+        "titleAr": "الجزء الأول: جزر كثير",
+        "titleEn": "Part 1: Lots of Carrots",
+        "pages": [
+          {
+            "id": "story-nono-carrots-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🐰🥕",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-1.jpg",
+            "textAr": "نونو أرنب صغير أبيض. يحب الجزر كثيرًا! في يوم مشمس، وجد نونو جزرًا كثيرًا. واحد، اثنان، ثلاثة… عشرة! قال نونو: يا سلام! كل هذا الجزر لي!",
+            "textEn": "Nono is a little white bunny. He loves carrots so much! One sunny day, Nono found lots of carrots. One, two, three… ten! Nono said: Wow! All these carrots are mine!"
+          },
+          {
+            "id": "story-nono-carrots-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🦔🐤",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-1.jpg",
+            "textAr": "جاء القنفذ الصغير. قال: أنا جائع يا نونو. هل تعطيني جزرة؟ قال نونو: لا لا! هذا جزري أنا. وجاء الكتكوت الأصفر. قال: جزرة صغيرة؟ قال نونو: لا لا! هذا جزري أنا.",
+            "textEn": "The little hedgehog came. He said: I am hungry, Nono. Can I have a carrot? Nono said: No, no! These are my carrots. The yellow chick came. She said: A tiny carrot? Nono said: No, no! These are my carrots."
+          },
+          {
+            "id": "story-nono-carrots-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🐰🌳",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-1.jpg",
+            "textAr": "جلس نونو تحت الشجرة وحده. أكل جزرة. هم هم… لكنه لم يكن سعيدًا. نظر نونو إلى أصدقائه. كانوا حزينين. قلبه قال: طق طق… أنا لست سعيدًا وحدي.",
+            "textEn": "Nono sat alone under the tree. He ate a carrot. Yum, yum… but he was not happy. Nono looked at his friends. They were sad. His heart said: thump, thump… I am not happy alone."
+          }
+        ]
+      },
+      {
+        "id": "story-nono-carrots-c2",
+        "titleAr": "الجزء الثاني: فكرة جميلة",
+        "titleEn": "Part 2: A Lovely Idea",
+        "pages": [
+          {
+            "id": "story-nono-carrots-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "💡🥕",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-2.jpg",
+            "textAr": "فكر نونو وفكر. ثم ابتسم! قال: عندي فكرة! جزرة لي، وجزرة للقنفذ، وجزرة للكتكوت. واحد، اثنان، ثلاثة! هكذا يكون الجزر ألذ!",
+            "textEn": "Nono thought and thought. Then he smiled! He said: I have an idea! One carrot for me, one for Hedgehog, and one for Chick. One, two, three! Carrots taste better this way!"
+          },
+          {
+            "id": "story-nono-carrots-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🐰🦔🐤",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-2.jpg",
+            "textAr": "ركض نونو إلى أصدقائه: هوب هوب هوب! قال: آسف يا أصدقائي. تعالوا نأكل معًا! فرح القنفذ. فرح الكتكوت. وفرح نونو كثيرًا!",
+            "textEn": "Nono ran to his friends: hop, hop, hop! He said: I am sorry, my friends. Let us eat together! Hedgehog was happy. Chick was happy. And Nono was very happy!"
+          }
+        ]
+      },
+      {
+        "id": "story-nono-carrots-c3",
+        "titleAr": "الجزء الثالث: نزهة سعيدة",
+        "titleEn": "Part 3: A Happy Picnic",
+        "pages": [
+          {
+            "id": "story-nono-carrots-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🧺🥕",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-3.jpg",
+            "textAr": "جلس الأصدقاء على بساط صغير. أكلوا الجزر معًا: قضم قضم قضم! قال القنفذ: يمي! قال الكتكوت: يمي يمي! قال نونو: الجزر مع الأصدقاء ألذ بكثير!",
+            "textEn": "The friends sat on a little blanket. They ate carrots together: crunch, crunch, crunch! Hedgehog said: Yummy! Chick said: Yummy, yummy! Nono said: Carrots with friends are much yummier!"
+          },
+          {
+            "id": "story-nono-carrots-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "❤️🌞",
+            "illustrationImage": "./assets/illustrations/story-nono-carrots/chapter-3.jpg",
+            "textAr": "ضحك الأصدقاء تحت الشمس. قال نونو: من اليوم، أشارك دائمًا! لأن المشاركة تجعل القلب كبيرًا وسعيدًا. النهاية.",
+            "textEn": "The friends laughed under the sun. Nono said: From today, I will always share! Because sharing makes the heart big and happy. The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-nono-carrots"
+  },
+  {
+    "id": "story-soso-swim",
+    "titleAr": "سوسو السلحفاة وأول سباحة",
+    "titleEn": "Soso the Turtle's First Swim",
+    "descriptionAr": "سلحفاة صغيرة تخاف الماء، وتتعلم السباحة خطوة خطوة بشجاعة وصبر.",
+    "descriptionEn": "A baby turtle who fears water learns to swim step by step with courage and patience.",
+    "coverEmoji": "🐢",
+    "coverImage": "./assets/illustrations/story-soso-swim/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "الحيوانات",
+      "الشجاعة"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1766700000000,
+    "chapters": [
+      {
+        "id": "story-soso-swim-c1",
+        "titleAr": "الجزء الأول: أخاف الماء",
+        "titleEn": "Part 1: I Am Scared of Water",
+        "pages": [
+          {
+            "id": "story-soso-swim-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🐢💧",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-1.jpg",
+            "textAr": "سوسو سلحفاة صغيرة خضراء. تعيش قرب ماء أزرق جميل. كل السلاحف تسبح: بلش بلش! لكن سوسو تقول: أنا أخاف الماء!",
+            "textEn": "Soso is a little green turtle. She lives near pretty blue water. All the turtles swim: splash, splash! But Soso says: I am scared of water!"
+          },
+          {
+            "id": "story-soso-swim-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🐢👩",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-1.jpg",
+            "textAr": "قالت ماما: تعالي يا سوسو. خطوة صغيرة فقط. وضعت سوسو قدمًا صغيرة في الماء. بررر! الماء بارد! قالت ماما: أحسنتِ! خطوة واحدة تكفي اليوم.",
+            "textEn": "Mama said: Come, Soso. Just one tiny step. Soso put one little foot in the water. Brrr! The water is cold! Mama said: Well done! One step is enough for today."
+          },
+          {
+            "id": "story-soso-swim-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🐠💬",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-1.jpg",
+            "textAr": "جاءت السمكة البرتقالية. قالت: مرحبًا سوسو! الماء صديقنا. انظري إليّ: أسبح وأضحك! ابتسمت سوسو قليلًا. قالت: ربما… غدًا أحاول.",
+            "textEn": "The orange fish came. She said: Hello, Soso! Water is our friend. Look at me: I swim and laugh! Soso smiled a little. She said: Maybe… tomorrow I will try."
+          }
+        ]
+      },
+      {
+        "id": "story-soso-swim-c2",
+        "titleAr": "الجزء الثاني: خطوة خطوة",
+        "titleEn": "Part 2: Step by Step",
+        "pages": [
+          {
+            "id": "story-soso-swim-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🍃🐢",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-2.jpg",
+            "textAr": "في اليوم التالي، أمسكت سوسو ورقة خضراء. دخلت الماء ببطء: خطوة… خطوة… حركت قدميها: بادل بادل! قالت السمكة: هيا سوسو! أنتِ تسبحين!",
+            "textEn": "The next day, Soso held a green leaf. She went into the water slowly: step… step… She moved her feet: paddle, paddle! The fish said: Go, Soso! You are swimming!"
+          },
+          {
+            "id": "story-soso-swim-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "💦🐢",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-2.jpg",
+            "textAr": "بلش! وقعت سوسو في الماء. خافت قليلًا. ثم رفعت رأسها وضحكت: أنا بخير! حركت قدميها مرة أخرى: بادل بادل بادل!",
+            "textEn": "Splash! Soso fell into the water. She was a little scared. Then she lifted her head and laughed: I am okay! She moved her feet again: paddle, paddle, paddle!"
+          }
+        ]
+      },
+      {
+        "id": "story-soso-swim-c3",
+        "titleAr": "الجزء الثالث: أنا أسبح",
+        "titleEn": "Part 3: I Can Swim",
+        "pages": [
+          {
+            "id": "story-soso-swim-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🐢🏊",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-3.jpg",
+            "textAr": "سبحت سوسو مع ماما. سبحت سوسو مع السمكة. واحد، اثنان، ثلاثة… بلش بلش بلش! قالت سوسو بفرح: أنا أسبح! أنا أسبح!",
+            "textEn": "Soso swam with Mama. Soso swam with the fish. One, two, three… splash, splash, splash! Soso said happily: I can swim! I can swim!"
+          },
+          {
+            "id": "story-soso-swim-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌞❤️",
+            "illustrationImage": "./assets/illustrations/story-soso-swim/chapter-3.jpg",
+            "textAr": "قالت ماما: أنا فخورة بكِ يا سوسو. خطوة صغيرة كل يوم تصنع شيئًا كبيرًا. ابتسمت سوسو تحت الشمس. النهاية.",
+            "textEn": "Mama said: I am proud of you, Soso. One small step every day makes something big. Soso smiled under the sun. The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-soso-swim"
+  },
+  {
+    "id": "story-mishmish-ball",
+    "titleAr": "مشمش القطة والكرة الحمراء",
+    "titleEn": "Mishmish the Kitten and the Red Ball",
+    "descriptionAr": "قطة صغيرة تضيع كرتها الحمراء، وأصدقاؤها يساعدونها في البحث عنها.",
+    "descriptionEn": "A little kitten loses her red ball, and her friends help her look for it.",
+    "coverEmoji": "🐱",
+    "coverImage": "./assets/illustrations/story-mishmish-ball/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "الحيوانات",
+      "الأصدقاء"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1766700000000,
+    "chapters": [
+      {
+        "id": "story-mishmish-ball-c1",
+        "titleAr": "الجزء الأول: أين الكرة؟",
+        "titleEn": "Part 1: Where Is the Ball?",
+        "pages": [
+          {
+            "id": "story-mishmish-ball-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🐱🔴",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-1.jpg",
+            "textAr": "مشمش قطة صغيرة برتقالية. عندها كرة حمراء كبيرة. تحب مشمش الكرة كثيرًا! تلعب بها كل يوم: بوم بوم بوم!",
+            "textEn": "Mishmish is a little orange kitten. She has a big red ball. Mishmish loves her ball so much! She plays with it every day: bounce, bounce, bounce!"
+          },
+          {
+            "id": "story-mishmish-ball-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🔴🌿",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-1.jpg",
+            "textAr": "في يوم، تدحرجت الكرة بعيدًا… بعيدًا… إلى الشجيرات! ركضت مشمش: مياو مياو! أين كرتي؟ أين الكرة الحمراء؟ بحثت هنا وهناك. لا كرة!",
+            "textEn": "One day, the ball rolled away… away… into the bushes! Mishmish ran: meow, meow! Where is my ball? Where is the red ball? She looked here and there. No ball!"
+          },
+          {
+            "id": "story-mishmish-ball-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🐭🦆",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-1.jpg",
+            "textAr": "حزنت مشمش. جاء الفأر الصغير والبطة الصغيرة. قالا: لا تحزني يا مشمش! نحن نساعدك. نبحث معًا: واحد، اثنان، ثلاثة… هيا!",
+            "textEn": "Mishmish was sad. The little mouse and the duckling came. They said: Do not be sad, Mishmish! We will help you. We will look together: one, two, three… go!"
+          }
+        ]
+      },
+      {
+        "id": "story-mishmish-ball-c2",
+        "titleAr": "الجزء الثاني: نبحث معًا",
+        "titleEn": "Part 2: Looking Together",
+        "pages": [
+          {
+            "id": "story-mishmish-ball-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🐭🌸",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-2.jpg",
+            "textAr": "بحث الفأر تحت الزهور. قال: لا كرة هنا! بحثت البطة قرب الماء. قالت: لا كرة هنا! بحثت مشمش تحت الشجرة. قالت: لا كرة هنا!",
+            "textEn": "Mouse looked under the flowers. He said: No ball here! Duckling looked near the water. She said: No ball here! Mishmish looked under the tree. She said: No ball here!"
+          },
+          {
+            "id": "story-mishmish-ball-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "👀🌿",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-2.jpg",
+            "textAr": "ثم قال الفأر: انظروا! شيء أحمر هناك! ركض الأصدقاء معًا: ركض ركض ركض! هل هي الكرة؟ هل هي الكرة الحمراء؟",
+            "textEn": "Then Mouse said: Look! Something red over there! The friends ran together: run, run, run! Is it the ball? Is it the red ball?"
+          }
+        ]
+      },
+      {
+        "id": "story-mishmish-ball-c3",
+        "titleAr": "الجزء الثالث: وجدنا الكرة",
+        "titleEn": "Part 3: We Found the Ball",
+        "pages": [
+          {
+            "id": "story-mishmish-ball-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🔴🎉",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-3.jpg",
+            "textAr": "نعم! الكرة الحمراء تحت الشجيرة! فرحت مشمش: مياو! وجدنا الكرة! شكرًا يا أصدقائي! قال الفأر والبطة: الأصدقاء يساعدون دائمًا!",
+            "textEn": "Yes! The red ball was under the bush! Mishmish was happy: Meow! We found the ball! Thank you, my friends! Mouse and Duckling said: Friends always help!"
+          },
+          {
+            "id": "story-mishmish-ball-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🐱🐭🦆",
+            "illustrationImage": "./assets/illustrations/story-mishmish-ball/chapter-3.jpg",
+            "textAr": "لعب الأصدقاء بالكرة معًا: بوم بوم بوم! ضحكوا كثيرًا في الحديقة. قالت مشمش: اللعب مع الأصدقاء أجمل لعب! النهاية.",
+            "textEn": "The friends played with the ball together: bounce, bounce, bounce! They laughed a lot in the garden. Mishmish said: Playing with friends is the best play! The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-mishmish-ball"
   }
 ]

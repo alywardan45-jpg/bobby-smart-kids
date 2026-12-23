@@ -1360,5 +1360,224 @@
         "skill": "reading-comprehension"
       }
     ]
+  },
+  {
+    "id": "quiz-nono-carrots",
+    "titleAr": "اختبار قصة نونو الأرنب والجزر",
+    "titleEn": "Nono the Bunny and the Carrots Quiz",
+    "storyId": "story-nono-carrots",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1766700000000,
+    "questions": [
+      {
+        "id": "q-nono-carrots-1",
+        "type": "mcq",
+        "promptAr": "ماذا وجد نونو؟",
+        "promptEn": "What did Nono find?",
+        "optionsAr": [
+          "🥕 جزرًا كثيرًا",
+          "🍎 تفاحًا",
+          "🍌 موزًا"
+        ],
+        "optionsEn": [
+          "🥕 Lots of carrots",
+          "🍎 Apples",
+          "🍌 Bananas"
+        ],
+        "correctAnswer": "🥕 جزرًا كثيرًا",
+        "explanationAr": "أحسنت! وجد نونو جزرًا كثيرًا.",
+        "explanationEn": "Well done! Nono found lots of carrots.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-nono-carrots-2",
+        "type": "mcq",
+        "promptAr": "لماذا حزن نونو؟",
+        "promptEn": "Why was Nono sad?",
+        "optionsAr": [
+          "🐰 أكل وحده وأصدقاؤه حزينون",
+          "🌧️ نزل المطر",
+          "😴 كان نعسانًا"
+        ],
+        "optionsEn": [
+          "🐰 He ate alone and his friends were sad",
+          "🌧️ It rained",
+          "😴 He was sleepy"
+        ],
+        "correctAnswer": "🐰 أكل وحده وأصدقاؤه حزينون",
+        "explanationAr": "صحيح! الأكل وحده ليس سعيدًا.",
+        "explanationEn": "Correct! Eating alone is not happy.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-nono-carrots-3",
+        "type": "mcq",
+        "promptAr": "ماذا تعلم نونو؟",
+        "promptEn": "What did Nono learn?",
+        "optionsAr": [
+          "❤️ المشاركة تجعل القلب سعيدًا",
+          "🏃 الركض بسرعة",
+          "🌳 النوم تحت الشجرة"
+        ],
+        "optionsEn": [
+          "❤️ Sharing makes the heart happy",
+          "🏃 Running fast",
+          "🌳 Sleeping under the tree"
+        ],
+        "correctAnswer": "❤️ المشاركة تجعل القلب سعيدًا",
+        "explanationAr": "رائع! المشاركة جميلة.",
+        "explanationEn": "Great! Sharing is lovely.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-soso-swim",
+    "titleAr": "اختبار قصة سوسو السلحفاة وأول سباحة",
+    "titleEn": "Soso the Turtle's First Swim Quiz",
+    "storyId": "story-soso-swim",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1766700000000,
+    "questions": [
+      {
+        "id": "q-soso-swim-1",
+        "type": "mcq",
+        "promptAr": "مم كانت سوسو تخاف؟",
+        "promptEn": "What was Soso scared of?",
+        "optionsAr": [
+          "💧 الماء",
+          "🌞 الشمس",
+          "🐠 السمكة"
+        ],
+        "optionsEn": [
+          "💧 Water",
+          "🌞 The sun",
+          "🐠 The fish"
+        ],
+        "correctAnswer": "💧 الماء",
+        "explanationAr": "أحسنت! كانت تخاف الماء.",
+        "explanationEn": "Well done! She was scared of water.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-soso-swim-2",
+        "type": "mcq",
+        "promptAr": "كيف تعلمت سوسو السباحة؟",
+        "promptEn": "How did Soso learn to swim?",
+        "optionsAr": [
+          "🐢 خطوة صغيرة كل يوم",
+          "🚀 قفزت مرة واحدة",
+          "😴 نامت كثيرًا"
+        ],
+        "optionsEn": [
+          "🐢 One small step every day",
+          "🚀 She jumped once",
+          "😴 She slept a lot"
+        ],
+        "correctAnswer": "🐢 خطوة صغيرة كل يوم",
+        "explanationAr": "صحيح! خطوة خطوة.",
+        "explanationEn": "Correct! Step by step.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-soso-swim-3",
+        "type": "mcq",
+        "promptAr": "ماذا قالت سوسو في النهاية؟",
+        "promptEn": "What did Soso say at the end?",
+        "optionsAr": [
+          "🏊 أنا أسبح!",
+          "😢 أنا حزينة",
+          "🏠 أريد البيت"
+        ],
+        "optionsEn": [
+          "🏊 I can swim!",
+          "😢 I am sad",
+          "🏠 I want home"
+        ],
+        "correctAnswer": "🏊 أنا أسبح!",
+        "explanationAr": "رائع! سوسو شجاعة.",
+        "explanationEn": "Great! Soso is brave.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-mishmish-ball",
+    "titleAr": "اختبار قصة مشمش القطة والكرة الحمراء",
+    "titleEn": "Mishmish the Kitten and the Red Ball Quiz",
+    "storyId": "story-mishmish-ball",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1766700000000,
+    "questions": [
+      {
+        "id": "q-mishmish-ball-1",
+        "type": "mcq",
+        "promptAr": "ما لون كرة مشمش؟",
+        "promptEn": "What color is Mishmish's ball?",
+        "optionsAr": [
+          "🔴 أحمر",
+          "🔵 أزرق",
+          "🟢 أخضر"
+        ],
+        "optionsEn": [
+          "🔴 Red",
+          "🔵 Blue",
+          "🟢 Green"
+        ],
+        "correctAnswer": "🔴 أحمر",
+        "explanationAr": "أحسنت! الكرة حمراء.",
+        "explanationEn": "Well done! The ball is red.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-mishmish-ball-2",
+        "type": "mcq",
+        "promptAr": "من ساعد مشمش؟",
+        "promptEn": "Who helped Mishmish?",
+        "optionsAr": [
+          "🐭🦆 الفأر والبطة",
+          "🐶 الكلب",
+          "🐦 العصفور"
+        ],
+        "optionsEn": [
+          "🐭🦆 Mouse and Duckling",
+          "🐶 The dog",
+          "🐦 The bird"
+        ],
+        "correctAnswer": "🐭🦆 الفأر والبطة",
+        "explanationAr": "صحيح! الأصدقاء ساعدوها.",
+        "explanationEn": "Correct! Her friends helped her.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-mishmish-ball-3",
+        "type": "mcq",
+        "promptAr": "أين وجدوا الكرة؟",
+        "promptEn": "Where did they find the ball?",
+        "optionsAr": [
+          "🌿 تحت الشجيرة",
+          "💧 في الماء",
+          "🌳 فوق الشجرة"
+        ],
+        "optionsEn": [
+          "🌿 Under the bush",
+          "💧 In the water",
+          "🌳 On the tree"
+        ],
+        "correctAnswer": "🌿 تحت الشجيرة",
+        "explanationAr": "رائع! وجدوها تحت الشجيرة.",
+        "explanationEn": "Great! They found it under the bush.",
+        "skill": "reading-comprehension"
+      }
+    ]
   }
 ]
