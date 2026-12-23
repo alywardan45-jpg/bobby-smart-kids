@@ -922,5 +922,224 @@
         "skill": "values"
       }
     ]
+  },
+  {
+    "id": "quiz-lighthouse-key",
+    "titleAr": "اختبار قصة مفتاح المنارة القديمة",
+    "titleEn": "The Old Lighthouse Key Quiz",
+    "storyId": "story-lighthouse-key",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766500000000,
+    "questions": [
+      {
+        "id": "q-lighthouse-key-1",
+        "type": "mcq",
+        "promptAr": "أين وجد الأصدقاء المفتاح النحاسي؟",
+        "promptEn": "Where did the friends find the brass key?",
+        "optionsAr": [
+          "🪨 في تجويف خلف حجر مختلف اللون في كهف المدّ",
+          "🍾 داخل الزجاجة الخضراء",
+          "🏠 في بيت الحارس العجوز"
+        ],
+        "optionsEn": [
+          "🪨 In a hollow behind a different-colored stone in the tide cave",
+          "🍾 Inside the green bottle",
+          "🏠 In the old keeper's house"
+        ],
+        "correctAnswer": "🪨 في تجويف خلف حجر مختلف اللون في كهف المدّ",
+        "explanationAr": "أحسنت! عدّت سلمى الخطوات عكس التيار فوجدت الحجر المختلف والمفتاح خلفه.",
+        "explanationEn": "Well done! Salma counted steps against the current and found the stone and the key behind it.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-lighthouse-key-2",
+        "type": "mcq",
+        "promptAr": "لماذا أخفى الجد المفتاح الاحتياطي؟",
+        "promptEn": "Why did Grandfather hide the spare key?",
+        "optionsAr": [
+          "🔑 بعد محاولة لصوص سرقة عدسة المنارة",
+          "🎁 لأنه نسي مكانه",
+          "🌊 لأن البحر أخذه"
+        ],
+        "optionsEn": [
+          "🔑 After thieves tried to steal the lighthouse lens",
+          "🎁 Because he forgot where it was",
+          "🌊 Because the sea took it"
+        ],
+        "correctAnswer": "🔑 بعد محاولة لصوص سرقة عدسة المنارة",
+        "explanationAr": "صحيح! أخفاه لحماية العدسة واختبر من سيحمي المنارة بعده.",
+        "explanationEn": "Correct! He hid it to protect the lens and test who would guard the lighthouse after him.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-lighthouse-key-3",
+        "type": "mcq",
+        "promptAr": "ما الدرس الذي كتبه الأصدقاء على باب المنارة؟",
+        "promptEn": "What lesson did the friends write on the lighthouse door?",
+        "optionsAr": [
+          "💡 النور الذي نحميه معًا لا تطفئه عاصفة",
+          "🚢 السفن تصل دائمًا في وقتها",
+          "🌧️ المطر يغسل الوجوه"
+        ],
+        "optionsEn": [
+          "💡 A light we guard together, no storm can put out",
+          "🚢 Ships always arrive on time",
+          "🌧️ Rain washes faces"
+        ],
+        "correctAnswer": "💡 النور الذي نحميه معًا لا تطفئه عاصفة",
+        "explanationAr": "رائع! العمل الجماعي هو سر حماية النور.",
+        "explanationEn": "Great! Teamwork is the secret of guarding the light.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-clockmaker-apprentice",
+    "titleAr": "اختبار قصة تلميذ صانع الساعات",
+    "titleEn": "The Clockmaker's Apprentice Quiz",
+    "storyId": "story-clockmaker-apprentice",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766500000000,
+    "questions": [
+      {
+        "id": "q-clockmaker-apprentice-1",
+        "type": "mcq",
+        "promptAr": "ما سبب توقف ساعة البرج؟",
+        "promptEn": "Why did the tower clock stop?",
+        "optionsAr": [
+          "🐦 ريشة من عش عصفور عالقة بين التروس",
+          "⚙️ كسر في الترس الكبير",
+          "🔋 نفدت بطاريتها"
+        ],
+        "optionsEn": [
+          "🐦 A feather from a bird's nest stuck between the gears",
+          "⚙️ A broken great gear",
+          "🔋 Its battery ran out"
+        ],
+        "correctAnswer": "🐦 ريشة من عش عصفور عالقة بين التروس",
+        "explanationAr": "أحسنت! أصغر الأشياء قد توقف أكبر الآلات إن أهملناها.",
+        "explanationEn": "Well done! The smallest things can stop the biggest machines if neglected.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-clockmaker-apprentice-2",
+        "type": "mcq",
+        "promptAr": "ماذا تعلّم رامي من معلمه؟",
+        "promptEn": "What did Rami learn from his teacher?",
+        "optionsAr": [
+          "👂 الاستماع والصبر والدقة قبل الإصلاح",
+          "🏃 الإصلاح بسرعة دائمًا",
+          "🔧 فك كل التروس فورًا"
+        ],
+        "optionsEn": [
+          "👂 Listening, patience, and precision before fixing",
+          "🏃 Always fixing quickly",
+          "🔧 Undoing all gears at once"
+        ],
+        "correctAnswer": "👂 الاستماع والصبر والدقة قبل الإصلاح",
+        "explanationAr": "صحيح! العجلة كسرت أكثر مما أصلحت.",
+        "explanationEn": "Correct! Haste broke more than it mended.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-clockmaker-apprentice-3",
+        "type": "mcq",
+        "promptAr": "لماذا كتب رامي دفترًا للساعة؟",
+        "promptEn": "Why did Rami keep a notebook for the clock?",
+        "optionsAr": [
+          "📓 ليتابع الصيانة بانتظام ولا يهملها",
+          "✏️ ليرسم صورًا",
+          "📚 ليدرس دروسه"
+        ],
+        "optionsEn": [
+          "📓 To track maintenance regularly and never neglect it",
+          "✏️ To draw pictures",
+          "📚 To study his lessons"
+        ],
+        "correctAnswer": "📓 ليتابع الصيانة بانتظام ولا يهملها",
+        "explanationAr": "رائع! الصيانة الصادقة أهم من لحظة الفرح.",
+        "explanationEn": "Great! Honest maintenance matters more than a moment of joy.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-desert-star-map",
+    "titleAr": "اختبار قصة خريطة نجوم الصحراء",
+    "titleEn": "The Desert Star Map Quiz",
+    "storyId": "story-desert-star-map",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766500000000,
+    "questions": [
+      {
+        "id": "q-desert-star-map-1",
+        "type": "mcq",
+        "promptAr": "كيف عرفت ليلى أن عاصفة قادمة؟",
+        "promptEn": "How did Layla know a storm was coming?",
+        "optionsAr": [
+          "🌪️ من الريح الغريبة والغبار الأحمر وقلق الجمال",
+          "📻 من نشرة الطقس",
+          "🐪 من صوت الجمال فقط"
+        ],
+        "optionsEn": [
+          "🌪️ From the strange wind, red dust, and restless camels",
+          "📻 From a weather forecast",
+          "🐪 From camel sounds only"
+        ],
+        "correctAnswer": "🌪️ من الريح الغريبة والغبار الأحمر وقلق الجمال",
+        "explanationAr": "أحسنت! ملاحظتها الدقيقة أنقذت القافلة.",
+        "explanationEn": "Well done! Her careful observation saved the caravan.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-desert-star-map-2",
+        "type": "mcq",
+        "promptAr": "كيف وجدت ليلى الماء في الطريق؟",
+        "promptEn": "How did Layla find water on the way?",
+        "optionsAr": [
+          "🐝 تتبعت النحل صباحًا حتى البئر المخفية",
+          "🗺️ من خريطة ورقية",
+          "🌧️ نزل المطر"
+        ],
+        "optionsEn": [
+          "🐝 She followed bees in the morning to the hidden well",
+          "🗺️ From a paper map",
+          "🌧️ Rain fell"
+        ],
+        "correctAnswer": "🐝 تتبعت النحل صباحًا حتى البئر المخفية",
+        "explanationAr": "صحيح! حيث تطير النحلات صباحًا يوجد ماء قريب.",
+        "explanationEn": "Correct! Where bees fly in the morning, water is near.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-desert-star-map-3",
+        "type": "mcq",
+        "promptAr": "ما لقب ليلى في الصحراء؟",
+        "promptEn": "What was Layla's nickname in the desert?",
+        "optionsAr": [
+          "⭐ دليلة النجوم",
+          "🐪 سريعة الجمال",
+          "🌴 بنت الواحة"
+        ],
+        "optionsEn": [
+          "⭐ Guide of the Stars",
+          "🐪 Fastest Camel",
+          "🌴 Daughter of the Oasis"
+        ],
+        "correctAnswer": "⭐ دليلة النجوم",
+        "explanationAr": "رائع! من يقرأ السماء لا يضيع في الأرض.",
+        "explanationEn": "Great! Whoever reads the sky will not be lost on earth.",
+        "skill": "reading-comprehension"
+      }
+    ]
   }
 ]

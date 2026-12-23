@@ -677,5 +677,326 @@
     ],
     "contentVersion": 4,
     "quizId": "quiz-bobby-star"
+  },
+  {
+    "id": "story-lighthouse-key",
+    "titleAr": "مفتاح المنارة القديمة",
+    "titleEn": "The Key of the Old Lighthouse",
+    "descriptionAr": "مغامرة غامضة على شاطئ البحر: ثلاثة أصدقاء يبحثون عن مفتاح منارة مهجورة قبل أن تصل سفينة جدهم في العاصفة.",
+    "descriptionEn": "A seaside mystery: three friends hunt for the key of an abandoned lighthouse before their grandfather's ship arrives in the storm.",
+    "coverEmoji": "🗼",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص المغامرات",
+    "tags": [
+      "المغامرة",
+      "الشجاعة",
+      "العمل الجماعي"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766500000000,
+    "chapters": [
+      {
+        "id": "story-lighthouse-key-c1",
+        "titleAr": "الجزء الأول: رسالة في زجاجة",
+        "titleEn": "Part 1: A Message in a Bottle",
+        "pages": [
+          {
+            "id": "story-lighthouse-key-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🌊🍾",
+            "textAr": "في صباحٍ عاصف على شاطئ قرية النورس، وجدت سلمى زجاجة خضراء تدحرجها الأمواج. داخلها ورقة صفراء مكتوب عليها بخط مرتجف: «حين تنطفئ المنارة، يضيع الطريق. المفتاح حيث تنام الشمس في حضن الصخرة». نظرت سلمى إلى أخيها عمر وصديقهما يوسف وقالت: سفينة جدي تصل الليلة، والمنارة مطفأة منذ سنوات!",
+            "textEn": "On a stormy morning at Seagull Village beach, Salma found a green bottle rolled by the waves. Inside was a yellow paper with shaky writing: “When the lighthouse goes dark, the road is lost. The key sleeps where the sun rests in the rock's embrace.” Salma looked at her brother Omar and their friend Youssef: Grandfather's ship arrives tonight, and the lighthouse has been dark for years!"
+          },
+          {
+            "id": "story-lighthouse-key-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🧭🗺️",
+            "textAr": "ركض الثلاثة إلى بيت الحارس العجوز عم سالم، فأخرج خريطة قديمة مرسومة على قماش. قال: جدكم كان حارس المنارة، وأخفى المفتاح الاحتياطي بعد أن حاول لصوص سرقة عدسة المنارة الثمينة. لم يخبر أحدًا بمكانه، لكنه ترك الألغاز لمن يفكر بقلبه وعقله معًا.",
+            "textEn": "The three ran to old keeper Uncle Salem, who brought out an old cloth map. He said: Your grandfather guarded the lighthouse and hid the spare key after thieves tried to steal its precious lens. He told no one where, but left riddles for whoever thinks with heart and mind together."
+          },
+          {
+            "id": "story-lighthouse-key-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🌅🪨",
+            "textAr": "قرأت سلمى اللغز مرة أخرى: «حيث تنام الشمس في حضن الصخرة». قال عمر: الشمس تنام عند الغروب في جهة الغرب! وأشار يوسف إلى صخرة النورس الكبيرة غرب القرية، التي تشبه ذراعين تحتضنان قرص الشمس كل مساء. حملوا مصابيحهم وحبالهم وانطلقوا قبل أن يشتد المطر.",
+            "textEn": "Salma read the riddle again: “where the sun sleeps in the rock's embrace.” Omar said: The sun sleeps at sunset, in the west! Youssef pointed to the great Seagull Rock west of the village, shaped like two arms hugging the sun each evening. They grabbed lanterns and ropes and set off before the rain grew heavier."
+          }
+        ]
+      },
+      {
+        "id": "story-lighthouse-key-c2",
+        "titleAr": "الجزء الثاني: كهف المدّ",
+        "titleEn": "Part 2: The Tide Cave",
+        "pages": [
+          {
+            "id": "story-lighthouse-key-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🦀🌊",
+            "textAr": "عند الصخرة وجدوا فتحة ضيقة لا تظهر إلا حين ينحسر المدّ. زحف يوسف أولًا بمصباحه، فوجد جدران الكهف مرسومة بسفن ونجوم، وفي آخره صندوق خشبي صغير مقفل بقفل على شكل سمكة. لكن الصندوق كان فارغًا إلا من صدفة كبيرة تهمس حين تضعها على أذنك: «اسمع صوت البحر، وعدّ خطواتك عكس التيار».",
+            "textEn": "At the rock they found a narrow opening that appears only when the tide retreats. Youssef crawled in first with his lantern and found cave walls painted with ships and stars, and at the end a small wooden box locked with a fish-shaped lock. But the box was empty except for a big shell that whispered when held to the ear: “Listen to the sea, and count your steps against the current.”"
+          },
+          {
+            "id": "story-lighthouse-key-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "👣🔦",
+            "textAr": "بدأ المدّ يرتفع والماء يتسلل إلى الكهف! قال عمر بتوتر: علينا الخروج الآن. لكن سلمى عدّت الخطوات عكس اتجاه الماء المتدفق، فوجدت في الجدار حجرًا مختلف اللون. ضغطته فانفتح تجويف صغير فيه مفتاح نحاسي ثقيل على شكل منارة. صاح يوسف: وجدته! لكن الماء وصل إلى ركبهم، والفتحة تضيق.",
+            "textEn": "The tide began rising and water crept into the cave! Omar said nervously: We must leave now. But Salma counted steps against the flowing water and found a stone of a different color in the wall. She pressed it, and a small hollow opened holding a heavy brass key shaped like a lighthouse. Youssef shouted: Found it! But the water reached their knees and the opening was narrowing."
+          },
+          {
+            "id": "story-lighthouse-key-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🤝🪢",
+            "textAr": "ربط عمر الحبل حول صخرة خارج الكهف، ومدّه إلى الداخل. خرجوا واحدًا تلو الآخر ممسكين بالحبل، وسلمى ترفع المفتاح فوق رأسها حتى لا يبتل. حين وصلوا إلى الشاطئ، كانت السماء سوداء والبرق يلمع، وصوت بوق سفينة بعيدة يخترق العاصفة. صرخت سلمى: إنها سفينة جدي! إلى المنارة بسرعة!",
+            "textEn": "Omar tied the rope around a rock outside the cave and passed it in. They climbed out one by one holding the rope, Salma lifting the key above her head to keep it dry. When they reached the beach, the sky was black, lightning flashed, and a distant ship's horn pierced the storm. Salma cried: It's Grandfather's ship! To the lighthouse, quickly!"
+          }
+        ]
+      },
+      {
+        "id": "story-lighthouse-key-c3",
+        "titleAr": "الجزء الثالث: نور يعود",
+        "titleEn": "Part 3: The Light Returns",
+        "pages": [
+          {
+            "id": "story-lighthouse-key-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🗼🔑",
+            "textAr": "صعد الثلاثة درجات المنارة المئة وهم يلهثون، وفتح المفتاح النحاسي باب غرفة العدسة بصوت صرير طويل. كانت العدسة سليمة تحت غبار السنين! نظفها يوسف بقميصه، وأدار عمر عجلة الزيت، وأشعلت سلمى الفتيل بيد ثابتة رغم ارتجاف قلبها.",
+            "textEn": "The three climbed the lighthouse's hundred steps, panting, and the brass key opened the lens-room door with a long creak. The lens was intact under years of dust! Youssef cleaned it with his shirt, Omar turned the oil wheel, and Salma lit the wick with a steady hand despite her pounding heart."
+          },
+          {
+            "id": "story-lighthouse-key-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "💡🚢",
+            "textAr": "انطلق شعاع ذهبي عظيم يشق الظلام ويدور فوق الأمواج. بعد دقائق، ردّت السفينة بثلاثة أبواق فرح، وابتعدت عن الصخور الخطرة نحو الميناء الآمن. تعانق الأصدقاء وهم يضحكون ويبكون في آن واحد، والمطر يغسل وجوههم.",
+            "textEn": "A great golden beam burst through the darkness, sweeping over the waves. Minutes later the ship answered with three joyful horns and steered away from the dangerous rocks toward the safe harbor. The friends hugged, laughing and crying at once, rain washing their faces."
+          },
+          {
+            "id": "story-lighthouse-key-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "👴⭐",
+            "textAr": "في الصباح، عانقهم الجد وقال: أخفيت المفتاح لأختبر من سيحمي المنارة بعدي، فوجدت ثلاثة حراس لا واحدًا. ومنذ ذلك اليوم، صار الأصدقاء يتناوبون على إضاءة المنارة كل ليلة، وكتبوا على بابها: «النور الذي نحميه معًا، لا تطفئه عاصفة».",
+            "textEn": "In the morning, Grandfather hugged them and said: I hid the key to test who would guard the lighthouse after me, and I found three keepers, not one. From that day, the friends took turns lighting the lighthouse every night, and wrote on its door: “A light we guard together, no storm can put out.”"
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-lighthouse-key"
+  },
+  {
+    "id": "story-clockmaker-apprentice",
+    "titleAr": "تلميذ صانع الساعات",
+    "titleEn": "The Clockmaker's Apprentice",
+    "descriptionAr": "في مدينة قديمة تتوقف ساعتها الكبيرة عن الدق، يتعلم فتى صغير أن الوقت لا يُصلَح بالعجلة بل بالصبر والدقة.",
+    "descriptionEn": "In an old city whose great clock stops ticking, a young boy learns that time is fixed not by haste, but by patience and precision.",
+    "coverEmoji": "🕰️",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص الحكمة",
+    "tags": [
+      "الصبر",
+      "الدقة",
+      "الحكمة"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766500000000,
+    "chapters": [
+      {
+        "id": "story-clockmaker-apprentice-c1",
+        "titleAr": "الجزء الأول: المدينة التي توقفت",
+        "titleEn": "Part 1: The City That Stopped",
+        "pages": [
+          {
+            "id": "story-clockmaker-apprentice-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🏙️🕛",
+            "textAr": "في مدينة الأجراس، كانت الساعة الكبيرة في البرج تدق كل ساعة منذ مئة عام، فيفتح التجار محلاتهم ويذهب الأطفال إلى مدارسهم على دقاتها. وفي صباح يوم السوق، سكتت الساعة فجأة عند الثانية عشرة. اضطربت المدينة كلها، إلا صانع الساعات العجوز الحاج مراد، الذي قال بهدوء: كل شيء يتوقف لسبب، ومهمتنا أن نسمع السبب.",
+            "textEn": "In the City of Bells, the great tower clock had chimed every hour for a hundred years; merchants opened their shops and children went to school by its chimes. On market morning, the clock suddenly fell silent at twelve. The whole city panicked, except old clockmaker Haj Murad, who said calmly: Everything stops for a reason, and our job is to listen for it."
+          },
+          {
+            "id": "story-clockmaker-apprentice-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🧒🔧",
+            "textAr": "كان رامي، تلميذ الحاج مراد، في الثانية عشرة من عمره، سريع اليدين كثير العجلة. قال: أستطيع إصلاحها قبل الظهر! صعد البرج وفكّ التروس الكبيرة بسرعة، لكنه أسقط برغيًا صغيرًا في الظلام، وازدادت الساعة سكوتًا. نزل خجلًا، فابتسم معلمه: العجلة يا رامي تكسر أكثر مما تصلح.",
+            "textEn": "Rami, Haj Murad's apprentice, was twelve, quick-handed and always in a hurry. He said: I can fix it before noon! He climbed the tower and quickly undid the great gears, but dropped a tiny screw in the dark, and the clock grew even more silent. He came down ashamed, and his teacher smiled: Haste, Rami, breaks more than it mends."
+          },
+          {
+            "id": "story-clockmaker-apprentice-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🕯️👂",
+            "textAr": "في الليل، صعد الحاج مراد ورامي بمصباح زيت. قال العجوز: أغمض عينيك واستمع. سمع رامي صوتًا خافتًا: تِك… تِك… كأن قلب الساعة ما زال ينبض بضعف. قال المعلم: أحسنت. الآن نعرف أن العطل ليس في القلب، بل في الطريق إليه. تتبّع الصوت خطوة خطوة.",
+            "textEn": "At night, Haj Murad and Rami climbed with an oil lamp. The old man said: Close your eyes and listen. Rami heard a faint sound: tick… tick… as if the clock's heart still beat weakly. The teacher said: Well done. Now we know the fault is not in the heart, but in the road to it. Follow the sound step by step."
+          }
+        ]
+      },
+      {
+        "id": "story-clockmaker-apprentice-c2",
+        "titleAr": "الجزء الثاني: ترس الغبار",
+        "titleEn": "Part 2: The Dust Gear",
+        "pages": [
+          {
+            "id": "story-clockmaker-apprentice-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "⚙️🐦",
+            "textAr": "تتبع رامي الصوت حتى وجد عش عصفور صغير بين التروس، وريشة عالقة توقف العجلة الكبيرة. قال بدهشة: كل هذا التوقف بسبب ريشة؟! ضحك الحاج مراد: هكذا الحياة، أصغر الأشياء توقف أكبر الآلات إن أهملناها. نقل رامي العش برفق إلى نافذة البرج، ونظّف التروس واحدًا واحدًا بفرشاة ناعمة.",
+            "textEn": "Rami followed the sound until he found a small bird's nest between the gears, and a feather stuck stopping the great wheel. He said in amazement: All this stoppage because of a feather?! Haj Murad laughed: That is life; the smallest things stop the biggest machines if we neglect them. Rami gently moved the nest to the tower window and cleaned the gears one by one with a soft brush."
+          },
+          {
+            "id": "story-clockmaker-apprentice-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🔩🔍",
+            "textAr": "بقي البرغي الضائع. بحث رامي على ركبتيه بمصباحه، يقسّم الأرض إلى مربعات صغيرة كما علّمه معلمه، حتى لمع شيء في الزاوية. ركّب البرغي ببطء، وشدّه حتى شعر أنه في مكانه الصحيح تمامًا، لا أكثر ولا أقل. قال الحاج مراد: هذه هي الدقة؛ أن تعرف متى تتوقف يدك.",
+            "textEn": "The lost screw remained. Rami searched on his knees with his lamp, dividing the floor into small squares as his teacher had taught him, until something glinted in the corner. He fitted the screw slowly, tightening until it felt exactly right, no more, no less. Haj Murad said: That is precision; knowing when your hand should stop."
+          },
+          {
+            "id": "story-clockmaker-apprentice-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🕐🔔",
+            "textAr": "أدار رامي المفتاح الكبير ثلاث دورات، وحبس أنفاسه. تِك… تِك… تِك! ثم دقّت الساعة مرة واحدة، فخرج الناس إلى الشوارع يهتفون. لكن الحاج مراد رفع يده: لا تحتفلوا بعد، فالساعة تحتاج أن تدق غدًا وبعد غد أيضًا. الصيانة الصادقة أهم من لحظة الفرح.",
+            "textEn": "Rami turned the great key three times and held his breath. Tick… tick… tick! Then the clock chimed once, and people poured into the streets cheering. But Haj Murad raised his hand: Do not celebrate yet; the clock must chime tomorrow and the day after too. Honest maintenance matters more than a moment of joy."
+          }
+        ]
+      },
+      {
+        "id": "story-clockmaker-apprentice-c3",
+        "titleAr": "الجزء الثالث: درس الوقت",
+        "titleEn": "Part 3: The Lesson of Time",
+        "pages": [
+          {
+            "id": "story-clockmaker-apprentice-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "📓✏️",
+            "textAr": "منذ ذلك اليوم، صار رامي يكتب في دفتر صغير كل ما يفعله بالساعة: متى نظّف، ومتى زيّت، ومتى سمع صوتًا غريبًا. وصار يصعد البرج كل جمعة قبل أن يطلب منه أحد. قال التجار: صار الفتى العجول أهدأ من معلمه!",
+            "textEn": "From that day, Rami wrote in a small notebook everything he did to the clock: when he cleaned, when he oiled, when he heard a strange sound. He climbed the tower every Friday before anyone asked. The merchants said: The hasty boy has become calmer than his teacher!"
+          },
+          {
+            "id": "story-clockmaker-apprentice-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "👴🗝️",
+            "textAr": "بعد عام، سلّمه الحاج مراد مفتاح البرج وقال: الآن أنت حارس وقت المدينة. تذكّر: الوقت لا يحب من يطارده بعجلة، بل يحب من يحترمه بدقة. ابتسم رامي ونظر إلى الساعة تدق فوق المدينة كقلب كبير مطمئن.",
+            "textEn": "A year later, Haj Murad handed him the tower key and said: Now you are the keeper of the city's time. Remember: time does not love those who chase it in haste, but those who respect it with precision. Rami smiled and watched the clock chime above the city like a great, peaceful heart."
+          },
+          {
+            "id": "story-clockmaker-apprentice-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🌇🔔",
+            "textAr": "وما زالت ساعة مدينة الأجراس تدق حتى اليوم، ويقول كبارها لأحفادهم: اسألوا رامي، فهو يعرف أن إصلاح الأشياء العظيمة يبدأ بالاستماع، ويستمر بالصبر، وينجح بالدقة.",
+            "textEn": "The clock of the City of Bells still chimes today, and its elders tell their grandchildren: Ask Rami; he knows that fixing great things begins with listening, continues with patience, and succeeds with precision."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-clockmaker-apprentice"
+  },
+  {
+    "id": "story-desert-star-map",
+    "titleAr": "خريطة نجوم الصحراء",
+    "titleEn": "The Desert Star Map",
+    "descriptionAr": "رحلة قافلة صغيرة عبر الصحراء تتعلم فيها ليلى قراءة النجوم وإنقاذ قافلتها من العاصفة الرملية.",
+    "descriptionEn": "A small caravan journey across the desert where Layla learns to read the stars and saves her caravan from a sandstorm.",
+    "coverEmoji": "🐪",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص المغامرات",
+    "tags": [
+      "المغامرة",
+      "العلم",
+      "القيادة"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766500000000,
+    "chapters": [
+      {
+        "id": "story-desert-star-map-c1",
+        "titleAr": "الجزء الأول: بنت القافلة",
+        "titleEn": "Part 1: Daughter of the Caravan",
+        "pages": [
+          {
+            "id": "story-desert-star-map-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🏜️🐪",
+            "textAr": "كانت ليلى في الثانية عشرة، تسافر مع قافلة أبيها التي تحمل التمور والقماش بين واحات الصحراء. كانت تحفظ أسماء النجوم كما يحفظ غيرها أسماء الأصدقاء، لأن جدتها علّمتها: النجوم خريطة من لا يملك خريطة. ضحك بعض التجار: البنات والنجوم؟ لكن أباها قال: دعوها، فالعلم لا يعرف إلا من يطلبه.",
+            "textEn": "Layla was twelve, traveling with her father's caravan carrying dates and cloth between desert oases. She knew the stars' names as others know friends' names, because her grandmother had taught her: The stars are the map of those who have no map. Some merchants laughed: Girls and stars? But her father said: Leave her; knowledge knows only those who seek it."
+          },
+          {
+            "id": "story-desert-star-map-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🌌⭐",
+            "textAr": "في الليلة الثالثة، جلست ليلى ترسم النجوم على رمل ناعم بعصا صغيرة: هذا النجم القطبي يدل على الشمال دائمًا، وهذه مجموعة الجبار تتحرك كصياد في السماء. لاحظت أن ريحًا غريبة تهب من الشرق، وأن الجمال تقلق وترفع رؤوسها. قالت لأبيها: عاصفة رملية قادمة قبل الفجر، وعلينا تغيير الطريق.",
+            "textEn": "On the third night, Layla sat drawing stars on soft sand with a small stick: This North Star always points north, and Orion moves like a hunter in the sky. She noticed a strange wind blowing from the east, and the camels growing restless, lifting their heads. She told her father: A sandstorm is coming before dawn, and we must change our route."
+          },
+          {
+            "id": "story-desert-star-map-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🧔🌪️",
+            "textAr": "تردد قائد القافلة العجوز: الطريق المختصر يوفر يومًا كاملًا. لكن ليلى أشارت إلى الغبار الأحمر يتصاعد في الأفق، وإلى الطيور تهرب نحو الغرب. قال أبوها بحسم: نسمع لليلى هذه المرة. انحرفت القافلة نحو وادٍ صخري تحميه الجبال، بينما ابتلعت العاصفة الطريق المختصر كله.",
+            "textEn": "The old caravan leader hesitated: The shortcut saves a whole day. But Layla pointed to red dust rising on the horizon and birds fleeing westward. Her father said firmly: We listen to Layla this time. The caravan turned toward a rocky valley sheltered by mountains, while the storm swallowed the entire shortcut."
+          }
+        ]
+      },
+      {
+        "id": "story-desert-star-map-c2",
+        "titleAr": "الجزء الثاني: الوادي المفقود",
+        "titleEn": "Part 2: The Lost Valley",
+        "pages": [
+          {
+            "id": "story-desert-star-map-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🌫️🧭",
+            "textAr": "حين هدأت العاصفة، وجدت القافلة نفسها في وادٍ لا تعرفه، والرمال غطّت كل العلامات. خاف التجار: ضعنا! جلست ليلى هادئة تنتظر الليل، وقالت: الأرض تغيّرت، لكن السماء لا تكذب. حين ظهر النجم القطبي، حددت الشمال، ورسمت الطريق إلى واحة السدرة على قطعة قماش.",
+            "textEn": "When the storm calmed, the caravan found itself in an unfamiliar valley, sand covering every landmark. The merchants feared: We are lost! Layla sat calmly waiting for night and said: The land has changed, but the sky does not lie. When the North Star appeared, she found north and drew the route to Sidr Oasis on a piece of cloth."
+          },
+          {
+            "id": "story-desert-star-map-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "💧🐫",
+            "textAr": "في الطريق، نفد الماء تقريبًا، وبدأت الجمال تتباطأ. تذكّرت ليلى درس جدتها: حيث تطير النحلات صباحًا، يوجد ماء قريب. تتبعت سرب نحل صغير حتى وجدت بئرًا قديمة مخفية بين الصخور، حولها آثار أقدام قديمة. شربت القافلة وملأت القرب، وهتف التجار: نجونا!",
+            "textEn": "On the way, water nearly ran out and the camels slowed. Layla remembered her grandmother's lesson: Where bees fly in the morning, water is near. She followed a small swarm of bees until she found an old well hidden among rocks, with ancient footprints around it. The caravan drank and filled its waterskins, and the merchants cheered: We are saved!"
+          },
+          {
+            "id": "story-desert-star-map-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🌴🏕️",
+            "textAr": "عند الغروب، ظهرت نخلات واحة السدرة خضراء في الأفق. وصلت القافلة سالمة ببضاعتها كلها، بينما وصلت قافلة أخرى بعد يومين منهكة لأنها سلكت الطريق المختصر. قال قائد القافلة العجوز وهو يضع يده على كتف ليلى: كنت أظن الخبرة في الشعر الأبيض، فعلمتني أنها في العقل اليقظ.",
+            "textEn": "At sunset, the green palms of Sidr Oasis appeared on the horizon. The caravan arrived safely with all its goods, while another caravan arrived two days later exhausted for taking the shortcut. The old leader put his hand on Layla's shoulder: I thought experience lived in white hair; you taught me it lives in an alert mind."
+          }
+        ]
+      },
+      {
+        "id": "story-desert-star-map-c3",
+        "titleAr": "الجزء الثالث: دليلة النجوم",
+        "titleEn": "Part 3: Guide of the Stars",
+        "pages": [
+          {
+            "id": "story-desert-star-map-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "📜✨",
+            "textAr": "في الواحة، طلب شيخ التجار من ليلى أن تعلّم أبناء القوافل قراءة النجوم. فتحت مدرسة صغيرة تحت نخلة كبيرة، ترسم فيها الخرائط على الرمل كل مساء، وتقول لتلاميذها: من يقرأ السماء لا يضيع في الأرض.",
+            "textEn": "At the oasis, the merchants' elder asked Layla to teach caravan children to read the stars. She opened a small school under a great palm, drawing maps on the sand every evening, telling her students: Whoever reads the sky will not be lost on earth."
+          },
+          {
+            "id": "story-desert-star-map-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "👵💫",
+            "textAr": "كتبت ليلى رسالة إلى جدتها: «علّمتِني النجوم لعبًا، فصارت لي طريقًا ونجاة». ردت الجدة: «العلم الذي يشارك، يضيء لصاحبه ولغيره». ومنذ ذلك اليوم صار اسم ليلى في الصحراء: دليلة النجوم.",
+            "textEn": "Layla wrote to her grandmother: “You taught me the stars as a game, and they became my road and my rescue.” Her grandmother replied: “Knowledge that is shared lights the way for its owner and for others.” From that day, Layla's name in the desert became: Guide of the Stars."
+          },
+          {
+            "id": "story-desert-star-map-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🌠🐪",
+            "textAr": "وما زالت القوافل حتى اليوم، حين تضيع العلامات وتشتد الريح، تنظر إلى السماء وتتذكر فتاة صغيرة أثبتت أن العلم والشجاعة والهدوء أقوى من أي عاصفة.",
+            "textEn": "And caravans to this day, when landmarks vanish and winds rise, look up at the sky and remember a young girl who proved that knowledge, courage, and calm are stronger than any storm."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-desert-star-map"
   }
 ]
