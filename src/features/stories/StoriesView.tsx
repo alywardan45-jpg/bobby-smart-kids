@@ -516,10 +516,20 @@ export default function StoriesView() {
 
             {/* story text with karaoke highlight */}
             <div className="relative my-5 overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50/80 to-orange-50/60 p-6 text-center shadow-inner sm:p-8">
-              {currentPage.illustrationEmoji && (
-                <div key={`${chapterIdx}-${pageIdx}`} className="mb-4 text-6xl animate-pop drop-shadow">
-                  {currentPage.illustrationEmoji}
-                </div>
+              {currentPage.illustrationImage ? (
+                <img
+                  key={`${chapterIdx}-${pageIdx}`}
+                  src={currentPage.illustrationImage}
+                  alt={ar ? currentChapter.titleAr : currentChapter.titleEn}
+                  loading="lazy"
+                  className="mx-auto mb-5 aspect-[4/3] w-full max-w-xl rounded-2xl object-cover shadow-md animate-pop"
+                />
+              ) : (
+                currentPage.illustrationEmoji && (
+                  <div key={`${chapterIdx}-${pageIdx}`} className="mb-4 text-6xl animate-pop drop-shadow">
+                    {currentPage.illustrationEmoji}
+                  </div>
+                )
               )}
               <p dir={ar ? 'rtl' : 'ltr'} style={{ fontSize, lineHeight }} className="text-slate-800">
                 {words.map((w, i) => (

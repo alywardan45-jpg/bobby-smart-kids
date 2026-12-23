@@ -51,6 +51,7 @@ const StorySchema = z.object({
           textAr: SafeString,
           textEn: SafeString,
           illustrationEmoji: z.string().optional(),
+          illustrationImage: z.string().optional(),
           audioUrl: z.string().optional(),
         }),
       ),

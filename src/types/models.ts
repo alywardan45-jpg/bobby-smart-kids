@@ -54,6 +54,8 @@ export interface StoryPage {
   textAr: string;
   textEn: string;
   illustrationEmoji?: string;
+  /** Picture-book illustration shown above the page text (relative asset path). */
+  illustrationImage?: string;
   illustrationAssetId?: string;
   audioUrl?: string;
   audioAssetId?: string;
