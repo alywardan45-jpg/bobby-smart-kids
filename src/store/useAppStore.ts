@@ -66,6 +66,7 @@ export type AppRoute =
   | 'favorites'
   | 'achievements'
   | 'stories'
+  | 'lessons'
   | 'quizzes'
   | 'games'
   | 'bobby'

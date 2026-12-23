@@ -20,6 +20,7 @@ const StyleguideView = lazy(() => import('../features/styleguide/StyleguideView'
 const ParentDashboardView = lazy(() => import('../features/parent/ParentDashboardView'));
 const FavoritesView = lazy(() => import('../features/favorites/FavoritesView'));
 const AchievementsView = lazy(() => import('../features/achievements/AchievementsView'));
+const LessonsView = lazy(() => import('../features/lessons/LessonsView'));
 import WelcomeView from '../features/welcome/WelcomeView';
 
 function AmbientBackground() {
@@ -120,6 +121,7 @@ function AppShell() {
         favorites: 'favorites',
         achievements: 'achievements',
         stories: 'stories',
+        lessons: 'lessons',
         games: 'games',
         voice: 'voice',
         parent: 'parent',
@@ -342,6 +344,7 @@ function AppShell() {
 
   const desktopNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
+    { id: 'lessons', icon: '🎓', labelAr: 'الدروس التعليمية', labelEn: 'Lessons' },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
     { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
     { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'لوحة الأهل', labelEn: 'Parents' },
@@ -425,6 +428,7 @@ function AppShell() {
               {route === 'favorites' && <FavoritesView />}
               {route === 'achievements' && <AchievementsView />}
               {route === 'stories' && <StoriesView />}
+              {route === 'lessons' && <LessonsView />}
               {route === 'quizzes' && <QuizzesView />}
               {route === 'games' && <GamesView />}
               {route === 'bobby' && <BobbyLocalView />}
