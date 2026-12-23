@@ -1141,5 +1141,224 @@
         "skill": "reading-comprehension"
       }
     ]
+  },
+  {
+    "id": "quiz-moon-garden",
+    "titleAr": "اختبار قصة الأميرة ليان وحديقة القمر",
+    "titleEn": "Princess Layan and the Moon Garden Quiz",
+    "storyId": "story-moon-garden",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1766600000000,
+    "questions": [
+      {
+        "id": "q-moon-garden-1",
+        "type": "mcq",
+        "promptAr": "لماذا لم تتفتح أزهار حديقة القمر؟",
+        "promptEn": "Why did the Moon Garden flowers not bloom?",
+        "optionsAr": [
+          "💧 لأن نبع القمر توقف والأزهار عطشانة",
+          "🌧️ لأن المطر كان كثيرًا",
+          "🌙 لأن القمر اختفى"
+        ],
+        "optionsEn": [
+          "💧 Because the Moon Spring stopped and the flowers were thirsty",
+          "🌧️ Because there was too much rain",
+          "🌙 Because the moon disappeared"
+        ],
+        "correctAnswer": "💧 لأن نبع القمر توقف والأزهار عطشانة",
+        "explanationAr": "أحسنت! الماء هو سر تفتح الأزهار الفضية.",
+        "explanationEn": "Well done! Water is the secret of the silver flowers.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-moon-garden-2",
+        "type": "mcq",
+        "promptAr": "من ساعد ليان في دفع الحجر الكبير؟",
+        "promptEn": "Who helped Layan push the big stone?",
+        "optionsAr": [
+          "🦉 البومة والأرانب والسناجب",
+          "👑 الملك وحده",
+          "🦊 فلفل وحده"
+        ],
+        "optionsEn": [
+          "🦉 The owl, rabbits, and squirrels",
+          "👑 The king alone",
+          "🦊 Filfil alone"
+        ],
+        "correctAnswer": "🦉 البومة والأرانب والسناجب",
+        "explanationAr": "صحيح! التعاون يجعل الصعب سهلًا.",
+        "explanationEn": "Correct! Teamwork makes hard things easy.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-moon-garden-3",
+        "type": "mcq",
+        "promptAr": "ماذا تعلمت ليان في نهاية القصة؟",
+        "promptEn": "What did Layan learn at the end?",
+        "optionsAr": [
+          "💛 اللطف والشجاعة وأغنية القلب أجمل سحر",
+          "👗 الفستان الأزرق هو الأجمل",
+          "🌙 النوم مبكرًا دائمًا"
+        ],
+        "optionsEn": [
+          "💛 Kindness, courage, and a heart song are the loveliest magic",
+          "👗 A blue dress is the prettiest",
+          "🌙 Always sleep early"
+        ],
+        "correctAnswer": "💛 اللطف والشجاعة وأغنية القلب أجمل سحر",
+        "explanationAr": "رائع! هذا هو سحر القصة الحقيقي.",
+        "explanationEn": "Great! That is the story's true magic.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-pink-cloud-crown",
+    "titleAr": "اختبار قصة الأميرة ميرا وتاج الغيمة الوردية",
+    "titleEn": "Princess Mira and the Pink Cloud Crown Quiz",
+    "storyId": "story-pink-cloud-crown",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1766600000000,
+    "questions": [
+      {
+        "id": "q-pink-cloud-crown-1",
+        "type": "mcq",
+        "promptAr": "ماذا قال زقزوق لميرا في الصباح؟",
+        "promptEn": "What did Zaqzouq tell Mira in the morning?",
+        "optionsAr": [
+          "🌬️ الغيوم الصغيرة خائفة من الريح القوية",
+          "🎉 المهرجان أُلغي",
+          "👑 التاج اختفى"
+        ],
+        "optionsEn": [
+          "🌬️ The little clouds were afraid of the strong wind",
+          "🎉 The festival was cancelled",
+          "👑 The crown had disappeared"
+        ],
+        "correctAnswer": "🌬️ الغيوم الصغيرة خائفة من الريح القوية",
+        "explanationAr": "أحسنت! لكن ميرا لم تصغِ في البداية.",
+        "explanationEn": "Well done! But Mira did not listen at first.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-pink-cloud-crown-2",
+        "type": "mcq",
+        "promptAr": "كيف أعادت نجمة النوم التاج إلى ميرا؟",
+        "promptEn": "Why did the Sleep Star return the crown to Mira?",
+        "optionsAr": [
+          "💛 لأن ميرا تعلمت أن تصغي بقلبها",
+          "🎶 لأن ميرا غنت بصوت عالٍ",
+          "☁️ لأن الغيوم دفعتها"
+        ],
+        "optionsEn": [
+          "💛 Because Mira learned to listen with her heart",
+          "🎶 Because Mira sang loudly",
+          "☁️ Because the clouds pushed her"
+        ],
+        "correctAnswer": "💛 لأن ميرا تعلمت أن تصغي بقلبها",
+        "explanationAr": "صحيح! الإصغاء بلطف هو المفتاح.",
+        "explanationEn": "Correct! Listening kindly is the key.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-pink-cloud-crown-3",
+        "type": "mcq",
+        "promptAr": "ما أجمل سحر تعلمته ميرا؟",
+        "promptEn": "What lovely magic did Mira learn?",
+        "optionsAr": [
+          "👂 أن نصغي بلطف قبل أن نغني",
+          "💃 الرقص طوال اليوم",
+          "👗 فستان جديد كل يوم"
+        ],
+        "optionsEn": [
+          "👂 To listen kindly before we sing",
+          "💃 Dancing all day",
+          "👗 A new dress every day"
+        ],
+        "correctAnswer": "👂 أن نصغي بلطف قبل أن نغني",
+        "explanationAr": "رائع! الأميرة الحقيقية تسمع من حولها.",
+        "explanationEn": "Great! A true princess hears those around her.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-wishing-star",
+    "titleAr": "اختبار قصة الأميرة ريم ونجمة الأمنيات الصغيرة",
+    "titleEn": "Princess Reem and the Little Wishing Star Quiz",
+    "storyId": "story-wishing-star",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1766600000000,
+    "questions": [
+      {
+        "id": "q-wishing-star-1",
+        "type": "mcq",
+        "promptAr": "كم أمنية تستطيع النجمة الصغيرة تحقيقها؟",
+        "promptEn": "How many wishes could the little star grant?",
+        "optionsAr": [
+          "⭐ أمنية واحدة فقط",
+          "⭐⭐ أمنيتين",
+          "✨ أمنيات كثيرة"
+        ],
+        "optionsEn": [
+          "⭐ Only one wish",
+          "⭐⭐ Two wishes",
+          "✨ Many wishes"
+        ],
+        "correctAnswer": "⭐ أمنية واحدة فقط",
+        "explanationAr": "أحسنت! لذلك فكرت ريم جيدًا.",
+        "explanationEn": "Well done! That is why Reem thought carefully.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-wishing-star-2",
+        "type": "mcq",
+        "promptAr": "ماذا تمنت الأميرة ريم؟",
+        "promptEn": "What did Princess Reem wish for?",
+        "optionsAr": [
+          "💧 أن يعود الماء إلى بئر القرية",
+          "👗 فستانًا جديدًا",
+          "🐴 حصانًا يطير"
+        ],
+        "optionsEn": [
+          "💧 For water to return to the village well",
+          "👗 A new dress",
+          "🐴 A flying horse"
+        ],
+        "correctAnswer": "💧 أن يعود الماء إلى بئر القرية",
+        "explanationAr": "صحيح! اختارت مساعدة الآخرين.",
+        "explanationEn": "Correct! She chose to help others.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-wishing-star-3",
+        "type": "mcq",
+        "promptAr": "ماذا صارت ريم تسأل كل صباح؟",
+        "promptEn": "What did Reem ask every morning?",
+        "optionsAr": [
+          "💛 من أستطيع أن أساعد اليوم؟",
+          "👑 أين تاجي؟",
+          "⭐ أين النجمة؟"
+        ],
+        "optionsEn": [
+          "💛 Who can I help today?",
+          "👑 Where is my crown?",
+          "⭐ Where is the star?"
+        ],
+        "correctAnswer": "💛 من أستطيع أن أساعد اليوم؟",
+        "explanationAr": "رائع! العطاء نور لا ينطفئ.",
+        "explanationEn": "Great! Giving is a light that never goes out.",
+        "skill": "reading-comprehension"
+      }
+    ]
   }
 ]

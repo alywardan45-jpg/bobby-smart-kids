@@ -998,5 +998,326 @@
     ],
     "contentVersion": 1,
     "quizId": "quiz-desert-star-map"
+  },
+  {
+    "id": "story-moon-garden",
+    "titleAr": "الأميرة ليان وحديقة القمر",
+    "titleEn": "Princess Layan and the Moon Garden",
+    "descriptionAr": "أميرة صغيرة شجاعة تنقذ حديقة القمر السحرية بأغنية من قلبها ومساعدة صديقها الثعلب.",
+    "descriptionEn": "A brave little princess saves the magical Moon Garden with a song from her heart and help from her fox friend.",
+    "coverEmoji": "👑",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "السحر",
+      "اللطف"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1766600000000,
+    "chapters": [
+      {
+        "id": "story-moon-garden-c1",
+        "titleAr": "الجزء الأول: أزهار لا تتفتح",
+        "titleEn": "Part 1: Flowers That Would Not Bloom",
+        "pages": [
+          {
+            "id": "story-moon-garden-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "👑🌙",
+            "textAr": "في مملكة صغيرة فوق التلال، عاشت الأميرة ليان، وكانت تحب حديقة القمر خلف القصر. كل ليلة تتفتح أزهارها الفضية وتغني مع النجوم: لا لا لا… لكن في ليلة غريبة، بقيت الأزهار مغلقة وحزينة.",
+            "textEn": "In a small kingdom above the hills lived Princess Layan, who loved the Moon Garden behind the palace. Every night its silver flowers bloomed and sang with the stars: la la la… But one strange night, the flowers stayed closed and sad."
+          },
+          {
+            "id": "story-moon-garden-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🦊💬",
+            "textAr": "ركضت ليان إلى الحديقة بفستانها الأزرق، فقابلها صديقها الثعلب الصغير فلفل، وكان يستطيع الكلام! قال: يا ليان، نبع القمر توقف عن الجريان، والأزهار عطشانة. قالت ليان بشجاعة: إذن نذهب ونصلحه معًا!",
+            "textEn": "Layan ran to the garden in her blue dress and met her friend, the little fox Filfil, who could talk! He said: Layan, the Moon Spring has stopped flowing, and the flowers are thirsty. Layan said bravely: Then we will go and fix it together!"
+          },
+          {
+            "id": "story-moon-garden-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🎒✨",
+            "textAr": "حملت ليان مصباحًا صغيرًا وقارورة ماء، وركب فلفل على كتفها. قال الحارس العجوز: الطريق طويل يا أميرتي. ابتسمت ليان: قلبي يعرف الطريق، لأن الحديقة صديقتي. وانطلقا تحت ضوء القمر.",
+            "textEn": "Layan carried a small lantern and a bottle of water, and Filfil rode on her shoulder. The old guard said: The road is long, my princess. Layan smiled: My heart knows the way, because the garden is my friend. And off they went under the moonlight."
+          }
+        ]
+      },
+      {
+        "id": "story-moon-garden-c2",
+        "titleAr": "الجزء الثاني: رحلة النبع",
+        "titleEn": "Part 2: The Journey to the Spring",
+        "pages": [
+          {
+            "id": "story-moon-garden-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🦉🌲",
+            "textAr": "في الغابة، سمعا بكاء بومة صغيرة علقت جناحها في غصن. قال فلفل: لا وقت لدينا! لكن ليان توقفت وحررت الجناح بلطف. قالت البومة: شكرًا! النبع خلف الصخور الرمادية، واحذري النوم العميق هناك.",
+            "textEn": "In the forest, they heard a little owl crying, its wing caught in a branch. Filfil said: We have no time! But Layan stopped and gently freed the wing. The owl said: Thank you! The spring is behind the gray rocks, and beware the deep sleep there."
+          },
+          {
+            "id": "story-moon-garden-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🪨💤",
+            "textAr": "عند الصخور الرمادية، وجدا حجرًا كبيرًا يسد مجرى النبع، وحوله ضباب يجعل العيون ثقيلة. تثاءب فلفل: أنا… نعسان… غنت ليان أغنية قلبها: يا قمر يا صديقي، نورك في طريقي… فابتعد الضباب قليلًا.",
+            "textEn": "At the gray rocks, they found a big stone blocking the spring, with mist around it that made eyes heavy. Filfil yawned: I am… sleepy… Layan sang her heart song: O moon, my friend, your light is on my way… and the mist moved back a little."
+          },
+          {
+            "id": "story-moon-garden-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "💧🤝",
+            "textAr": "دفعت ليان الحجر بكل قوتها، فلم يتحرك. ثم سمعت أصواتًا صغيرة: نحن نساعدك! جاءت البومة والأرانب والسناجب، ودفعوا معها: واحد… اثنان… ثلاثة! تحرك الحجر، وجرى ماء النبع فضيًا يلمع.",
+            "textEn": "Layan pushed the stone with all her strength, but it did not move. Then she heard small voices: We will help you! The owl, rabbits, and squirrels came and pushed with her: one… two… three! The stone moved, and the spring water flowed, shining silver."
+          }
+        ]
+      },
+      {
+        "id": "story-moon-garden-c3",
+        "titleAr": "الجزء الثالث: أغنية القلب",
+        "titleEn": "Part 3: The Heart Song",
+        "pages": [
+          {
+            "id": "story-moon-garden-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌸🎶",
+            "textAr": "جرى الماء حتى حديقة القمر، لكن الأزهار لم تتفتح بعد. همس فلفل: تحتاج إلى أغنية من قلب صادق. أغمضت ليان عينيها وغنت عن أصدقائها واللطف والشجاعة، فتفتحت الأزهار واحدة بعد واحدة.",
+            "textEn": "The water flowed to the Moon Garden, but the flowers did not bloom yet. Filfil whispered: They need a song from a true heart. Layan closed her eyes and sang about her friends, kindness, and courage, and the flowers bloomed one after another."
+          },
+          {
+            "id": "story-moon-garden-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "👑🌟",
+            "textAr": "امتلأت الحديقة بالنور والغناء، وخرج الملك والملكة يبتسمان. قال الملك: أنقذت الحديقة يا ليان. قالت: لم أنقذها وحدي، أصدقائي ساعدوني. فصنع القصر تاجًا صغيرًا من أزهار فضية لفلفل أيضًا!",
+            "textEn": "The garden filled with light and singing, and the king and queen came out smiling. The king said: You saved the garden, Layan. She said: I did not save it alone; my friends helped me. So the palace made a small crown of silver flowers for Filfil too!"
+          },
+          {
+            "id": "story-moon-garden-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🌙💛",
+            "textAr": "ومنذ ذلك اليوم، صارت ليان تغني كل ليلة في حديقة القمر، وتفتح بابها لكل طفل وحيوان. وتعلم الجميع أن اللطف والشجاعة وأغنية من القلب تصنع أجمل أنواع السحر.",
+            "textEn": "From that day, Layan sang every night in the Moon Garden and opened its gate to every child and animal. And everyone learned that kindness, courage, and a song from the heart make the most beautiful magic."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-moon-garden"
+  },
+  {
+    "id": "story-pink-cloud-crown",
+    "titleAr": "الأميرة ميرا وتاج الغيمة الوردية",
+    "titleEn": "Princess Mira and the Pink Cloud Crown",
+    "descriptionAr": "أميرة تحب الرقص والغناء تتعلم الإصغاء إلى أصدقائها لتنقذ مهرجان السماء.",
+    "descriptionEn": "A princess who loves dancing and singing learns to listen to her friends to save the Sky Festival.",
+    "coverEmoji": "☁️",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "السحر",
+      "الإصغاء"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1766600000000,
+    "chapters": [
+      {
+        "id": "story-pink-cloud-crown-c1",
+        "titleAr": "الجزء الأول: مهرجان السماء",
+        "titleEn": "Part 1: The Sky Festival",
+        "pages": [
+          {
+            "id": "story-pink-cloud-crown-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "👑☁️",
+            "textAr": "في قصر فوق السحاب، عاشت الأميرة ميرا، وكانت تحب الرقص والغناء طوال اليوم. وكل عام يقام مهرجان السماء، حيث تلبس الأميرة تاج الغيمة الوردية الذي يجعل المطر يرقص والألوان تلمع.",
+            "textEn": "In a palace above the clouds lived Princess Mira, who loved dancing and singing all day. Every year came the Sky Festival, when the princess wore the Pink Cloud Crown, which made the rain dance and the colors shine."
+          },
+          {
+            "id": "story-pink-cloud-crown-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🐦💬",
+            "textAr": "كان صديقها العصفور الأزرق زقزوق يتكلم ويغني معها. في صباح المهرجان، قال زقزوق: يا ميرا، الغيوم الصغيرة خائفة من الريح القوية! لكن ميرا كانت مشغولة بفستانها وقالت: لاحقًا يا زقزوق، لاحقًا!",
+            "textEn": "Her friend, the blue bird Zaqzouq, could talk and sing with her. On the festival morning, Zaqzouq said: Mira, the little clouds are afraid of the strong wind! But Mira was busy with her dress and said: Later, Zaqzouq, later!"
+          },
+          {
+            "id": "story-pink-cloud-crown-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🌬️👑",
+            "textAr": "عند الظهر، هبت ريح قوية: وووش! طار تاج الغيمة الوردية من رأس ميرا، وتبعثرت الغيوم الصغيرة باكية. صرخت ميرا: التاج! المهرجان! قال زقزوق بهدوء: لو أصغيت إليّ في الصباح، لكنا استعددنا.",
+            "textEn": "At noon, a strong wind blew: whoosh! The Pink Cloud Crown flew off Mira's head, and the little clouds scattered, crying. Mira cried: The crown! The festival! Zaqzouq said quietly: If you had listened to me this morning, we would have been ready."
+          }
+        ]
+      },
+      {
+        "id": "story-pink-cloud-crown-c2",
+        "titleAr": "الجزء الثاني: درس الإصغاء",
+        "titleEn": "Part 2: The Listening Lesson",
+        "pages": [
+          {
+            "id": "story-pink-cloud-crown-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "😔💛",
+            "textAr": "جلست ميرا حزينة وقالت: أنا آسفة يا زقزوق، كنت أفكر في نفسي فقط. ابتسم العصفور: الاعتذار بداية جميلة. الآن أصغي جيدًا: الغيوم الصغيرة تختبئ خلف جبل قوس قزح، والتاج علق عند نجمة النوم.",
+            "textEn": "Mira sat sadly and said: I am sorry, Zaqzouq. I was thinking only of myself. The bird smiled: An apology is a beautiful start. Now listen well: the little clouds are hiding behind Rainbow Mountain, and the crown is caught by the Sleep Star."
+          },
+          {
+            "id": "story-pink-cloud-crown-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🌈☁️",
+            "textAr": "طارت ميرا على غيمة بيضاء إلى جبل قوس قزح، ووجدت الغيوم الصغيرة ترتجف. لم تغنِّ بصوت عالٍ، بل جلست وغنت أغنية قلبها بهدوء: أنا هنا، لا تخافوا… فاقتربت الغيوم منها واحدة بعد واحدة.",
+            "textEn": "Mira flew on a white cloud to Rainbow Mountain and found the little clouds trembling. She did not sing loudly; she sat and sang her heart song softly: I am here, do not be afraid… and the clouds came close, one after another."
+          },
+          {
+            "id": "story-pink-cloud-crown-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "⭐👑",
+            "textAr": "ثم صعدت مع الغيوم إلى نجمة النوم، وقالت بلطف: من فضلك، هل تعيدين التاج؟ فتحت النجمة عينيها وقالت: أعيده لمن يصغي بقلبه. ووضعت التاج الوردي على رأس ميرا، فلمع كالغروب.",
+            "textEn": "Then she rose with the clouds to the Sleep Star and said kindly: Please, will you return the crown? The star opened her eyes and said: I return it to one who listens with her heart. She placed the pink crown on Mira's head, and it shone like sunset."
+          }
+        ]
+      },
+      {
+        "id": "story-pink-cloud-crown-c3",
+        "titleAr": "الجزء الثالث: مطر يرقص",
+        "titleEn": "Part 3: Dancing Rain",
+        "pages": [
+          {
+            "id": "story-pink-cloud-crown-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🎉🌧️",
+            "textAr": "عادت ميرا مع الغيوم الصغيرة إلى القصر، وبدأ مهرجان السماء. رقص المطر رذاذًا لطيفًا، ولمعت الألوان فوق الحقول، وغنى زقزوق وميرا معًا أغنية جديدة عن الإصغاء والأصدقاء.",
+            "textEn": "Mira returned with the little clouds to the palace, and the Sky Festival began. The rain danced as gentle drizzle, colors shone over the fields, and Zaqzouq and Mira sang together a new song about listening and friends."
+          },
+          {
+            "id": "story-pink-cloud-crown-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "👑🐦",
+            "textAr": "قبل الرقص، سألت ميرا كل صديق: هل أنت بخير؟ هل تحتاج إلى شيء؟ ضحك زقزوق وقال: الآن صرت أميرة حقيقية، لأن الأميرة تسمع قلبها وقلوب من حولها.",
+            "textEn": "Before dancing, Mira asked every friend: Are you all right? Do you need anything? Zaqzouq laughed and said: Now you are a true princess, because a princess hears her own heart and the hearts around her."
+          },
+          {
+            "id": "story-pink-cloud-crown-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🌅💖",
+            "textAr": "وفي المساء، نامت الغيوم الصغيرة آمنة حول القصر، وبقي تاج الغيمة الوردية يلمع فوق رأس ميرا. وتعلمت أن أجمل سحر هو أن نصغي بلطف قبل أن نغني.",
+            "textEn": "In the evening, the little clouds slept safely around the palace, and the Pink Cloud Crown kept shining on Mira's head. She learned that the most beautiful magic is to listen kindly before we sing."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-pink-cloud-crown"
+  },
+  {
+    "id": "story-wishing-star",
+    "titleAr": "الأميرة ريم ونجمة الأمنيات الصغيرة",
+    "titleEn": "Princess Reem and the Little Wishing Star",
+    "descriptionAr": "أميرة طيبة تجد نجمة أمنيات صغيرة وتتعلم أن أجمل أمنية هي مساعدة الآخرين.",
+    "descriptionEn": "A kind princess finds a little wishing star and learns that the loveliest wish is helping others.",
+    "coverEmoji": "⭐",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "الأمنيات",
+      "العطاء"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1766600000000,
+    "chapters": [
+      {
+        "id": "story-wishing-star-c1",
+        "titleAr": "الجزء الأول: نجمة في الحديقة",
+        "titleEn": "Part 1: A Star in the Garden",
+        "pages": [
+          {
+            "id": "story-wishing-star-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "👑⭐",
+            "textAr": "في ليلة صافية، كانت الأميرة ريم تقرأ في حديقة القصر، فرأت نجمة صغيرة تهبط ببطء وتجلس على زهرة. قالت النجمة بصوت رقيق: أنا نجمة أمنيات صغيرة، وأستطيع تحقيق أمنية واحدة فقط.",
+            "textEn": "On a clear night, Princess Reem was reading in the palace garden when she saw a little star float down and sit on a flower. The star said in a soft voice: I am a little wishing star, and I can grant only one wish."
+          },
+          {
+            "id": "story-wishing-star-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🐢💬",
+            "textAr": "كان صديقها السلحفاة الحكيم سلحوف يتكلم ببطء وحكمة. قال: فكري جيدًا يا ريم، أمنية واحدة شيء كبير. فكرت ريم في فستان جديد، وفي حصان يطير، وفي قصر من الحلوى… ثم سمعت صوتًا من بعيد.",
+            "textEn": "Her friend, the wise turtle Salhouf, spoke slowly and wisely. He said: Think well, Reem; one wish is a big thing. Reem thought of a new dress, a flying horse, and a palace of candy… then she heard a sound from far away."
+          },
+          {
+            "id": "story-wishing-star-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🏡💧",
+            "textAr": "كان أهل القرية القريبة يحملون دلاء فارغة، لأن بئرهم جفّت. قالت طفلة صغيرة: نحن عطشانى، والزرع حزين. نظرت ريم إلى النجمة، ثم إلى سلحوف، وشعرت أن قلبها يعرف الأمنية الصحيحة.",
+            "textEn": "The people of the nearby village were carrying empty buckets, because their well had dried up. A little girl said: We are thirsty, and the crops are sad. Reem looked at the star, then at Salhouf, and felt her heart knew the right wish."
+          }
+        ]
+      },
+      {
+        "id": "story-wishing-star-c2",
+        "titleAr": "الجزء الثاني: الأمنية الصحيحة",
+        "titleEn": "Part 2: The Right Wish",
+        "pages": [
+          {
+            "id": "story-wishing-star-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "💛✨",
+            "textAr": "قالت ريم: أمنيتي أن يعود الماء إلى بئر القرية، وأن يشرب كل طفل وزرع وحيوان. لمعت النجمة الصغيرة وقالت: هذه أمنية من قلب طيب! وغنت ريم أغنية قلبها: يا ماء الحياة، عد إلى الأصدقاء…",
+            "textEn": "Reem said: My wish is for water to return to the village well, so every child, crop, and animal can drink. The little star sparkled and said: This is a wish from a kind heart! And Reem sang her heart song: O water of life, return to our friends…"
+          },
+          {
+            "id": "story-wishing-star-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "💧🌱",
+            "textAr": "دارت النجمة في الهواء ورسمت دوائر من نور، ثم سمع الجميع صوتًا جميلًا: بُلُب… بُلُب… امتلأت البئر بماء صافٍ بارد! ضحك الأطفال، وشربت الطيور، واهتز الزرع الأخضر فرحًا.",
+            "textEn": "The star spun in the air and drew circles of light, then everyone heard a lovely sound: blub… blub… The well filled with clear, cool water! The children laughed, the birds drank, and the green crops swayed with joy."
+          },
+          {
+            "id": "story-wishing-star-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🐢🌟",
+            "textAr": "قال سلحوف ببطء: أحسنت يا ريم. كان بإمكانك أن تتمني لنفسك، لكنك اخترت غيرك. احمر وجه ريم وقالت: فرحتهم جعلت قلبي أسعد من أي فستان أو حصان طائر.",
+            "textEn": "Salhouf said slowly: Well done, Reem. You could have wished for yourself, but you chose others. Reem blushed and said: Their happiness made my heart happier than any dress or flying horse."
+          }
+        ]
+      },
+      {
+        "id": "story-wishing-star-c3",
+        "titleAr": "الجزء الثالث: نور يبقى",
+        "titleEn": "Part 3: A Light That Stays",
+        "pages": [
+          {
+            "id": "story-wishing-star-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌸🎉",
+            "textAr": "في اليوم التالي، جاء أهل القرية إلى القصر يحملون أزهارًا وخبزًا وعسلًا شكرًا للأميرة ريم. رقص الأطفال في الحديقة، وغنت ريم معهم، وكان سلحوف يبتسم ويهز رأسه على الإيقاع.",
+            "textEn": "The next day, the villagers came to the palace carrying flowers, bread, and honey to thank Princess Reem. The children danced in the garden, Reem sang with them, and Salhouf smiled and nodded to the rhythm."
+          },
+          {
+            "id": "story-wishing-star-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "⭐💫",
+            "textAr": "في المساء، صعدت نجمة الأمنيات الصغيرة إلى السماء وقالت: سألمع فوق قصرك كل ليلة، لتتذكري أن العطاء نور لا ينطفئ. لوّحت ريم لها وقالت: شكرًا يا صديقتي الصغيرة!",
+            "textEn": "In the evening, the little wishing star rose to the sky and said: I will shine above your palace every night, so you remember that giving is a light that never goes out. Reem waved and said: Thank you, my little friend!"
+          },
+          {
+            "id": "story-wishing-star-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "👑💖",
+            "textAr": "ومنذ ذلك اليوم، صارت ريم تسأل كل صباح: من أستطيع أن أساعد اليوم؟ وتعلم أطفال المملكة أن أجمل أمنية في العالم هي أن نجعل قلوب الآخرين تبتسم.",
+            "textEn": "From that day, Reem asked every morning: Who can I help today? And the kingdom's children learned that the loveliest wish in the world is to make other hearts smile."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-wishing-star"
   }
 ]
