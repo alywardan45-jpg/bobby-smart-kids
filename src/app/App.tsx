@@ -20,7 +20,6 @@ const StyleguideView = lazy(() => import('../features/styleguide/StyleguideView'
 const ParentDashboardView = lazy(() => import('../features/parent/ParentDashboardView'));
 const FavoritesView = lazy(() => import('../features/favorites/FavoritesView'));
 const AchievementsView = lazy(() => import('../features/achievements/AchievementsView'));
-const LessonsView = lazy(() => import('../features/lessons/LessonsView'));
 const CurriculumView = lazy(() => import('../features/curriculum/CurriculumView'));
 const AdventuresView = lazy(() => import('../features/adventures/AdventuresView'));
 import WelcomeView from '../features/welcome/WelcomeView';
@@ -123,7 +122,8 @@ function AppShell() {
         favorites: 'favorites',
         achievements: 'achievements',
         stories: 'stories',
-        lessons: 'lessons',
+        // Legacy #lessons links land on the Egyptian curriculum section.
+        lessons: 'curriculum',
         curriculum: 'curriculum',
         adventures: 'adventures',
         games: 'games',
@@ -348,7 +348,6 @@ function AppShell() {
 
   const desktopNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
-    { id: 'lessons', icon: '🎓', labelAr: 'الدروس التعليمية', labelEn: 'Lessons' },
     { id: 'curriculum', icon: '🏫', labelAr: 'المناهج الدراسية', labelEn: 'Curriculum' },
     { id: 'adventures', icon: '🗺️', labelAr: 'مغامرات بوبي', labelEn: "Bobby's Adventures" },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
@@ -434,7 +433,6 @@ function AppShell() {
               {route === 'favorites' && <FavoritesView />}
               {route === 'achievements' && <AchievementsView />}
               {route === 'stories' && <StoriesView />}
-              {route === 'lessons' && <LessonsView />}
               {route === 'curriculum' && <CurriculumView />}
               {route === 'adventures' && <AdventuresView />}
               {route === 'quizzes' && <QuizzesView />}

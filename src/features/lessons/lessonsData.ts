@@ -1,3 +1,6 @@
+// NOTE: the standalone «الدروس التعليمية» UI section was removed (2026-12-24);
+// this data is retained only as the question bank reused by Bobby's Adventures
+// stages (see adventuresData stage.lessonId). Do not re-add a lessons route.
 import { arabicLessons } from './lessonsArabic';
 import { mathLessons } from './lessonsMath';
 import type { Lesson, LessonGrade, LessonSubject } from './types';

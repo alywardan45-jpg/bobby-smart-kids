@@ -158,8 +158,8 @@ export const ADVENTURES: Adventure[] = [
       ),
       {
         id: 'letters-2', titleAr: 'الحروف والأصوات', titleEn: 'Letters & Sounds', emoji: '🎵',
-        introAr: 'الآن درس كامل عن الحروف والأصوات من دروسنا التعليمية!',
-        introEn: 'Now a full lesson about letters and sounds from our lessons!',
+        introAr: 'الآن مرحلة كاملة عن الحروف والأصوات مع بوبي!',
+        introEn: 'Now a full stage about letters and sounds with Bobby!',
         lessonId: 'ar-pre-1', rewardPoints: 25,
       },
       {
@@ -247,8 +247,8 @@ export const ADVENTURES: Adventure[] = [
       },
       {
         id: 'numbers-2', titleAr: 'الأعداد من 1 إلى 10', titleEn: 'Numbers 1 to 10', emoji: '🔢',
-        introAr: 'درس الأعداد والعدّ من دروس الرياضيات!',
-        introEn: 'The numbers and counting lesson from mathematics!',
+        introAr: 'مرحلة الأعداد والعدّ مع بوبي!',
+        introEn: 'The numbers and counting stage with Bobby!',
         lessonId: 'math-pre-1', rewardPoints: 25,
       },
       {

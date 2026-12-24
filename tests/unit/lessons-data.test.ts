@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_LESSONS, LESSON_GRADES, LESSON_SUBJECTS, lessonsFor } from '../../src/features/lessons/lessonsData';
 
-describe('lessons data (الدروس التعليمية)', () => {
+describe('lessons data (question bank reused by adventures)', () => {
   it('has at least 2 lessons per subject per grade (pre..6)', () => {
     for (const subject of LESSON_SUBJECTS) {
       for (const grade of LESSON_GRADES) {

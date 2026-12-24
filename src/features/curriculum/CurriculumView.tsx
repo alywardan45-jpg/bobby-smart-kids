@@ -13,7 +13,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { speakText, stopSpeaking } from '../../utils/speak';
 import { playClickSound, playErrorSound, playSuccessChime } from '../../utils/sound';
 import { CURRICULUM_INDEX } from './curriculumIndex';
-import { CUMULATIVE_QUIZZES, GRADE1_LESSONS, UNIT_QUIZZES } from './grade1Content';
+import { ALL_CUMULATIVE_QUIZZES, ALL_GRADE1_LESSONS, ALL_UNIT_QUIZZES } from './grade1All';
 import {
   attemptsToCsv,
   canSeeModelAnswers,
@@ -60,10 +60,10 @@ import {
   type NormalizedQuiz,
 } from './types';
 
-const ALL_LESSONS = normalizeLessons(GRADE1_LESSONS ?? []);
+const ALL_LESSONS = normalizeLessons(ALL_GRADE1_LESSONS ?? []);
 const INDEX = normalizeIndex(CURRICULUM_INDEX ?? []);
-const DATA_CUMULATIVE = normalizeQuizzes(CUMULATIVE_QUIZZES ?? []);
-const DATA_UNIT = normalizeQuizzes(UNIT_QUIZZES ?? []);
+const DATA_CUMULATIVE = normalizeQuizzes(ALL_CUMULATIVE_QUIZZES ?? []);
+const DATA_UNIT = normalizeQuizzes(ALL_UNIT_QUIZZES ?? []);
 
 const GRADE_ORDER = ['kg1', 'kg2', 'pre', '1', '2', '3', '4', '5', '6', 'nursery'];
 const SUBJECT_ORDER = ['arabic', 'math', 'english', 'science', 'social', 'religion', 'art'];
@@ -1065,8 +1065,8 @@ export default function CurriculumView() {
         <button type="button" onClick={() => setRoute('adventures')} className="rounded-3xl bg-gradient-to-br from-amber-500 to-rose-500 p-5 font-extrabold text-white shadow">
           🗺️ {ar ? 'العب مغامرات بوبي' : "Play Bobby's Adventures"}
         </button>
-        <button type="button" onClick={() => setRoute('lessons')} className="rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 p-5 font-extrabold text-white shadow">
-          🎓 {ar ? 'الدروس التعليمية' : 'Lessons'}
+        <button type="button" onClick={() => setRoute('stories')} className="rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 p-5 font-extrabold text-white shadow">
+          📚 {ar ? 'اقرأ قصص بوبي' : "Read Bobby's Stories"}
         </button>
       </div>
     </div>

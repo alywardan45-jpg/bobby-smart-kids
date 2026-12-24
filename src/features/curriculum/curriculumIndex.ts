@@ -6,7 +6,8 @@
  * retrieved. Placeholder lessons titled «يحتاج تحقق من الكتاب الرسمي» are NOT
  * official titles and must be replaced after checking the official book at
  * studentbooks.moe.gov.eg before building content for them.
- * `complete` = Grade 1 Term 1 first-unit lessons slated for full content in Phase 1.
+ * `complete` = full content exists. Grade 1 (both terms, all subjects) is complete in Phase 2;
+ * its index lessons are our merged lessons aligned to the official units/chapters.
  * TODO: when ./types.ts lands, replace the local types below with:
  *   import type { IndexEntry } from "./types";
  */
@@ -497,203 +498,125 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t1-ar-u1",
-        "titleAr": "أسرتي",
-        "titleEn": "My Family",
+        "titleAr": "الوحدة الأولى: أسرتي",
+        "titleEn": "Unit 1: My Family",
         "lessons": [
           {
             "id": "eg-g1-t1-ar-u1-l1",
-            "titleAr": "حرف الألف (أ)",
-            "titleEn": "Letter Alif",
+            "titleAr": "حرفا الميم والباء وأصواتهما",
+            "titleEn": "The Letters Meem and Baa and Their Sounds",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u1-l2",
-            "titleAr": "حرف الباء (ب)",
-            "titleEn": "Letter Ba",
+            "titleAr": "حرفا الألف والنون وكلماتي",
+            "titleEn": "The Letters Alif and Noon and My Words",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u1-l3",
-            "titleAr": "حرف الميم (م)",
-            "titleEn": "Letter Meem",
+            "titleAr": "حرفا التاء والثاء وقراءة كلمات قصيرة",
+            "titleEn": "The Letters Taa and Thaa and Reading Short Words",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u1-l4",
-            "titleAr": "حرف الراء (ر)",
-            "titleEn": "Letter Ra",
-            "status": "index-only"
+            "titleAr": "حرفا الحاء والجيم مع أسرتي",
+            "titleEn": "The Letters Haa and Jeem with My Family",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u1-l5",
-            "titleAr": "حرف الحاء (ح)",
-            "titleEn": "Letter Ha",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u1-l6",
-            "titleAr": "حرف الفاء (ف)",
-            "titleEn": "Letter Fa",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u1-l7",
-            "titleAr": "حرف القاف (ق)",
-            "titleEn": "Letter Qaf",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u1-l8",
-            "titleAr": "حرف التاء (ت)",
-            "titleEn": "Letter Ta",
-            "status": "index-only"
+            "titleAr": "حرفا الدال والخاء على مائدة أسرتي",
+            "titleEn": "The Letters Daal and Khaa at My Family Table",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ar-u2",
-        "titleAr": "حيواناتي",
-        "titleEn": "My Animals",
+        "titleAr": "الوحدة الثانية: حيواناتي",
+        "titleEn": "Unit 2: My Animals",
         "lessons": [
           {
             "id": "eg-g1-t1-ar-u2-l1",
-            "titleAr": "حرف اللام (ل)",
-            "titleEn": "Letter Lam",
-            "status": "index-only"
+            "titleAr": "حرفا اللام والسين مع حيواناتي",
+            "titleEn": "The Letters Laam and Seen with My Animals",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u2-l2",
-            "titleAr": "حرف السين (س)",
-            "titleEn": "Letter Seen",
-            "status": "index-only"
+            "titleAr": "حرفا النون والراء مع حيواناتي",
+            "titleEn": "The Letters Noon and Raa with My Animals",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u2-l3",
-            "titleAr": "حرف النون (ن)",
-            "titleEn": "Letter Noon",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u2-l4",
-            "titleAr": "حرف الخاء (خ)",
-            "titleEn": "Letter Kha",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u2-l5",
-            "titleAr": "حرف الكاف (ك)",
-            "titleEn": "Letter Kaf",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u2-l6",
-            "titleAr": "حرف الجيم (ج)",
-            "titleEn": "Letter Jeem",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u2-l7",
-            "titleAr": "حرف الزاي (ز)",
-            "titleEn": "Letter Zay",
-            "status": "index-only"
+            "titleAr": "حروف الفاء والكاف والقاف مع حيواناتي",
+            "titleEn": "The Letters Faa, Kaaf and Qaaf with My Animals",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ar-u3",
-        "titleAr": "أجزاء جسمي",
-        "titleEn": "Parts of My Body",
+        "titleAr": "الوحدة الثالثة: أجزاء جسمي",
+        "titleEn": "Unit 3: Parts of My Body",
         "lessons": [
           {
             "id": "eg-g1-t1-ar-u3-l1",
-            "titleAr": "حرف الياء (ي)",
-            "titleEn": "Letter Ya",
-            "status": "index-only"
+            "titleAr": "حرفا الياء والعين مع جسمي",
+            "titleEn": "The Letters Yaa and Ayn with My Body",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u3-l2",
-            "titleAr": "حرف العين (ع)",
-            "titleEn": "Letter Ain",
-            "status": "index-only"
+            "titleAr": "حرفا الشين والواو مع جسمي",
+            "titleEn": "The Letters Sheen and Waaw with My Body",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u3-l3",
-            "titleAr": "حرف الشين (ش)",
-            "titleEn": "Letter Sheen",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u3-l4",
-            "titleAr": "حرف الواو (و)",
-            "titleEn": "Letter Waw",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u3-l5",
-            "titleAr": "حرف الغين (غ)",
-            "titleEn": "Letter Ghain",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u3-l6",
-            "titleAr": "حرف الدال (د)",
-            "titleEn": "Letter Dal",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u3-l7",
-            "titleAr": "حرف الهاء (هـ)",
-            "titleEn": "Letter Ha (h)",
-            "status": "index-only"
+            "titleAr": "حروف الهاء والذال والظاء مع جسمي",
+            "titleEn": "The Letters Haa, Dhaal and Zhaa with My Body",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ar-u4",
-        "titleAr": "مدرستي",
-        "titleEn": "My School",
+        "titleAr": "الوحدة الرابعة: مدرستي",
+        "titleEn": "Unit 4: My School",
         "lessons": [
           {
             "id": "eg-g1-t1-ar-u4-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification (source duplicates Zay; likely another letter)",
-            "status": "needs-verification"
+            "titleAr": "حرفا الزاي والطاء في مدرستي",
+            "titleEn": "The Letters Zaay and Taa at My School",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u4-l2",
-            "titleAr": "حرف الطاء (ط)",
-            "titleEn": "Letter Ta (t)",
-            "status": "index-only"
+            "titleAr": "حرفا الصاد والضاد في مدرستي",
+            "titleEn": "The Letters Saad and Daad at My School",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u4-l3",
-            "titleAr": "حرف الصاد (ص)",
-            "titleEn": "Letter Sad",
-            "status": "index-only"
+            "titleAr": "حرفا الثاء والغين وقراءة كلمات المدرسة",
+            "titleEn": "The Letters Thaa and Ghayn and Reading School Words",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ar-u4-l4",
-            "titleAr": "حرف الثاء (ث)",
-            "titleEn": "Letter Tha",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u4-l5",
-            "titleAr": "حرف الضاد (ض)",
-            "titleEn": "Letter Dad",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ar-u4-l6",
-            "titleAr": "حرف الذال (ذ)",
-            "titleEn": "Letter Dhal",
-            "status": "index-only"
+            "titleAr": "مراجعة الحروف الثمانية والعشرين وقراءة كلمات وجمل قصيرة",
+            "titleEn": "Reviewing the 28 Letters and Reading Short Words and Sentences",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "فهرس/ملخص مبني على كتاب الطالب (تلخيص) + المكتبة الإلكترونية للوزارة",
+      "name": "فهرس مبني على كتاب الطالب (تلخيص) + المكتبة الإلكترونية للوزارة — توزيع الحروف مصحح: أسرتي أ ب م ح ج د خ ت / حيواناتي ل س ن ر ف ك ق / أجزاء جسمي ي ع ش و ه ذ ظ / مدرستي ز ط ص ض ث غ",
       "url": "talkhes-eg.com/arabic-grade-1-review/",
       "year": "2025/2026",
       "verified": false
@@ -706,47 +629,83 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t2-ar-u1",
-        "titleAr": "ماذا أرى؟",
-        "titleEn": "What Do I See?",
+        "titleAr": "الوحدة الأولى: ماذا أرى؟",
+        "titleEn": "Unit 1: What Do I See?",
         "lessons": [
           {
             "id": "eg-g1-t2-ar-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "نافذتي الصغيرة وأحب مصر",
+            "titleEn": "My Little Window and I Love Egypt",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u1-l2",
+            "titleAr": "من لون الشوارع؟",
+            "titleEn": "Who Coloured the Streets?",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u1-l3",
+            "titleAr": "التاء المربوطة والتاء المفتوحة",
+            "titleEn": "Taa Marbuta and Taa Maftuha",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t2-ar-u2",
-        "titleAr": "أخلاق جميلة",
-        "titleEn": "Beautiful Morals",
+        "titleAr": "الوحدة الثانية: أخلاقنا الجميلة",
+        "titleEn": "Unit 2: Our Beautiful Manners",
         "lessons": [
           {
             "id": "eg-g1-t2-ar-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "من يلعب معي؟",
+            "titleEn": "Who Will Play with Me?",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u2-l2",
+            "titleAr": "وجدت لعبة",
+            "titleEn": "I Found a Toy",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u2-l3",
+            "titleAr": "الجار الطيب",
+            "titleEn": "The Kind Neighbour",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t2-ar-u3",
-        "titleAr": "في السوق",
-        "titleEn": "At the Market",
+        "titleAr": "الوحدة الثالثة: في السوق",
+        "titleEn": "Unit 3: At the Market",
         "lessons": [
           {
             "id": "eg-g1-t2-ar-u3-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "قبل أن أشتري",
+            "titleEn": "Before I Buy",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u3-l2",
+            "titleAr": "في محل العم سعيد",
+            "titleEn": "At Uncle Said's Shop",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ar-u3-l3",
+            "titleAr": "التنوين",
+            "titleEn": "Tanween (Nunation)",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "فهرس/ملخص مبني على كتاب الطالب (تلخيص) + المكتبة الإلكترونية للوزارة",
-      "url": "studentbooks.moe.gov.eg",
+      "name": "كتاب الوزارة لغة عربية أولى ابتدائي ترم ثانٍ 2026 (فهرس الوحدات والدروس) + المكتبة الإلكترونية للوزارة",
+      "url": "shbabbek.com/show/262658",
       "year": "2025/2026",
       "verified": false
     }
@@ -1342,268 +1301,154 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t1-ma-u1",
-        "titleAr": "الأعداد حتى ١٠",
-        "titleEn": "Numbers up to 10",
+        "titleAr": "الوحدة الأولى: الأعداد حتى ١٠",
+        "titleEn": "الوحدة الأولى: الأعداد حتى ١٠",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u1-l1",
-            "titleAr": "الأعداد من ١ إلى ٥",
-            "titleEn": "Numbers 1 to 5",
+            "titleAr": "أعد من ١ إلى ٥",
+            "titleEn": "I Count from 1 to 5",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u1-l2",
-            "titleAr": "ما مكونات العدد ٥؟",
-            "titleEn": "What Makes 5?",
+            "titleAr": "أعد من ٦ إلى ١٠ وأعرف الصفر",
+            "titleEn": "I Count from 6 to 10 and Know Zero",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u1-l3",
-            "titleAr": "الأعداد من ٦ إلى ١٠",
-            "titleEn": "Numbers 6 to 10",
+            "titleAr": "أقارن الأعداد: أكبر وأصغر ويساوي",
+            "titleEn": "Comparing Numbers: Greater, Smaller and Equal",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u1-l4",
-            "titleAr": "ما مكونات العدد ١٠؟",
-            "titleEn": "What Makes 10?",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u1-l5",
-            "titleAr": "المقارنة بين الأعداد حتى ١٠",
-            "titleEn": "Comparing Numbers up to 10",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u1-l6",
-            "titleAr": "ترتيب الأعداد حتى ١٠",
-            "titleEn": "Ordering Numbers up to 10",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u1-l7",
-            "titleAr": "واحد أكثر أو واحد أقل",
-            "titleEn": "One More or One Less",
-            "status": "index-only"
+            "titleAr": "مكونات ٥ و١٠ والترتيب وواحد أكثر أو أقل",
+            "titleEn": "Making 5 and 10, Ordering, One More or One Less",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u2",
-        "titleAr": "ما هو الموقع؟",
-        "titleEn": "What Is the Position?",
+        "titleAr": "الوحدة الثانية: ما هو الموقع؟",
+        "titleEn": "Unit 2: What Is Position?",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u2-l1",
-            "titleAr": "حدد الموقع",
-            "titleEn": "Identify the Position",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u2-l2",
-            "titleAr": "أين هو؟",
-            "titleEn": "Where Is It?",
-            "status": "index-only"
+            "titleAr": "الموقع: فوق وتحت وأمام وخلف ويمين ويسار",
+            "titleEn": "Position: Above, Below, In Front, Behind, Right and Left",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u3",
-        "titleAr": "الجمع",
-        "titleEn": "Addition",
+        "titleAr": "الوحدة الثالثة: الجمع",
+        "titleEn": "Unit 3: Addition",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u3-l1",
-            "titleAr": "الجمع (الجزء الأول)",
-            "titleEn": "Addition Part 1",
-            "status": "index-only"
+            "titleAr": "الجمع حتى ١٠",
+            "titleEn": "Addition to 10",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u3-l2",
-            "titleAr": "الجمع (الجزء الثاني)",
-            "titleEn": "Addition Part 2",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u3-l3",
-            "titleAr": "الجمع مع العدد صفر",
-            "titleEn": "Adding Zero",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u3-l4",
-            "titleAr": "مسائل الجمع",
-            "titleEn": "Addition Problems",
-            "status": "index-only"
+            "titleAr": "مسائل الجمع والجمع مع الصفر",
+            "titleEn": "Addition Word Problems and Adding Zero",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u4",
-        "titleAr": "الطرح",
-        "titleEn": "Subtraction",
+        "titleAr": "الوحدة الرابعة: الطرح",
+        "titleEn": "Unit 4: Subtraction",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u4-l1",
-            "titleAr": "الطرح (الجزء الأول)",
-            "titleEn": "Subtraction Part 1",
-            "status": "index-only"
+            "titleAr": "الطرح حتى ١٠",
+            "titleEn": "Subtraction to 10",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u4-l2",
-            "titleAr": "الطرح (الجزء الثاني)",
-            "titleEn": "Subtraction Part 2",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u4-l3",
-            "titleAr": "الطرح مع العدد صفر",
-            "titleEn": "Subtracting Zero",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u4-l4",
-            "titleAr": "مسائل الطرح",
-            "titleEn": "Subtraction Problems",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u4-l5",
-            "titleAr": "الجمع والطرح معًا",
-            "titleEn": "Addition and Subtraction Together",
-            "status": "index-only"
+            "titleAr": "مسائل الطرح والطرح مع الصفر والجمع والطرح معا",
+            "titleEn": "Subtraction Problems, Subtracting Zero, Adding and Subtracting Together",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u5",
-        "titleAr": "مقارنة الأطوال",
-        "titleEn": "Comparing Lengths",
+        "titleAr": "الوحدة الخامسة: مقارنة الأطوال",
+        "titleEn": "Unit 5: Comparing Lengths",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u5-l1",
-            "titleAr": "أيهما أطول؟",
-            "titleEn": "Which Is Longer?",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u5-l2",
-            "titleAr": "كيف يمكننا القياس؟",
-            "titleEn": "How Can We Measure?",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u5-l3",
-            "titleAr": "هيا نقارن الأطوال",
-            "titleEn": "Let's Compare Lengths",
-            "status": "index-only"
+            "titleAr": "مقارنة الأطوال والقياس بوحدات غير قياسية",
+            "titleEn": "Comparing Lengths and Measuring with Non-Standard Units",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u6",
-        "titleAr": "تمثيل البيانات",
-        "titleEn": "Representing Data",
+        "titleAr": "الوحدة السادسة: تمثيل البيانات",
+        "titleEn": "Unit 6: Representing Data",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u6-l1",
             "titleAr": "تمثيل البيانات بالصور",
-            "titleEn": "Pictographs",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u6-l2",
-            "titleAr": "ما نتعلمه من النتائج",
-            "titleEn": "What We Learn from Results",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u6-l3",
-            "titleAr": "هيا نقارن النتائج",
-            "titleEn": "Let's Compare Results",
-            "status": "index-only"
+            "titleEn": "Representing Data with Pictures",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u7",
-        "titleAr": "الأعداد الأكبر من ١٠",
-        "titleEn": "Numbers Greater than 10",
+        "titleAr": "الوحدة السابعة: الأعداد الأكبر من ١٠",
+        "titleEn": "Unit 7: Numbers Greater than 10",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u7-l1",
-            "titleAr": "الأعداد حتى ٢٠",
-            "titleEn": "Numbers up to 20",
-            "status": "index-only"
+            "titleAr": "الأعداد حتى ٢٠: عشرة وعدد",
+            "titleEn": "Numbers to 20: Ten and Some More",
+            "status": "complete"
           },
           {
             "id": "eg-g1-t1-ma-u7-l2",
-            "titleAr": "عشرة وعدد ما",
-            "titleEn": "Ten and Some More",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u7-l3",
-            "titleAr": "خط الأعداد",
-            "titleEn": "The Number Line",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u7-l4",
-            "titleAr": "المقارنة بين الأعداد حتى ٢٠",
-            "titleEn": "Comparing up to 20",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u7-l5",
-            "titleAr": "ترتيب الأعداد حتى ٢٠",
-            "titleEn": "Ordering up to 20",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u7-l6",
-            "titleAr": "واحد أكثر أو واحد أقل",
-            "titleEn": "One More or One Less",
-            "status": "index-only"
+            "titleAr": "خط الأعداد والمقارنة والترتيب حتى ٢٠",
+            "titleEn": "The Number Line, Comparing and Ordering to 20",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u8",
-        "titleAr": "قراءة الساعة",
-        "titleEn": "Reading the Clock",
+        "titleAr": "الوحدة الثامنة: قراءة الساعة",
+        "titleEn": "Unit 8: Telling the Time",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u8-l1",
-            "titleAr": "قراءة الوقت على الساعة",
-            "titleEn": "Telling Time",
-            "status": "index-only"
+            "titleAr": "قراءة الساعة: تماما ونصف",
+            "titleEn": "Telling the Time: O'clock and Half Past",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-ma-u9",
-        "titleAr": "العمليات التي تتضمن ٣ أعداد",
-        "titleEn": "Operations with 3 Numbers",
+        "titleAr": "الوحدة التاسعة: العمليات التي تتضمن ٣ أعداد",
+        "titleEn": "Unit 9: Operations with 3 Numbers",
         "lessons": [
           {
             "id": "eg-g1-t1-ma-u9-l1",
-            "titleAr": "جمع ثلاثة أعداد",
-            "titleEn": "Adding Three Numbers",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u9-l2",
-            "titleAr": "طرح ثلاثة أعداد",
-            "titleEn": "Subtracting Three Numbers",
-            "status": "index-only"
-          },
-          {
-            "id": "eg-g1-t1-ma-u9-l3",
-            "titleAr": "جمع وطرح معًا",
-            "titleEn": "Adding and Subtracting Together",
-            "status": "index-only"
+            "titleAr": "جمع وطرح ثلاثة أعداد",
+            "titleEn": "Adding and Subtracting Three Numbers",
+            "status": "complete"
           }
         ]
       }
@@ -1622,22 +1467,155 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t2-ma-u1",
-        "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-        "titleEn": "Needs verification from the official textbook",
+        "titleAr": "الوحدة الأولى: أشكال مختلفة",
+        "titleEn": "Unit 1: Different Shapes",
         "lessons": [
           {
             "id": "eg-g1-t2-ma-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "المجسمات من حولنا",
+            "titleEn": "Solid Shapes Around Us",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u1-l2",
+            "titleAr": "أوجه المجسمات والأشكال المستوية",
+            "titleEn": "Faces of Solids and Flat Shapes",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u2",
+        "titleAr": "الوحدة الثانية: كيف نقارن؟",
+        "titleEn": "Unit 2: How Do We Compare?",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u2-l1",
+            "titleAr": "مقارنة السعة: أيهما أكثر؟",
+            "titleEn": "Comparing Capacity: Which Holds More?",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u2-l2",
+            "titleAr": "مقارنة المساحة بالتغطية",
+            "titleEn": "Comparing Area by Covering",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u3",
+        "titleAr": "الوحدة الثالثة: الجمع بتكوين ١٠",
+        "titleEn": "Unit 3: Adding by Making 10",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u3-l1",
+            "titleAr": "تكوين عشرة للجمع",
+            "titleEn": "Making Ten to Add",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u3-l2",
+            "titleAr": "مسائل جمع بتكوين عشرة حتى ١٩",
+            "titleEn": "Addition Word Problems by Making Ten up to 19",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u4",
+        "titleAr": "الوحدة الرابعة: الطرح باستخدام ١٠",
+        "titleEn": "Unit 4: Subtracting Using 10",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u4-l1",
+            "titleAr": "الطرح عبر العشرة",
+            "titleEn": "Subtracting Across Ten",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u4-l2",
+            "titleAr": "مسائل طرح باستخدام عشرة",
+            "titleEn": "Subtraction Word Problems Using Ten",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u5",
+        "titleAr": "الوحدة الخامسة: الآحاد والعشرات والمئات",
+        "titleEn": "Unit 5: Ones, Tens and Hundreds",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u5-l1",
+            "titleAr": "الآحاد والعشرات حتى ١٠٠",
+            "titleEn": "Ones and Tens up to 100",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u5-l2",
+            "titleAr": "مقارنة الأعداد حتى ١٠٠ وترتيبها",
+            "titleEn": "Comparing and Ordering Numbers up to 100",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u6",
+        "titleAr": "الوحدة السادسة: تكوين أشكال",
+        "titleEn": "Unit 6: Making Shapes",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u6-l1",
+            "titleAr": "تركيب أشكال من قطع",
+            "titleEn": "Building Shapes from Pieces",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u6-l2",
+            "titleAr": "أنماط وتكرار أشكال وأعداد",
+            "titleEn": "Patterns: Repeating Shapes and Numbers",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u7",
+        "titleAr": "الوحدة السابعة: ما الوقت؟",
+        "titleEn": "Unit 7: What Time Is It?",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u7-l1",
+            "titleAr": "قراءة الساعة تماما ونصفا",
+            "titleEn": "Reading the Clock: O'Clock and Half Past",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-ma-u7-l2",
+            "titleAr": "ترتيب أحداث اليوم والوقت",
+            "titleEn": "Ordering the Events of the Day and Time",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-ma-u8",
+        "titleAr": "الوحدة الثامنة: الجمع والطرح",
+        "titleEn": "Unit 8: Addition and Subtraction",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-ma-u8-l1",
+            "titleAr": "مسائل مختلطة: جمع وطرح حتى ٢٠ ومراجعة",
+            "titleEn": "Mixed Problems: Addition and Subtraction up to 20 and Review",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "مصدر ثانوي لفهرس الكتاب + المكتبة الإلكترونية للوزارة",
-      "url": "studentbooks.moe.gov.eg",
-      "year": "2024/2025–2025/2026",
+      "name": "محتويات كتاب الرياضيات أولى ابتدائي الفصل الثاني (فصول ١٠-١٧) + المكتبة الإلكترونية للوزارة",
+      "url": "www.elriydyaty.com/2026/01/pdf_14.html",
+      "year": "2025/2026",
       "verified": false
     }
   },
@@ -2207,77 +2185,139 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t1-en-u1",
-        "titleAr": "مرحبًا بي في مدرستي",
-        "titleEn": "Welcome to My School",
+        "titleAr": "الوحدة الأولى: مرحبًا بي في مدرستي",
+        "titleEn": "Unit 1: Welcome to My School",
         "lessons": [
           {
             "id": "eg-g1-t1-en-u1-l1",
-            "titleAr": "التحيات",
-            "titleEn": "Greetings",
+            "titleAr": "التحية واسمي بالإنجليزية",
+            "titleEn": "Hello! Greetings and My Name",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-en-u1-l2",
-            "titleAr": "صوتيات حرف Tt",
-            "titleEn": "Phonics: Letter Tt",
+            "titleAr": "الألوان من حولي",
+            "titleEn": "Colours Around Me",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-en-u1-l3",
-            "titleAr": "حول فصلي",
-            "titleEn": "Around My Classroom",
+            "titleAr": "الأعداد من ١ إلى ١٠ بالإنجليزية",
+            "titleEn": "Numbers 1 to 10 in English",
             "status": "complete"
           },
           {
             "id": "eg-g1-t1-en-u1-l4",
-            "titleAr": "صوتيات حرف Ii",
-            "titleEn": "Phonics: Letter Ii",
-            "status": "index-only"
+            "titleAr": "حول فصلي الدراسي",
+            "titleEn": "Around My Classroom",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-en-u2",
-        "titleAr": "حديقة الألوان والأشكال",
+        "titleAr": "الوحدة الثانية: حديقة الألوان والأشكال",
         "titleEn": "The Garden of Colors and Shapes",
         "lessons": [
           {
             "id": "eg-g1-t1-en-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "في الحديقة",
+            "titleEn": "In the Garden",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u2-l2",
+            "titleAr": "الأشكال والألوان",
+            "titleEn": "Shapes and Colors",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-en-u3",
-        "titleAr": "أحب عائلتي",
+        "titleAr": "الوحدة الثالثة: أحب عائلتي",
         "titleEn": "I Love My Family",
         "lessons": [
           {
             "id": "eg-g1-t1-en-u3-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "من في عائلتي؟",
+            "titleEn": "Who's in My Family?",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u3-l2",
+            "titleAr": "كم العدد؟ الأعداد في عائلتي",
+            "titleEn": "How Many? Numbers in My Family",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-g1-t1-en-u4",
-        "titleAr": "جسمي وحواسي",
+        "titleAr": "الوحدة الرابعة: جسمي وحواسي",
         "titleEn": "My Body and My Senses",
         "lessons": [
           {
             "id": "eg-g1-t1-en-u4-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "جسمي",
+            "titleEn": "My Body",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u4-l2",
+            "titleAr": "حواسي الخمس",
+            "titleEn": "My Senses: I Can See, Hear, Smell, Taste, Touch",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t1-en-u5",
+        "titleAr": "الوحدة الخامسة: في المزرعة",
+        "titleEn": "On the Farm",
+        "lessons": [
+          {
+            "id": "eg-g1-t1-en-u5-l1",
+            "titleAr": "حيوانات المزرعة",
+            "titleEn": "Farm Animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u5-l2",
+            "titleAr": "في المزرعة: طعام وفاكهة",
+            "titleEn": "On the Farm: Food and Fruits",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t1-en-u6",
+        "titleAr": "الوحدة السادسة: الحيوانات من حولي",
+        "titleEn": "Animals Around Me",
+        "lessons": [
+          {
+            "id": "eg-g1-t1-en-u6-l1",
+            "titleAr": "حيوانات برية",
+            "titleEn": "Wild Animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u6-l2",
+            "titleAr": "حيواناتي الأليفة وأين هي؟",
+            "titleEn": "Pets and Where Are They?",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t1-en-u6-l3",
+            "titleAr": "مراجعة الأصوات والكلمات",
+            "titleEn": "Phonics and Vocabulary Review",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "English Primary (developed 2025/2026) scope-and-sequence summary + MOE e-library",
+      "name": "English Primary 1 Term 1 scope and sequence 2025/2026 (6 units) + MOE e-library",
       "url": "fliphtml5.com/Elh-eng/pejw/",
       "year": "2025/2026",
       "verified": false
@@ -2290,21 +2330,122 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-g1-t2-en-u1",
-        "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-        "titleEn": "Needs verification from the official textbook",
+        "titleAr": "الوحدة الأولى: أسبوعي",
+        "titleEn": "Unit 1: My Week",
         "lessons": [
           {
             "id": "eg-g1-t2-en-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "titleAr": "أيام الأسبوع",
+            "titleEn": "Days of the Week",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u1-l2",
+            "titleAr": "يومي ووجباتي",
+            "titleEn": "My Day and Meals",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-en-u2",
+        "titleAr": "الوحدة الثانية: المشاعر",
+        "titleEn": "Unit 2: Feelings — How Do You Feel?",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-en-u2-l1",
+            "titleAr": "المشاعر",
+            "titleEn": "Feelings",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u2-l2",
+            "titleAr": "كيف تشعر؟",
+            "titleEn": "How Do You Feel?",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-en-u3",
+        "titleAr": "الوحدة الثالثة: الفصول",
+        "titleEn": "Unit 3: Seasons",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-en-u3-l1",
+            "titleAr": "الفصول الأربعة",
+            "titleEn": "The Four Seasons",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u3-l2",
+            "titleAr": "كيف حال الطقس؟",
+            "titleEn": "What's the Weather Like?",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-en-u4",
+        "titleAr": "الوحدة الرابعة: بيتي",
+        "titleEn": "Unit 4: My House",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-en-u4-l1",
+            "titleAr": "غرف بيتي",
+            "titleEn": "Rooms in My House",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u4-l2",
+            "titleAr": "في بيتي",
+            "titleEn": "In My House",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-en-u5",
+        "titleAr": "الوحدة الخامسة: الحي الذي أعيش فيه",
+        "titleEn": "Unit 5: Neighborhood",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-en-u5-l1",
+            "titleAr": "أماكن قريبة مني",
+            "titleEn": "Places Near Me",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u5-l2",
+            "titleAr": "ماذا ترى؟",
+            "titleEn": "What Do You See?",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-g1-t2-en-u6",
+        "titleAr": "الوحدة السادسة: قصة — المشاركة والصداقة",
+        "titleEn": "Unit 6: Story — Sharing and Friendship",
+        "lessons": [
+          {
+            "id": "eg-g1-t2-en-u6-l1",
+            "titleAr": "قصة عن المشاركة",
+            "titleEn": "A Sharing Story",
+            "status": "complete"
+          },
+          {
+            "id": "eg-g1-t2-en-u6-l2",
+            "titleAr": "أسئلة القصة وإعادة حكيها",
+            "titleEn": "Story Questions and Retelling",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "English Primary (developed 2025/2026) scope-and-sequence summary + MOE e-library",
-      "url": "studentbooks.moe.gov.eg",
+      "name": "English Primary 1 Term 2 units (My Week/Feelings/Seasons/My House/Neighborhood/Story) + MOE e-library",
+      "url": "shbabbek.com/show/265857",
       "year": "2025/2026",
       "verified": false
     }

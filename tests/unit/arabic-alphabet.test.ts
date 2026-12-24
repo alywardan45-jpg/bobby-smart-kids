@@ -7,7 +7,6 @@ import {
   normalizeArabic,
 } from '../../src/features/adventures/arabicAlphabet';
 import { ADVENTURES, stageQuestions } from '../../src/features/adventures/adventuresData';
-import { ALL_LESSONS } from '../../src/features/lessons/lessonsData';
 
 const EXPECTED = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
 
@@ -53,12 +52,6 @@ describe('Arabic alphabet (الحروف الأبجدية كلها)', () => {
       }
       expect(stageQuestions(stage).length, id).toBeGreaterThanOrEqual(3);
     }
-  });
-
-  it('preparatory Arabic lesson shows the alphabet chart', () => {
-    const lesson = ALL_LESSONS.find((l) => l.id === 'ar-pre-1')!;
-    expect(lesson.alphabetChart).toBe(true);
-    expect(lesson.sections.some((s) => s.headingAr.includes('لوحة الحروف'))).toBe(true);
   });
 
   it('Arabic answer matching ignores harakat and alef/ta-marbuta forms', () => {

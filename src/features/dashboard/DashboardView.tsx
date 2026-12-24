@@ -295,13 +295,12 @@ export default function DashboardView() {
       <BobbyGuide moment="greeting" />
 
       {/* Quick-Action Cards */}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
         {[
           { route: 'stories' as const, icon: '📖', label: ar ? 'القصص' : 'Stories', bg: 'from-orange-500 to-amber-500' },
           { route: 'library' as const, icon: '📚', label: ar ? 'المكتبة' : 'Library', bg: 'from-teal-500 to-emerald-600' },
           { route: 'games' as const, icon: '🎮', label: ar ? 'الألعاب' : 'Games', bg: 'from-sky-500 to-blue-600' },
           { route: 'adventures' as const, icon: '🗺️', label: ar ? 'مغامرات بوبي' : "Bobby's Adventures", bg: 'from-amber-500 to-rose-500' },
-          { route: 'lessons' as const, icon: '🎓', label: ar ? 'الدروس التعليمية' : 'Lessons', bg: 'from-indigo-500 to-purple-600' },
           { route: 'curriculum' as const, icon: '🏫', label: ar ? 'المناهج الدراسية' : 'Curriculum', bg: 'from-purple-600 to-indigo-600' },
           { route: 'quizzes' as const, icon: '❓', label: ar ? 'الاختبارات' : 'Quizzes', bg: 'from-emerald-400 to-teal-600' },
           { route: 'voice' as const, icon: '🎙️', label: ar ? 'المساعد الصوتي' : 'Voice AI', bg: 'from-purple-600 to-pink-500' },

@@ -66,6 +66,8 @@ export type AppRoute =
   | 'favorites'
   | 'achievements'
   | 'stories'
+  // Legacy alias: the old «الدروس التعليمية» section was removed;
+  // setRoute redirects it to 'curriculum' so old links/buttons still work.
   | 'lessons'
   | 'curriculum'
   | 'adventures'
@@ -194,7 +196,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  setRoute: (route) => set({ route }),
+  setRoute: (route) => set({ route: route === 'lessons' ? 'curriculum' : route }),
 
   setLang: (lang) => {
     if (typeof document !== 'undefined') {
