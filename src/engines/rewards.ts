@@ -33,7 +33,15 @@ export async function awardPointsAndCheckAchievements(
           first_game: { titleAr: 'لاعب ذكي', titleEn: 'Smart Gamer', icon: '🎮' },
           level_2: { titleAr: 'المستوى الثاني', titleEn: 'Level 2 Explorer', icon: '⭐' },
         };
-        const info = meta[reasonKey];
+        const adventureMeta: Record<string, { titleAr: string; titleEn: string; icon: string }> = {
+          adventure_letters: { titleAr: 'ميدالية بطل الحروف', titleEn: 'Letter Hero Medal', icon: '🔤' },
+          adventure_numbers: { titleAr: 'ميدالية ملك الأرقام', titleEn: 'Number King Medal', icon: '👑' },
+          adventure_seasons: { titleAr: 'ميدالية مستكشف الفصول', titleEn: 'Seasons Explorer Medal', icon: '🍂' },
+          adventure_animals: { titleAr: 'ميدالية صديق الحيوانات', titleEn: 'Animal Friend Medal', icon: '🦁' },
+          adventure_math: { titleAr: 'ميدالية بطل الرياضيات', titleEn: 'Maths Champion Medal', icon: '🧮' },
+          adventure_english: { titleAr: 'ميدالية نجم الإنجليزية', titleEn: 'English Star Medal', icon: '🇬🇧' },
+        };
+        const info = meta[reasonKey] ?? adventureMeta[reasonKey];
         if (info) {
           unlocked = {
             id: achId,

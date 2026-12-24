@@ -3,6 +3,7 @@ import { db } from '../../database/db';
 import { submitQuizAttempt } from '../../engines/rewards';
 import { useAppStore } from '../../store/useAppStore';
 import { playClickSound, playErrorSound, playSuccessChime } from '../../utils/sound';
+import { BobbyGuide } from '../bobby-character/BobbyGuide';
 import type { Quiz, QuizAttempt } from '../../types/models';
 
 export default function QuizzesView() {
@@ -152,6 +153,8 @@ export default function QuizzesView() {
               {ar ? 'تحقق من الإجابات' : 'Submit Answers'}
             </button>
           ) : (
+            <div className="space-y-4">
+            <BobbyGuide moment={attempt.score >= 50 ? 'celebrate' : 'wrong'} seed={attempt.score} />
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-emerald-50 p-4">
               <div>
                 <div className="text-lg font-extrabold text-emerald-800">
@@ -173,6 +176,7 @@ export default function QuizzesView() {
               >
                 {ar ? 'إعادة المحاولة' : 'Retry'}
               </button>
+            </div>
             </div>
           )}
         </div>

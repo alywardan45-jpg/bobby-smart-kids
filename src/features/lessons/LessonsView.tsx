@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BobbyMascot } from '../../components/ui';
+import { BobbyCelebration, BobbyGuide } from '../bobby-character/BobbyGuide';
 import { awardPointsAndCheckAchievements } from '../../engines/rewards';
 import { useAppStore } from '../../store/useAppStore';
 import { Narrator, type NarratorState } from '../../utils/narrator';
@@ -124,6 +125,7 @@ export default function LessonsView() {
           {ar ? '→ كل الدروس' : '← All lessons'}
         </button>
 
+        <BobbyGuide moment="lessonIntro" />
         <div className="rounded-3xl bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -237,6 +239,10 @@ export default function LessonsView() {
             </button>
           ) : (
             result && (
+              <div className="space-y-4">
+              <BobbyGuide moment={result.score >= 50 ? 'correct' : 'wrong'} seed={result.score} />
+              {result.score === 100 && <BobbyCelebration seed={activeLesson.id.length} title={ar ? '🎉 درس مكتمل بامتياز!' : '🎉 Lesson completed perfectly!'} />}
+              <BobbyGuide moment="tip" seed={activeLesson.id.length} size={64} />
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-emerald-50 p-4">
                 <div>
                   <div className="text-lg font-extrabold text-emerald-800">
@@ -269,6 +275,7 @@ export default function LessonsView() {
                     {ar ? 'درس آخر' : 'Another lesson'}
                   </button>
                 </div>
+              </div>
               </div>
             )
           )}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Toast } from '../../components/ui';
+import { BobbyMascot, Toast } from '../../components/ui';
+import { BobbyGuide } from '../bobby-character/BobbyGuide';
 import { db } from '../../database/db';
 import { localizeDigits } from '../../utils/digits';
 import { computeStreak, dailyGoalProgress, localDayKey } from '../../utils/localDate';
@@ -92,11 +93,7 @@ export default function DashboardView() {
         <div className="pointer-events-none absolute right-6 top-6 h-16 w-16 rounded-full bg-orange-300/40 blur-xl" />
         <div className="relative flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-4">
-            <img
-              src="./assets/icons/bobby-owl.svg"
-              alt="Bobby"
-              className="h-20 w-20 shrink-0 rounded-2xl bg-white p-1.5 shadow-md animate-float"
-            />
+            <BobbyMascot mood="happy" size={88} className="shrink-0 animate-float" />
             <div>
               <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">
                 {ar ? `هيا نتعلم شيئًا ممتعًا اليوم يا ${activeChild?.name ?? 'بطل'}!` : `Let’s learn something fun today, ${activeChild?.name ?? 'Hero'}!`}
@@ -295,12 +292,15 @@ export default function DashboardView() {
         </section>
       )}
 
-      {/* 5 Vibrant Quick-Action Cards */}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <BobbyGuide moment="greeting" />
+
+      {/* Quick-Action Cards */}
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
         {[
           { route: 'stories' as const, icon: '📖', label: ar ? 'القصص' : 'Stories', bg: 'from-orange-500 to-amber-500' },
           { route: 'library' as const, icon: '📚', label: ar ? 'المكتبة' : 'Library', bg: 'from-teal-500 to-emerald-600' },
           { route: 'games' as const, icon: '🎮', label: ar ? 'الألعاب' : 'Games', bg: 'from-sky-500 to-blue-600' },
+          { route: 'adventures' as const, icon: '🗺️', label: ar ? 'مغامرات بوبي' : "Bobby's Adventures", bg: 'from-amber-500 to-rose-500' },
           { route: 'lessons' as const, icon: '🎓', label: ar ? 'الدروس التعليمية' : 'Lessons', bg: 'from-indigo-500 to-purple-600' },
           { route: 'quizzes' as const, icon: '❓', label: ar ? 'الاختبارات' : 'Quizzes', bg: 'from-emerald-400 to-teal-600' },
           { route: 'voice' as const, icon: '🎙️', label: ar ? 'المساعد الصوتي' : 'Voice AI', bg: 'from-purple-600 to-pink-500' },

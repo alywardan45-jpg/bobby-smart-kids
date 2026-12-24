@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { db } from '../../database/db';
 import { awardPointsAndCheckAchievements } from '../../engines/rewards';
+import { BobbyGuide } from '../bobby-character/BobbyGuide';
 import {
   MYSTERY_STORY_ID,
   MYSTERY_UNLOCK_COUNT,
@@ -479,6 +480,7 @@ export default function StoriesView() {
           </div>
 
           <div className="p-5 sm:p-6">
+            <BobbyGuide moment="story" size={64} className="mb-4" />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-extrabold text-purple-600">

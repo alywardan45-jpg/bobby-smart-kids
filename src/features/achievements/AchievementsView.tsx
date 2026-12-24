@@ -5,6 +5,8 @@ import { db } from '../../database/db';
 import { useAppStore } from '../../store/useAppStore';
 import type { Book, ChildAchievement, ReadingProgress, Story } from '../../types/models';
 import { localizeDigits } from '../../utils/digits';
+import { ADVENTURES } from '../adventures/adventuresData';
+import { earnedCertificates, loadAdventureProgress, totalStars } from '../adventures/adventuresLogic';
 
 interface BadgeSpec {
   key: string;
@@ -61,6 +63,9 @@ export default function AchievementsView() {
   const booksRead = completedBooks.length;
   const favorites = progress.filter((row) => row.favorite).length;
   const points = activeChild?.points ?? 0;
+  const advProgress = loadAdventureProgress(activeChild?.id);
+  const advStars = totalStars(advProgress);
+  const certificates = earnedCertificates(ADVENTURES, advProgress);
   const streak = activeChild?.streakDays ?? 0;
 
   const stats = [
@@ -110,6 +115,25 @@ export default function AchievementsView() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="rounded-3xl bg-white p-5 shadow-sm" aria-label={ar ? 'مغامرات بوبي' : "Bobby's Adventures"}>
+        <h2 className="text-lg font-extrabold text-slate-900">🗺️ {ar ? 'مغامرات بوبي' : "Bobby's Adventures"}</h2>
+        <p className="mt-1 font-bold text-amber-600">⭐ {ar ? `نجوم المغامرات: ${advStars}` : `Adventure stars: ${advStars}`} · 🏅 {ar ? `المستوى ${activeChild?.level ?? 1}` : `Level ${activeChild?.level ?? 1}`}</p>
+        {certificates.length > 0 ? (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {certificates.map((adv) => (
+              <div key={adv.id} className="rounded-2xl bg-gradient-to-br from-amber-50 to-purple-50 p-4 ring-1 ring-amber-200">
+                <div className="text-3xl">{adv.emoji} 🎓</div>
+                <div className="mt-1 font-extrabold text-slate-900">{ar ? `شهادة إتمام: ${adv.titleAr}` : `Certificate: ${adv.titleEn}`}</div>
+                <div className="text-sm font-bold text-purple-700">🏅 {ar ? adv.medalAr : adv.medalEn}</div>
+                <div className="text-xs font-semibold text-slate-500">{activeChild?.name} · {certificateDate}</div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-2 text-sm font-semibold text-slate-500">{ar ? 'أكمل مغامرة كاملة مع بوبي لتحصل على أول شهادة وميدالية!' : 'Complete a whole adventure with Bobby to earn your first certificate and medal!'}</p>
+        )}
       </section>
 
       <section

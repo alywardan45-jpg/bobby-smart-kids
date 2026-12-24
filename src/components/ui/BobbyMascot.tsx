@@ -1,6 +1,6 @@
 import { useAppStore } from '../../store/useAppStore';
 
-export type BobbyMood = 'happy' | 'reading' | 'celebrating' | 'sad' | 'sleepy';
+export type BobbyMood = 'happy' | 'reading' | 'celebrating' | 'sad' | 'sleepy' | 'encouraging' | 'thinking' | 'sad-gentle';
 
 interface BobbyMascotProps {
   mood?: BobbyMood;
@@ -14,6 +14,9 @@ const MOOD_LABELS: Record<BobbyMood, { ar: string; en: string }> = {
   celebrating: { ar: 'بوبي البومة تحتفل بنجاحك', en: 'Bobby the owl is celebrating your achievement' },
   sad: { ar: 'بوبي البومة حزينة قليلاً', en: 'Bobby the owl looks a little sad' },
   sleepy: { ar: 'بوبي البومة نائمة بهدوء', en: 'Bobby the owl is sleepy and peaceful' },
+  encouraging: { ar: 'بوبي البومة تشجعك بحب', en: 'Bobby the owl is cheering you on' },
+  thinking: { ar: 'بوبي البومة تفكر معك', en: 'Bobby the owl is thinking with you' },
+  'sad-gentle': { ar: 'بوبي البومة تواسيك بلطف', en: 'Bobby the owl comforts you gently' },
 };
 
 export function BobbyMascot({ mood = 'happy', size = 120, className = '' }: BobbyMascotProps) {
@@ -21,14 +24,14 @@ export function BobbyMascot({ mood = 'happy', size = 120, className = '' }: Bobb
   const label = MOOD_LABELS[mood][lang === 'ar' ? 'ar' : 'en'];
 
   const leftWingTransform =
-    mood === 'celebrating'
+    mood === 'celebrating' || mood === 'encouraging'
       ? 'rotate(-36 30 78)'
       : mood === 'happy'
         ? 'rotate(-16 30 78)'
         : 'rotate(4 30 78)';
 
   const rightWingTransform =
-    mood === 'celebrating'
+    mood === 'celebrating' || mood === 'encouraging'
       ? 'rotate(36 90 78)'
       : mood === 'happy'
         ? 'rotate(8 90 78)'
@@ -99,8 +102,8 @@ export function BobbyMascot({ mood = 'happy', size = 120, className = '' }: Bobb
             <>
               <circle cx="46" cy="52" r="9" fill="var(--sun)" />
               <circle cx="74" cy="52" r="9" fill="var(--sun)" />
-              <circle cx="46" cy={mood === 'sad' ? 54 : 52} r="4.5" fill="var(--ink)" />
-              <circle cx="74" cy={mood === 'sad' ? 54 : 52} r="4.5" fill="var(--ink)" />
+              <circle cx="46" cy={mood === 'sad' || mood === 'sad-gentle' ? 54 : mood === 'thinking' ? 49 : 52} r="4.5" fill="var(--ink)" />
+              <circle cx="74" cy={mood === 'sad' || mood === 'sad-gentle' ? 54 : mood === 'thinking' ? 49 : 52} r="4.5" fill="var(--ink)" />
               <circle cx="48" cy="49" r="2" fill="var(--white)" />
               <circle cx="76" cy="49" r="2" fill="var(--white)" />
             </>
@@ -108,7 +111,7 @@ export function BobbyMascot({ mood = 'happy', size = 120, className = '' }: Bobb
         </g>
 
         {/* Sad tear */}
-        {mood === 'sad' && (
+        {(mood === 'sad' || mood === 'sad-gentle') && (
           <path d="M84 62 Q88 68 84 72 Q80 68 84 62 Z" fill="var(--lav-300)" />
         )}
 
@@ -123,6 +126,21 @@ export function BobbyMascot({ mood = 'happy', size = 120, className = '' }: Bobb
             <circle cx="24" cy="-6" r="2.5" fill="var(--sun)" />
             <circle cx="14" cy="-10" r="1.8" fill="var(--sun)" />
             <circle cx="34" cy="-9" r="2" fill="var(--sun)" />
+          </g>
+        )}
+
+        {mood === 'thinking' && (
+          <g>
+            <circle cx="96" cy="26" r="9" fill="var(--surface)" stroke="var(--owl-dark)" strokeWidth="2" />
+            <circle cx="88" cy="38" r="4" fill="var(--surface)" stroke="var(--owl-dark)" strokeWidth="2" />
+            <text x="96" y="31" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--owl-dark)">?</text>
+          </g>
+        )}
+
+        {mood === 'encouraging' && (
+          <g fill="var(--heart)">
+            <path d="M18 30 c-4-6-14-2-12 5 c1 5 7 8 12 12 c5-4 11-7 12-12 c2-7-8-11-12-5Z" />
+            <path d="M102 34 c-3-5-11-2-10 4 c1 4 6 6 10 10 c4-4 9-6 10-10 c1-6-7-9-10-4Z" />
           </g>
         )}
 
