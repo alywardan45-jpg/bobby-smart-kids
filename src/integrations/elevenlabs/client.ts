@@ -7,6 +7,7 @@
 // (e.g. GitHub Pages) set VITE_VOICE_API_URL to the deployed backend origin.
 
 import type { Lang } from '../../types/models';
+import { detectTextLang } from '../../utils/langDetect';
 
 const API_BASE = ((import.meta.env.VITE_VOICE_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 
@@ -75,7 +76,10 @@ function cacheKey(text: string, lang: Lang, speed: number): string {
 }
 
 /** Fetch narration audio for a text chunk (cached). Throws VoiceServiceError. */
-export async function fetchSpeechAudio(text: string, lang: Lang, speed = 0.95): Promise<Blob> {
+export async function fetchSpeechAudio(text: string, uiLang: Lang, speed = 0.95): Promise<Blob> {
+  // The text's own script decides the voice/language_code, not the UI toggle:
+  // Arabic text is always narrated in Arabic (see utils/langDetect).
+  const lang = detectTextLang(text, uiLang);
   const key = cacheKey(text, lang, speed);
   const hit = audioCache.get(key);
   if (hit) return hit;

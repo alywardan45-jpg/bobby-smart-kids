@@ -8,6 +8,7 @@ import { playClickSound, playErrorSound, playSuccessChime } from '../../utils/so
 import { AGE_BANDS, ageBandFor } from '../bobby-character/bobbyLines';
 import { BobbyCelebration, BobbyGuide } from '../bobby-character/BobbyGuide';
 import { ADVENTURES, stageQuestions, type Adventure, type AdventureStage } from './adventuresData';
+import { arabicAnswerMatches } from './arabicAlphabet';
 import {
   adventureDone,
   adventureStars,
@@ -30,6 +31,7 @@ export default function AdventuresView() {
   const [stage, setStage] = useState<AdventureStage | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState(false);
+  const [phase, setPhase] = useState<'explain' | 'practice'>('explain');
   const [result, setResult] = useState<{ score: number; stars: number; points: number } | null>(null);
   const [saidWords, setSaidWords] = useState<Record<string, boolean>>({});
   const [micState, setMicState] = useState<'idle' | 'recording' | 'checking' | 'error'>('idle');
@@ -48,6 +50,7 @@ export default function AdventuresView() {
     stopSpeaking();
     setAdventure(adv);
     setStage(st);
+    setPhase('explain');
     setAnswers({});
     setChecked(false);
     setResult(null);
@@ -94,7 +97,7 @@ export default function AdventuresView() {
   };
 
   // --- Pronunciation: record -> existing ElevenLabs STT endpoint ---
-  const recordWord = async (word: string) => {
+  const recordWord = async (word: string, wordLang: 'ar' | 'en' = 'en') => {
     setMicWord(word);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -106,8 +109,10 @@ export default function AdventuresView() {
         stream.getTracks().forEach((t) => t.stop());
         setMicState('checking');
         try {
-          const text = await transcribeAudio(new Blob(chunks, { type: recorder.mimeType }), 'en');
-          const ok = text.toLowerCase().replace(/[^a-z]/g, '').includes(word);
+          const text = await transcribeAudio(new Blob(chunks, { type: recorder.mimeType }), wordLang);
+          const ok = wordLang === 'ar'
+            ? arabicAnswerMatches(text, word)
+            : text.toLowerCase().replace(/[^a-z]/g, '').includes(word);
           if (ok) {
             setSaidWords((s) => ({ ...s, [word]: true }));
             playSuccessChime();
@@ -176,27 +181,34 @@ export default function AdventuresView() {
 
             {stage.pronounce && (
               <div className="mt-5 space-y-3">
-                {stage.pronounce.map((p) => (
+                {stage.pronounce.map((p) => {
+                  const pLang = p.lang ?? 'en';
+                  const typedOk = () =>
+                    pLang === 'ar'
+                      ? arabicAnswerMatches(typed[p.word] ?? '', p.word)
+                      : (typed[p.word] ?? '').trim().toLowerCase() === p.word;
+                  return (
                   <div key={p.word} className="flex flex-wrap items-center gap-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
                     <span className="text-4xl">{p.emoji}</span>
                     <div className="min-w-28">
-                      <div className="text-xl font-black text-slate-900" dir="ltr">{p.word}</div>
+                      <div className="text-xl font-black text-slate-900" dir={pLang === 'ar' ? 'rtl' : 'ltr'}>{p.word}</div>
                       <div className="text-xs font-bold text-slate-500">{p.hintAr}</div>
                     </div>
-                    <button type="button" onClick={() => speakText(p.word, 'en')} className="rounded-xl bg-purple-600 px-3 py-2 text-sm font-bold text-white">🔊 {ar ? 'اسمعها' : 'Hear it'}</button>
-                    <button type="button" disabled={micState === 'recording' || micState === 'checking'} onClick={() => void recordWord(p.word)} className="rounded-xl bg-rose-500 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">
+                    <button type="button" onClick={() => speakText(p.say ?? p.word, pLang)} className="rounded-xl bg-purple-600 px-3 py-2 text-sm font-bold text-white">🔊 {ar ? 'اسمع بوبي' : 'Hear Bobby'}</button>
+                    <button type="button" disabled={micState === 'recording' || micState === 'checking'} onClick={() => void recordWord(p.word, pLang)} className="rounded-xl bg-rose-500 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">
                       🎙️ {micState === 'recording' && micWord === p.word ? (ar ? 'أستمع إليك...' : 'Listening...') : micState === 'checking' && micWord === p.word ? (ar ? 'أتحقق...' : 'Checking...') : ar ? 'انطقها بنفسك' : 'Say it yourself'}
                     </button>
                     {saidWords[p.word] ? (
-                      <span className="font-extrabold text-emerald-600">✅ {ar ? 'نطق رائع!' : 'Great pronunciation!'}</span>
+                      <span className="font-extrabold text-emerald-600">✅ {ar ? 'نطق رائع يا بطل!' : 'Great pronunciation!'}</span>
                     ) : (
                       <span className="flex items-center gap-2">
-                        <input value={typed[p.word] ?? ''} onChange={(e) => setTyped((t) => ({ ...t, [p.word]: e.target.value }))} placeholder={ar ? 'أو اكتبها هنا' : 'or type it'} className="w-32 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" dir="ltr" />
-                        <button type="button" onClick={() => { if ((typed[p.word] ?? '').trim().toLowerCase() === p.word) { setSaidWords((s) => ({ ...s, [p.word]: true })); playSuccessChime(); } else playErrorSound(); }} className="rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white">{ar ? 'تحقق' : 'Check'}</button>
+                        <input value={typed[p.word] ?? ''} onChange={(e) => setTyped((t) => ({ ...t, [p.word]: e.target.value }))} placeholder={ar ? 'أو اكتبها هنا' : 'or type it'} className="w-32 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" dir={pLang === 'ar' ? 'rtl' : 'ltr'} />
+                        <button type="button" onClick={() => { if (typedOk()) { setSaidWords((s) => ({ ...s, [p.word]: true })); playSuccessChime(); } else playErrorSound(); }} className="rounded-xl bg-emerald-600 px-3 py-2 text-sm font-bold text-white">{ar ? 'تحقق' : 'Check'}</button>
                       </span>
                     )}
                   </div>
-                ))}
+                  );
+                })}
                 {micState === 'error' && (
                   <p className="text-sm font-bold text-amber-700">
                     {ar ? 'لم أسمعك جيداً أو الميكروفون غير متاح — جرّب مرة أخرى أو اكتب الكلمة في المربع.' : 'I could not hear you or the mic is unavailable — try again or type the word.'}
@@ -207,8 +219,22 @@ export default function AdventuresView() {
           </div>
         </div>
 
+        {phase === 'explain' ? (
+          <button
+            type="button"
+            onClick={() => { playClickSound(); stopSpeaking(); setPhase('practice'); window.scrollTo({ top: 0 }); }}
+            className="w-full rounded-3xl bg-emerald-700 px-6 py-4 text-lg font-extrabold text-white shadow hover:bg-emerald-800"
+          >
+            ✏️ {ar ? 'فهمت الشرح — ابدأ أسئلة بوبي' : "I understood — start Bobby's questions"}
+          </button>
+        ) : (
         <div className="space-y-4 rounded-3xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-extrabold text-slate-900">✏️ {ar ? 'أسئلة بوبي' : "Bobby's questions"}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold text-slate-900">✏️ {ar ? 'أسئلة بوبي' : "Bobby's questions"}</h2>
+            <button type="button" onClick={() => setPhase('explain')} className="rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-700">
+              📖 {ar ? 'ارجع للشرح' : 'Back to explanation'}
+            </button>
+          </div>
           {questions.map((q, qi) => {
             const opts = ar ? q.optionsAr : (q.optionsEn ?? q.optionsAr);
             const selected = answers[q.id];
@@ -275,6 +301,7 @@ export default function AdventuresView() {
             </div>
           )}
         </div>
+        )}
       </div>
     );
   }

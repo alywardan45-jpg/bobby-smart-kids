@@ -4,6 +4,8 @@ import { BobbyCelebration, BobbyGuide } from '../bobby-character/BobbyGuide';
 import { awardPointsAndCheckAchievements } from '../../engines/rewards';
 import { useAppStore } from '../../store/useAppStore';
 import { Narrator, type NarratorState } from '../../utils/narrator';
+import { speakText } from '../../utils/speak';
+import { ARABIC_ALPHABET, letterSayAr, letterSayEn } from '../adventures/arabicAlphabet';
 import { playClickSound, playErrorSound, playSuccessChime } from '../../utils/sound';
 import {
   ALL_LESSONS,
@@ -26,6 +28,8 @@ export default function LessonsView() {
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState(false);
+  // Explanation first: questions stay hidden until «ابدأ التدريب».
+  const [phase, setPhase] = useState<'explain' | 'practice'>('explain');
   const [result, setResult] = useState<{ score: number; points: number } | null>(null);
   const [completions, setCompletions] = useState<LessonCompletions>({});
   const [narratorState, setNarratorState] = useState<NarratorState>('idle');
@@ -48,6 +52,7 @@ export default function LessonsView() {
     playClickSound();
     narratorRef.current?.stop();
     setActiveLesson(lesson);
+    setPhase('explain');
     setAnswers({});
     setChecked(false);
     setResult(null);
@@ -160,6 +165,15 @@ export default function LessonsView() {
             </div>
           </div>
 
+          <p className="mt-4 rounded-2xl bg-teal-50 px-4 py-2 text-sm font-extrabold text-teal-800">
+            {phase === 'explain'
+              ? ar
+                ? '📖 الخطوة ١: اقرأ شرح بوبي والأمثلة أولاً، وبعدها ابدأ التدريب'
+                : '📖 Step 1: Read Bobby\'s explanation and examples first, then start practice'
+              : ar
+                ? '✏️ الخطوة ٢: التدريب — أجب عن الأسئلة'
+                : '✏️ Step 2: Practice — answer the questions'}
+          </p>
           <div className="mt-5 space-y-4">
             {activeLesson.sections.map((section, i) => (
               <section key={i} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
@@ -178,12 +192,63 @@ export default function LessonsView() {
               </section>
             ))}
           </div>
+          {activeLesson.alphabetChart && phase === 'explain' && (
+            <div className="mt-5">
+              <h2 className="font-extrabold text-teal-800">
+                🔤 {ar ? 'لوحة الحروف الأبجدية — اضغط على أي حرف لتسمع نطقه من بوبي' : 'Alphabet board — tap any letter to hear Bobby pronounce it'}
+              </h2>
+              <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+                {ARABIC_ALPHABET.map((l) => (
+                  <button
+                    key={l.letter}
+                    type="button"
+                    onClick={() => { narratorRef.current?.stop(); speakText(ar ? letterSayAr(l) : letterSayEn(l), lang); }}
+                    className="rounded-2xl bg-gradient-to-br from-teal-50 to-purple-50 p-3 text-center shadow-sm ring-1 ring-teal-100 transition hover:-translate-y-0.5"
+                    aria-label={ar ? `حرف ${l.nameAr}، ${l.wordPlainAr}` : `${l.nameEn}, ${l.meaningEn}`}
+                  >
+                    <span className="block text-3xl font-black text-purple-700">{l.letter}</span>
+                    <span className="block text-2xl">{l.emoji}</span>
+                    <span className="block text-xs font-extrabold text-slate-700">{l.wordPlainAr}</span>
+                    <span className="block text-[11px] font-bold text-purple-600">🔊 {l.soundAr}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-3 text-sm font-bold text-slate-500">
+                {ar
+                  ? '🎙️ لتتدرّب على النطق بصوتك، العب «مغامرة بوبي في عالم الحروف» من قسم المغامرات: سبعة حروف في كل مرحلة مع تدريب بالميكروفون.'
+                  : "🎙️ To practise pronouncing aloud, play Bobby's Land of Letters adventure: seven letters per stage with microphone practice."}
+              </p>
+            </div>
+          )}
         </div>
 
+        {phase === 'explain' ? (
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              narratorRef.current?.stop();
+              setPhase('practice');
+              window.scrollTo({ top: 0 });
+            }}
+            className="w-full rounded-3xl bg-emerald-700 px-6 py-4 text-lg font-extrabold text-white shadow hover:bg-emerald-800"
+          >
+            ✏️ {ar ? 'فهمت الشرح — ابدأ التدريب' : 'I understood — start practice'}
+          </button>
+        ) : (
         <div className="space-y-4 rounded-3xl bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-extrabold text-slate-900">
-            ✏️ {ar ? 'تدرّب مع بوبي' : 'Practice with Bobby'}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold text-slate-900">
+              ✏️ {ar ? 'تدرّب مع بوبي' : 'Practice with Bobby'}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setPhase('explain')}
+              className="rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-700"
+            >
+              📖 {ar ? 'ارجع للشرح' : 'Back to explanation'}
+            </button>
+          </div>
           {activeLesson.questions.map((q, idx) => {
             const opts = ar ? q.optionsAr : (q.optionsEn ?? q.optionsAr);
             const selected = answers[q.id];
@@ -262,7 +327,7 @@ export default function LessonsView() {
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => openLesson(activeLesson)}
+                    onClick={() => { setAnswers({}); setChecked(false); setResult(null); setPhase('practice'); }}
                     className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white"
                   >
                     {ar ? 'إعادة المحاولة' : 'Retry'}
@@ -280,6 +345,7 @@ export default function LessonsView() {
             )
           )}
         </div>
+        )}
       </div>
     );
   }

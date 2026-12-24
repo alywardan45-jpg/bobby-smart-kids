@@ -6,6 +6,7 @@
 
 import { fetchSpeechAudio, prefetchSpeech, voiceErrorMessage } from '../integrations/elevenlabs/client';
 import type { Lang } from '../types/models';
+import { detectTextLang } from './langDetect';
 
 export type NarratorState = 'idle' | 'loading' | 'playing' | 'paused' | 'error' | 'unsupported';
 
@@ -189,14 +190,14 @@ export class Narrator {
   private prefetchNext(): void {
     const nextSentence = this.sentences[this.sentenceIdx + 1];
     if (nextSentence) {
-      prefetchSpeech(nextSentence.text, this.lang, this.speed());
+      prefetchSpeech(nextSentence.text, detectTextLang(nextSentence.text, this.lang), this.speed());
       return;
     }
     if (this.mode === 'all') {
       const nextPage = this.pages[this.pageIdx + 1];
       if (nextPage) {
         const first = splitSentences(nextPage.text)[0];
-        if (first) prefetchSpeech(first.text, this.lang, this.speed());
+        if (first) prefetchSpeech(first.text, detectTextLang(first.text, this.lang), this.speed());
       }
     }
   }
@@ -220,7 +221,7 @@ export class Narrator {
     this.setState('loading');
     let blob: Blob;
     try {
-      blob = await fetchSpeechAudio(sentence.text, this.lang, this.speed());
+      blob = await fetchSpeechAudio(sentence.text, detectTextLang(sentence.text, this.lang), this.speed());
     } catch (err) {
       if (gen !== this.generation) return;
       this.teardownAudio();

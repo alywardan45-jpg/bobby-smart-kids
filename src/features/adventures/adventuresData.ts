@@ -4,6 +4,7 @@
 import type { AgeBand } from '../bobby-character/bobbyLines';
 import { ALL_LESSONS } from '../lessons/lessonsData';
 import type { LessonQuestion } from '../lessons/types';
+import { ALPHABET_GROUPS, ARABIC_ALPHABET, letterSayAr, letterSayEn, type AlphabetLetter } from './arabicAlphabet';
 
 export interface TapCard {
   emoji: string;
@@ -34,8 +35,10 @@ export interface AdventureStage {
   lessonId?: string;
   /** Own questions when not reusing a lesson. */
   questions?: LessonQuestion[];
-  /** Pronunciation activity: say the target word into the mic. */
-  pronounce?: { word: string; emoji: string; hintAr: string }[];
+  /** Pronunciation activity: say the target word into the mic.
+   *  `lang` defaults to 'en'; Arabic items are spoken/transcribed in Arabic
+   *  and matched after Arabic normalisation (harakat-insensitive). */
+  pronounce?: { word: string; emoji: string; hintAr: string; lang?: 'ar' | 'en'; say?: string }[];
   rewardPoints: number;
 }
 
@@ -64,6 +67,74 @@ const q = (
   explanationEn: string,
 ): LessonQuestion => ({ id, promptAr, promptEn, optionsAr, optionsEn, correctIndex, explanationAr, explanationEn });
 
+
+// --- Arabic alphabet helpers (all 28 letters, 4 groups of 7) ---
+const letterCard = (l: AlphabetLetter): TapCard => ({
+  emoji: l.emoji,
+  labelAr: `${l.letter} — ${l.wordPlainAr}`,
+  labelEn: `${l.nameEn} — ${l.wordPlainAr} (${l.meaningEn})`,
+  sayAr: letterSayAr(l),
+  sayEn: letterSayEn(l),
+  factAr: `حرف ${l.nameAr} · ${l.soundAr}`,
+  factEn: l.soundAr,
+});
+
+const letterPronounce = (l: AlphabetLetter) => ({
+  word: l.wordPlainAr,
+  emoji: l.emoji,
+  hintAr: `اسمع بوبي يقول «حرف ${l.nameAr}… ${l.wordAr}» ثم كرّر الكلمة بنفسك`,
+  lang: 'ar' as const,
+  say: letterSayAr(l),
+});
+
+/** «بأي حرف تبدأ كلمة…؟» question for one letter, distractors from its group. */
+const letterQuestion = (stageId: string, n: number, target: AlphabetLetter, group: AlphabetLetter[]) => {
+  const others = group.filter((l) => l.letter !== target.letter);
+  const picks = [others[(n * 2) % others.length], others[(n * 2 + 3) % others.length]];
+  const options = [target, ...picks];
+  // Rotate so the correct answer is not always first.
+  const rot = n % 3;
+  const rotated = [...options.slice(rot), ...options.slice(0, rot)];
+  return q(
+    `${stageId}-q${n + 1}`,
+    `بأي حرف تبدأ كلمة «${target.wordPlainAr}» ${target.emoji}؟`,
+    `Which letter starts the word "${target.wordPlainAr}" (${target.meaningEn})?`,
+    rotated.map((l) => l.letter),
+    rotated.map((l) => l.nameEn),
+    rotated.indexOf(target),
+    `«${target.wordPlainAr}» تبدأ بحرف ${target.nameAr} «${target.letter}».`,
+    `"${target.wordPlainAr}" starts with ${target.nameEn}.`,
+  );
+};
+
+const letterGroupStage = (
+  id: string,
+  groupIndex: number,
+  titleAr: string,
+  titleEn: string,
+  emoji: string,
+  introAr: string,
+  introEn: string,
+  pronounceIdx: number[],
+  questionIdx: number[],
+  rewardPoints: number,
+): AdventureStage => {
+  const group = ALPHABET_GROUPS[groupIndex];
+  return {
+    id, titleAr, titleEn, emoji, introAr, introEn,
+    bodyAr: [
+      `هيا نتعلم سبعة حروف جديدة: ${group.map((l) => l.letter).join('، ')}. اضغط على كل حرف لتسمع اسمه وصوته وكلمة تبدأ به، ثم كرّر النطق مع بوبي بالميكروفون!`,
+    ],
+    bodyEn: [
+      `Let us learn seven new letters: ${group.map((l) => l.nameEn).join(', ')}. Tap each letter to hear its name, sound and a word, then repeat it with Bobby!`,
+    ],
+    cards: group.map(letterCard),
+    pronounce: pronounceIdx.map((i) => letterPronounce(group[i])),
+    questions: questionIdx.map((qi, n) => letterQuestion(id, n, group[qi], group)),
+    rewardPoints,
+  };
+};
+
 const IMG = './assets/illustrations/adventures';
 
 export const ADVENTURES: Adventure[] = [
@@ -73,28 +144,18 @@ export const ADVENTURES: Adventure[] = [
     titleEn: "Bobby's Adventure in the Land of Letters",
     emoji: '🔤',
     cover: `${IMG}/letters.jpg`,
-    descriptionAr: 'تعرّف على الحروف العربية وأصواتها مع بوبي، حرفاً بعد حرف!',
-    descriptionEn: 'Meet the Arabic letters and their sounds with Bobby, one by one!',
+    descriptionAr: 'تعرّف على الحروف الأبجدية العربية الثمانية والعشرين كلها وانطقها مع بوبي، حرفاً بعد حرف!',
+    descriptionEn: 'Learn and pronounce all 28 Arabic alphabet letters with Bobby, one by one!',
     ageBands: ['4-5', '5-6', '6-8'],
     medalAr: 'ميدالية بطل الحروف',
     medalEn: 'Letter Hero Medal',
     stages: [
-      {
-        id: 'letters-1', titleAr: 'حروف البداية', titleEn: 'First Letters', emoji: '🌱',
-        introAr: 'أهلاً بك في عالم الحروف! اضغط على كل حرف لتسمع صوته معي.',
-        introEn: 'Welcome to the Land of Letters! Tap each letter to hear its sound with me.',
-        cards: [
-          { emoji: '🍎', labelAr: 'أ — أسد', labelEn: 'A — Asad (lion)', sayAr: 'حرف الألف. أسد', sayEn: 'Alif. Asad, lion' },
-          { emoji: '🦆', labelAr: 'ب — بطة', labelEn: 'B — Batta (duck)', sayAr: 'حرف الباء. بطة', sayEn: 'Baa. Batta, duck' },
-          { emoji: '🍏', labelAr: 'ت — تفاح', labelEn: 'T — Tuffah (apple)', sayAr: 'حرف التاء. تفاح', sayEn: 'Taa. Tuffah, apple' },
-          { emoji: '🦊', labelAr: 'ث — ثعلب', labelEn: 'Th — Thalab (fox)', sayAr: 'حرف الثاء. ثعلب', sayEn: 'Thaa. Thalab, fox' },
-        ],
-        questions: [
-          q('letters-1-q1', 'بأي حرف تبدأ كلمة «بطة»؟', 'Which letter starts the word "batta" (duck)?', ['أ', 'ب', 'ت'], ['Alif', 'Baa', 'Taa'], 1, 'بطة تبدأ بحرف الباء.', 'Batta starts with Baa.'),
-          q('letters-1-q2', 'بأي حرف تبدأ كلمة «تفاح»؟', 'Which letter starts "tuffah" (apple)?', ['ت', 'ث', 'أ'], ['Taa', 'Thaa', 'Alif'], 0, 'تفاح تبدأ بحرف التاء.', 'Tuffah starts with Taa.'),
-        ],
-        rewardPoints: 20,
-      },
+      letterGroupStage(
+        'letters-1', 0, 'الحروف من أ إلى خ', 'Letters Alif to Khaa', '🌱',
+        'أهلاً بك في عالم الحروف! سنتعلم الحروف الأبجدية كلها، سبعة حروف في كل مرحلة. اضغط على كل حرف لتسمع صوته معي، ثم انطقه بنفسك!',
+        'Welcome to the Land of Letters! We will learn the whole Arabic alphabet, seven letters per stage. Tap each letter to hear it, then say it yourself!',
+        [0, 1, 4], [1, 2, 5], 20,
+      ),
       {
         id: 'letters-2', titleAr: 'الحروف والأصوات', titleEn: 'Letters & Sounds', emoji: '🎵',
         introAr: 'الآن درس كامل عن الحروف والأصوات من دروسنا التعليمية!',
@@ -107,6 +168,40 @@ export const ADVENTURES: Adventure[] = [
         introEn: 'Well done! Let us read our first words together.',
         lessonId: 'ar-pre-2', rewardPoints: 25,
       },
+      letterGroupStage(
+        'letters-5', 1, 'الحروف من د إلى ص', 'Letters Dal to Saad', '🐔',
+        'سبعة حروف جديدة تنتظرك: من الدال إلى الصاد. اسمع كل حرف وانطقه معي!',
+        'Seven new letters await you: Dal to Saad. Hear each letter and say it with me!',
+        [0, 4, 5], [0, 3, 6], 25,
+      ),
+      letterGroupStage(
+        'letters-6', 2, 'الحروف من ض إلى ق', 'Letters Daad to Qaf', '🐸',
+        'واصل يا بطل! حروفنا الآن من الضاد إلى القاف، فيها الضفدع والفراشة والقمر.',
+        'Keep going, hero! Now Daad to Qaf, with the frog, butterfly and moon.',
+        [0, 5, 6], [1, 3, 5], 25,
+      ),
+      letterGroupStage(
+        'letters-7', 3, 'الحروف من ك إلى ي', 'Letters Kaf to Yaa', '📖',
+        'المجموعة الأخيرة من الحروف: من الكاف إلى الياء. بعدها تكون عرفت الحروف الأبجدية كلها!',
+        'The last group of letters: Kaf to Yaa. After this you will know the whole alphabet!',
+        [0, 4, 6], [2, 4, 6], 25,
+      ),
+      {
+        id: 'letters-8', titleAr: 'لوحة الحروف كلها', titleEn: 'The Whole Alphabet Board', emoji: '🗂️',
+        introAr: 'هذه لوحة الحروف الأبجدية الثمانية والعشرين كلها! اضغط على أي حرف لتسمعه، وكرّر النطق مع بوبي.',
+        introEn: 'This is the board of all 28 Arabic letters! Tap any letter to hear it, and repeat with Bobby.',
+        bodyAr: ['راجع الحروف كلها من الألف إلى الياء، واضغط على الحروف التي تريد سماعها مرة أخرى قبل تحدي الحروف الأخير.'],
+        bodyEn: ['Review all the letters from Alif to Yaa, and tap the ones you want to hear again before the final challenge.'],
+        cards: ARABIC_ALPHABET.map(letterCard),
+        pronounce: [ARABIC_ALPHABET[0], ARABIC_ALPHABET[12], ARABIC_ALPHABET[19], ARABIC_ALPHABET[27]].map(letterPronounce),
+        questions: [
+          letterQuestion('letters-8', 0, ARABIC_ALPHABET[4], ALPHABET_GROUPS[0]),
+          letterQuestion('letters-8', 1, ARABIC_ALPHABET[10], ALPHABET_GROUPS[1]),
+          letterQuestion('letters-8', 2, ARABIC_ALPHABET[17], ALPHABET_GROUPS[2]),
+          letterQuestion('letters-8', 3, ARABIC_ALPHABET[25], ALPHABET_GROUPS[3]),
+        ],
+        rewardPoints: 30,
+      },
       {
         id: 'letters-4', titleAr: 'تحدي الحروف', titleEn: 'Letter Challenge', emoji: '🏆',
         introAr: 'المرحلة الأخيرة! أجب عن الأسئلة لتنال ميدالية بطل الحروف.',
@@ -114,9 +209,12 @@ export const ADVENTURES: Adventure[] = [
         questions: [
           q('letters-4-q1', 'أي كلمة تبدأ بحرف الثاء؟', 'Which word starts with Thaa?', ['ثعلب', 'أسد', 'بطة'], ['Fox (thalab)', 'Lion (asad)', 'Duck (batta)'], 0, 'ثعلب تبدأ بالثاء.', 'Thalab starts with Thaa.'),
           q('letters-4-q2', 'ما الحرف الذي يأتي بعد الباء؟', 'Which letter comes after Baa?', ['أ', 'ت', 'ث'], ['Alif', 'Taa', 'Thaa'], 1, 'بعد الباء تأتي التاء.', 'Taa comes after Baa.'),
-          q('letters-4-q3', 'بأي حرف تبدأ كلمة «أسد»؟', 'Which letter starts "asad" (lion)?', ['ب', 'أ', 'ت'], ['Baa', 'Alif', 'Taa'], 1, 'أسد يبدأ بالألف.', 'Asad starts with Alif.'),
+          letterQuestion('letters-4', 2, ARABIC_ALPHABET[12], ALPHABET_GROUPS[1]),
+          letterQuestion('letters-4', 3, ARABIC_ALPHABET[19], ALPHABET_GROUPS[2]),
+          letterQuestion('letters-4', 4, ARABIC_ALPHABET[24], ALPHABET_GROUPS[3]),
+          q('letters-4-q6', 'كم عدد حروف الأبجدية العربية؟', 'How many letters are in the Arabic alphabet?', ['26', '28', '30'], ['26', '28', '30'], 1, 'الحروف الأبجدية العربية 28 حرفاً، من الألف إلى الياء.', 'The Arabic alphabet has 28 letters, from Alif to Yaa.'),
         ],
-        rewardPoints: 30,
+        rewardPoints: 40,
       },
     ],
   },

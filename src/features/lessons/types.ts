@@ -41,6 +41,9 @@ export interface Lesson {
   objectiveAr: string;
   objectiveEn: string;
   sections: LessonSection[];
+  /** Show the full 28-letter Arabic alphabet tap-to-hear chart in the
+   *  explanation step (preparatory letters lesson). */
+  alphabetChart?: boolean;
   questions: LessonQuestion[];
   rewardPoints: number;
 }

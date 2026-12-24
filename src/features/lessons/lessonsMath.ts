@@ -113,6 +113,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: 'رسمت نور شمسا صفراء دائرية فوق بيت له سقف مثلّث أحمر.',
         exampleEn: 'Nour drew a round yellow sun above a house with a red triangle roof.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'هيّا نصف بلاطة في أرضية القسم مع بوبي. الخطوة 1: ننظر إلى الشكل ونعدّ أضلاعه: 1، 2، 3، 4، فله 4 أضلاع. الخطوة 2: نتحقّق هل الأضلاع متساوية؟ نعم، كلّها بنفس الطول، وله 4 زوايا، إذن هو مربّع وليس مستطيلا. الخطوة 3: ننظر إلى اللون، فالبلاطة زرقاء مثل السماء. إذن نصفها كاملة: بلاطة مربّعة زرقاء.',
+        bodyEn: 'Let us describe a tile on the classroom floor with Bobby. Step 1: we look at the shape and count its sides: 1, 2, 3, 4, so it has 4 sides. Step 2: we check whether the sides are equal. Yes, they are all the same length, and it has 4 corners, so it is a square, not a rectangle. Step 3: we look at the color, and the tile is blue like the sky. So we describe it fully: a blue square tile.',
+        exampleAr: '4 أضلاع متساوية + 4 زوايا = مربّع، ولونه أزرق، إذن هو مربّع أزرق.',
+        exampleEn: '4 equal sides + 4 corners = a square, and its color is blue, so it is a blue square.',
+      },
     ],
     questions: [
       {
@@ -185,6 +193,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: '9 + 6: نكمل 9 إلى 10 بأخذ 1 من 6، ويبقى 5، إذن 9 + 6 = 10 + 5 = 15.',
         exampleEn: '9 + 6: we complete 9 to 10 by taking 1 from 6, and 5 remains, so 9 + 6 = 10 + 5 = 15.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'هيّا نحسب 8 + 7 مع بوبي بطريقة إكمال العشرة. الخطوة 1: نسأل: كم ينقص 8 لتصبح 10؟ ينقصها 2. الخطوة 2: نأخذ 2 من العدد 7، فيبقى من 7 مقدار 5. الخطوة 3: نكمل 8 إلى 10، فيصبح عندنا 10 + 5. الخطوة 4: نجمع: 10 + 5 = 15. إذن 8 + 7 = 15.',
+        bodyEn: 'Let us calculate 8 + 7 with Bobby using the make-ten method. Step 1: we ask: how much does 8 need to become 10? It needs 2. Step 2: we take 2 from the number 7, and 5 remains from 7. Step 3: we complete 8 to 10, so we now have 10 + 5. Step 4: we add: 10 + 5 = 15. So 8 + 7 = 15.',
+        exampleAr: '8 + 7: نأخذ 2 من 7 لنكمل 8 إلى 10، ويبقى 5، إذن 8 + 7 = 10 + 5 = 15.',
+        exampleEn: '8 + 7: we take 2 from 7 to complete 8 to 10, and 5 remains, so 8 + 7 = 10 + 5 = 15.',
+      },
     ],
     questions: [
       {
@@ -255,6 +271,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'If we know that 7 + 5 = 12, we also know that 12 − 5 = 7 and 12 − 7 = 5. We can always check subtraction with addition.',
         exampleAr: '13 − 6 = 7 لأنّ 7 + 6 = 13.',
         exampleEn: '13 − 6 = 7 because 7 + 6 = 13.',
+      },
+      {
+        headingAr: 'مع بوبي خطوة بخطوة 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'عند ياسين 16 حبة عنب، أكل منها 7 حبات. كم بقي؟ نحسب 16 − 7 مع بوبي. الخطوة 1: ننقص أوّلا حتى نصل إلى 10: 16 − 6 = 10. الخطوة 2: ما زال علينا أن ننقص 1 لأنّ 7 = 6 + 1، فنحسب 10 − 1 = 9. الخطوة 3: نتحقّق بالجمع، صديق الطرح: 9 + 7 = 16، إذن الجواب صحيح وبقيت 9 حبات.',
+        bodyEn: 'Yassine has 16 grapes and eats 7 of them. How many remain? We calculate 16 − 7 with Bobby. Step 1: first we subtract down to 10: 16 − 6 = 10. Step 2: we still need to subtract 1 more because 7 = 6 + 1, so we calculate 10 − 1 = 9. Step 3: we check with addition, the friend of subtraction: 9 + 7 = 16, so the answer is correct and 9 grapes remain.',
+        exampleAr: '16 − 7: أوّلا 16 − 6 = 10، ثم 10 − 1 = 9. إذن 16 − 7 = 9، ونتحقّق: 9 + 7 = 16.',
+        exampleEn: '16 − 7: first 16 − 6 = 10, then 10 − 1 = 9. So 16 − 7 = 9, and we check: 9 + 7 = 16.',
       },
     ],
     questions: [
@@ -328,6 +352,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: '27 + 15: الآحاد 7 + 5 = 12، نكتب 2 ونحتفظ بـ1. العشرات 2 + 1 + 1 المحتفظ به = 4. إذن 27 + 15 = 42.',
         exampleEn: '27 + 15: ones 7 + 5 = 12, we write 2 and carry 1. Tens 2 + 1 + 1 carried = 4. So 27 + 15 = 42.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'هيّا نحسب 38 + 26 مع بوبي. الخطوة 1: نضع الآحاد تحت الآحاد والعشرات تحت العشرات. الخطوة 2: نجمع الآحاد: 8 + 6 = 14، وهو أكبر من 9، فنكتب 4 في الآحاد ونحتفظ بـ1 فوق العشرات. الخطوة 3: نجمع العشرات مع المحتفظ به: 3 + 2 + 1 = 6. الخطوة 4: نقرأ النتيجة: 6 عشرات و4 آحاد، إذن 38 + 26 = 64.',
+        bodyEn: 'Let us calculate 38 + 26 with Bobby. Step 1: we put the ones under the ones and the tens under the tens. Step 2: we add the ones: 8 + 6 = 14, which is more than 9, so we write 4 in the ones place and carry 1 above the tens. Step 3: we add the tens together with the carried 1: 3 + 2 + 1 = 6. Step 4: we read the result: 6 tens and 4 ones, so 38 + 26 = 64.',
+        exampleAr: '38 + 26: الآحاد 8 + 6 = 14، نكتب 4 ونحتفظ بـ1. العشرات 3 + 2 + 1 = 6. إذن 38 + 26 = 64.',
+        exampleEn: '38 + 26: ones 8 + 6 = 14, we write 4 and carry 1. Tens 3 + 2 + 1 = 6. So 38 + 26 = 64.',
+      },
     ],
     questions: [
       {
@@ -398,6 +430,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'To compare two-digit numbers, we look at the tens first: the one with more tens is bigger. If the tens are equal, we look at the ones. We use the signs: greater than (>), less than (<) and equal to (=).',
         exampleAr: '54 أكبر من 45 لأنّ 5 عشرات أكبر من 4 عشرات، فنكتب 54 > 45. وعدد مكوّن من 7 عشرات و2 آحاد هو 72.',
         exampleEn: '54 is greater than 45 because 5 tens is more than 4 tens, so we write 54 > 45. A number made of 7 tens and 2 ones is 72.',
+      },
+      {
+        headingAr: 'هيّا نحلّ مع بوبي خطوة بخطوة 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'عند ليلى 61 ملصقا، أعطت أخاها 28 ملصقا. كم بقي عندها؟ وهل الباقي أكبر من 35؟ الخطوة 1: نحسب 61 − 28، والآحاد 1 أصغر من 8، فنستلف عشرة واحدة من العشرات فيصبح عندنا 11 آحادا. الخطوة 2: نطرح الآحاد: 11 − 8 = 3. الخطوة 3: العشرات بقيت 5 بعد الاستلاف، فنطرح: 5 − 2 = 3، إذن بقي 33 ملصقا. الخطوة 4: نقارن 33 و35: العشرات متساوية (3 و3)، فننظر إلى الآحاد: 3 أصغر من 5، إذن 33 < 35، فالباقي أصغر من 35.',
+        bodyEn: 'Leila has 61 stickers and gives her brother 28 stickers. How many does she have left? And is what remains greater than 35? Step 1: we calculate 61 − 28, and the ones 1 is smaller than 8, so we borrow one ten from the tens and get 11 ones. Step 2: we subtract the ones: 11 − 8 = 3. Step 3: the tens became 5 after borrowing, so we subtract: 5 − 2 = 3, so 33 stickers remain. Step 4: we compare 33 and 35: the tens are equal (3 and 3), so we look at the ones: 3 is smaller than 5, so 33 < 35, and what remains is smaller than 35.',
+        exampleAr: '61 − 28: نستلف عشرة، الآحاد 11 − 8 = 3، والعشرات 5 − 2 = 3، إذن الباقي 33، و33 < 35.',
+        exampleEn: '61 − 28: we borrow a ten, ones 11 − 8 = 3, tens 5 − 2 = 3, so 33 remain, and 33 < 35.',
       },
     ],
     questions: [
@@ -471,6 +511,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: '3 × 6 = 6 + 6 + 6 = 18، وأيضا 6 × 3 = 18.',
         exampleEn: '3 × 6 = 6 + 6 + 6 = 18, and also 6 × 3 = 18.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'في 4 سلال، في كلّ سلّة 8 تفاحات. كم تفاحة في المجموع؟ نحسب 4 × 8 مع بوبي بحيلة مضاعفة المضاعفة. الخطوة 1: نتذكّر أنّ جدول 4 هو مضاعفة المضاعفة، فنحسب أوّلا 2 × 8، وهو ضعف 8: 8 + 8 = 16. الخطوة 2: نضاعف النتيجة مرّة أخرى: ضعف 16 هو 16 + 16 = 32. الخطوة 3: نتحقّق بالجمع المتكرّر: 8 + 8 + 8 + 8 = 32. إذن في السلال 32 تفاحة.',
+        bodyEn: 'There are 4 baskets with 8 apples in each basket. How many apples are there in total? We calculate 4 × 8 with Bobby using the double-the-double trick. Step 1: we remember that the 4 table is double the double, so first we calculate 2 × 8, which is double 8: 8 + 8 = 16. Step 2: we double the result again: double 16 is 16 + 16 = 32. Step 3: we check with repeated addition: 8 + 8 + 8 + 8 = 32. So there are 32 apples in the baskets.',
+        exampleAr: '4 × 8: أوّلا 2 × 8 = 16، ثم نضاعف 16 فنحصل على 32. إذن 4 × 8 = 32.',
+        exampleEn: '4 × 8: first 2 × 8 = 16, then we double 16 to get 32. So 4 × 8 = 32.',
+      },
     ],
     questions: [
       {
@@ -541,6 +589,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'To find a division result, we ask: which number, multiplied by the divisor, gives the first number? For example, 20 ÷ 5: we look in the 5 table for 20, and it is 4 because 5 × 4 = 20.',
         exampleAr: '16 ÷ 2 = 8 لأنّ 2 × 8 = 16. و25 ÷ 5 = 5 لأنّ 5 × 5 = 25.',
         exampleEn: '16 ÷ 2 = 8 because 2 × 8 = 16. And 25 ÷ 5 = 5 because 5 × 5 = 25.',
+      },
+      {
+        headingAr: 'مع بوبي خطوة بخطوة 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'نوزّع 30 برتقالة بالتساوي على 5 أطفال. كم يأخذ كلّ طفل؟ نحسب 30 ÷ 5 مع بوبي. الخطوة 1: القسمة عكس الضرب، فنسأل: ما العدد الذي إذا ضربناه في 5 أعطانا 30؟ الخطوة 2: نتذكّر جدول 5: 5 × 4 = 20، و5 × 5 = 25، و5 × 6 = 30. وجدنا العدد، وهو 6. الخطوة 3: نتحقّق: 5 أطفال × 6 برتقالات = 30 برتقالة. إذن يأخذ كلّ طفل 6 برتقالات.',
+        bodyEn: 'We share 30 oranges equally among 5 children. How many does each child get? We calculate 30 ÷ 5 with Bobby. Step 1: division is the opposite of multiplication, so we ask: which number, multiplied by 5, gives 30? Step 2: we remember the 5 table: 5 × 4 = 20, 5 × 5 = 25, and 5 × 6 = 30. We found the number, and it is 6. Step 3: we check: 5 children × 6 oranges = 30 oranges. So each child gets 6 oranges.',
+        exampleAr: '30 ÷ 5 = 6 لأنّ 5 × 6 = 30، فيأخذ كلّ طفل 6 برتقالات.',
+        exampleEn: '30 ÷ 5 = 6 because 5 × 6 = 30, so each child gets 6 oranges.',
       },
     ],
     questions: [
@@ -614,6 +670,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: 'نصف 16 هو 16 ÷ 2 = 8. ثلث 15 هو 15 ÷ 3 = 5. ربع 24 هو 24 ÷ 4 = 6.',
         exampleEn: 'Half of 16 is 16 ÷ 2 = 8. A third of 15 is 15 ÷ 3 = 5. A quarter of 24 is 24 ÷ 4 = 6.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'في علبة 18 قلم تلوين، أعطى عمر صديقه ثلثها. كم قلما أعطاه؟ وكم بقي عنده؟ الخطوة 1: الثلث يعني تقسيم الكلّ إلى 3 أجزاء متساوية وأخذ جزء واحد، فنحسب ثلث 18 بالقسمة على 3. الخطوة 2: 18 ÷ 3 = 6 لأنّ 3 × 6 = 18، إذن أعطى صديقه 6 أقلام. الخطوة 3: نحسب ما بقي: 18 − 6 = 12 قلما. الخطوة 4: نتحقّق: الجزء الذي أخذه الصديق 6، وبقي جزآن متساويان: 6 + 6 = 12، والمجموع 6 + 12 = 18.',
+        bodyEn: 'A box has 18 colouring pencils, and Omar gives his friend a third of them. How many pencils did he give? And how many does he have left? Step 1: a third means splitting the whole into 3 equal parts and taking one part, so we find a third of 18 by dividing by 3. Step 2: 18 ÷ 3 = 6 because 3 × 6 = 18, so he gave his friend 6 pencils. Step 3: we calculate what remains: 18 − 6 = 12 pencils. Step 4: we check: the friend took one part of 6, and two equal parts remain: 6 + 6 = 12, and the total is 6 + 12 = 18.',
+        exampleAr: 'ثلث 18 هو 18 ÷ 3 = 6 أقلام، ويبقى 18 − 6 = 12 قلما.',
+        exampleEn: 'A third of 18 is 18 ÷ 3 = 6 pencils, and 18 − 6 = 12 pencils remain.',
+      },
     ],
     questions: [
       {
@@ -684,6 +748,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'We measure lengths in metres (m) and centimetres (cm). One metre equals 100 centimetres. To convert metres to centimetres we multiply by 100, and to convert centimetres to metres we divide by 100.',
         exampleAr: '2 م = 2 × 100 = 200 صم. و150 صم = 1 م و50 صم، لأنّ 150 = 100 + 50.',
         exampleEn: '2 m = 2 × 100 = 200 cm. And 150 cm = 1 m and 50 cm, because 150 = 100 + 50.',
+      },
+      {
+        headingAr: 'هيّا نحلّ مع بوبي خطوة بخطوة 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'شريط طوله 38 صم، نقصّ منه قطعا طول كلّ واحدة 5 صم. كم قطعة كاملة نحصل عليها؟ وكم يبقى من الشريط؟ الخطوة 1: نبحث في جدول 5 عن أكبر عدد لا يتجاوز 38: 5 × 7 = 35، أمّا 5 × 8 = 40 وهو أكبر من 38. الخطوة 2: إذن الخارج 7، أي نحصل على 7 قطع كاملة. الخطوة 3: نحسب الباقي: 38 − 35 = 3 صم، وهو أصغر من 5 كما يجب أن يكون الباقي دائما. الخطوة 4: نتحقّق: المقسوم عليه × الخارج + الباقي = 5 × 7 + 3 = 35 + 3 = 38، وهو طول الشريط الأصليّ.',
+        bodyEn: 'A ribbon is 38 cm long, and we cut it into pieces that are each 5 cm long. How many complete pieces do we get? And how much of the ribbon remains? Step 1: we look in the 5 table for the largest number that does not pass 38: 5 × 7 = 35, while 5 × 8 = 40, which is more than 38. Step 2: so the quotient is 7, meaning we get 7 complete pieces. Step 3: we calculate the remainder: 38 − 35 = 3 cm, which is smaller than 5, as the remainder must always be. Step 4: we check: divisor × quotient + remainder = 5 × 7 + 3 = 35 + 3 = 38, which is the original length of the ribbon.',
+        exampleAr: '38 ÷ 5: الخارج 7 والباقي 3، لأنّ 5 × 7 + 3 = 38. إذن 7 قطع كاملة ويبقى 3 صم.',
+        exampleEn: '38 ÷ 5: the quotient is 7 and the remainder is 3, because 5 × 7 + 3 = 38. So 7 complete pieces and 3 cm remain.',
       },
     ],
     questions: [
@@ -757,6 +829,14 @@ export const mathLessons: Lesson[] = [
         exampleAr: '4.6 + 2.8: الأعشار 6 + 8 = 14، نكتب 4 ونحتفظ بـ1. الوحدات 4 + 2 + 1 = 7. إذن 4.6 + 2.8 = 7.4. وأيضا 5.3 − 1.7 = 3.6.',
         exampleEn: '4.6 + 2.8: tenths 6 + 8 = 14, we write 4 and carry 1. Units 4 + 2 + 1 = 7. So 4.6 + 2.8 = 7.4. Also 5.3 − 1.7 = 3.6.',
       },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'مع هالة 10 دنانير، اشترت لعبة بـ6.35 دنانير. كم بقي معها؟ نحسب 10 − 6.35 مع بوبي. الخطوة 1: نكتب 10 على صورة 10.00 بإضافة صفرين بعد الفاصلة، فقيمتها لا تتغيّر، ونضع الفاصلة تحت الفاصلة. الخطوة 2: نطرح الأجزاء من المائة: 0 أصغر من 5، فنستلف من الأعشار، والأعشار صفر، فنستلف وحدة كاملة من الوحدات ونفكّكها: يصبح عندنا 9 وحدات و9 أعشار و10 أجزاء من المائة. الخطوة 3: نطرح: الأجزاء من المائة 10 − 5 = 5، والأعشار 9 − 3 = 6، والوحدات 9 − 6 = 3. الخطوة 4: نضع الفاصلة في مكانها، فالنتيجة 3.65. إذن بقي مع هالة 3.65 دنانير، ونتحقّق بالجمع: 3.65 + 6.35 = 10.00.',
+        bodyEn: 'Hala has 10 dinars and buys a toy for 6.35 dinars. How much does she have left? We calculate 10 − 6.35 with Bobby. Step 1: we write 10 as 10.00 by adding two zeros after the decimal point, which does not change its value, and we line up the decimal points. Step 2: we subtract the hundredths: 0 is smaller than 5, so we borrow from the tenths, and the tenths are zero, so we borrow a whole unit from the units and break it up: we now have 9 units, 9 tenths and 10 hundredths. Step 3: we subtract: hundredths 10 − 5 = 5, tenths 9 − 3 = 6, and units 9 − 6 = 3. Step 4: we put the decimal point in its place, so the result is 3.65. So Hala has 3.65 dinars left, and we check with addition: 3.65 + 6.35 = 10.00.',
+        exampleAr: '10.00 − 6.35 = 3.65 دينارا، ونتحقّق: 3.65 + 6.35 = 10.00.',
+        exampleEn: '10.00 − 6.35 = 3.65 dinars, and we check: 3.65 + 6.35 = 10.00.',
+      },
     ],
     questions: [
       {
@@ -827,6 +907,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'The area measures the surface inside a shape, in square centimetres (cm²) or square metres (m²). Area of a square = side × side. Area of a rectangle = length × width.',
         exampleAr: 'مربّع ضلعه 6 صم: مساحته = 6 × 6 = 36 صم²، ومحيطه = 6 × 4 = 24 صم.',
         exampleEn: 'A square with side 6 cm: its area = 6 × 6 = 36 cm², and its perimeter = 6 × 4 = 24 cm.',
+      },
+      {
+        headingAr: 'مع بوبي خطوة بخطوة 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'سجّادة مستطيلة طولها 10 م وعرضها 6 م. ما محيطها؟ وما مساحتها؟ نحسب مع بوبي. الخطوة 1: المحيط هو طول الحدود حول السجّادة، فنستعمل القاعدة: محيط المستطيل = (الطول + العرض) × 2. الخطوة 2: نجمع أوّلا داخل القوسين: 10 + 6 = 16، ثم نضرب في 2: 16 × 2 = 32، إذن المحيط 32 م. الخطوة 3: المساحة هي السطح داخل السجّادة، فنستعمل القاعدة: مساحة المستطيل = الطول × العرض = 10 × 6 = 60، إذن المساحة 60 م². الخطوة 4: ننتبه إلى الوحدات: المحيط بالمتر (م) لأنّه طول، والمساحة بالمتر المربّع (م²) لأنّها سطح.',
+        bodyEn: 'A rectangular carpet is 10 m long and 6 m wide. What is its perimeter? And what is its area? We calculate with Bobby. Step 1: the perimeter is the length of the border around the carpet, so we use the rule: perimeter of a rectangle = (length + width) × 2. Step 2: first we add inside the brackets: 10 + 6 = 16, then we multiply by 2: 16 × 2 = 32, so the perimeter is 32 m. Step 3: the area is the surface inside the carpet, so we use the rule: area of a rectangle = length × width = 10 × 6 = 60, so the area is 60 m². Step 4: we pay attention to the units: the perimeter is in metres (m) because it is a length, and the area is in square metres (m²) because it is a surface.',
+        exampleAr: 'المحيط = (10 + 6) × 2 = 16 × 2 = 32 م. المساحة = 10 × 6 = 60 م².',
+        exampleEn: 'Perimeter = (10 + 6) × 2 = 16 × 2 = 32 m. Area = 10 × 6 = 60 m².',
       },
     ],
     questions: [
@@ -899,6 +987,14 @@ export const mathLessons: Lesson[] = [
         bodyEn: 'To calculate a percentage of a number, we multiply the number by the percentage and then divide by 100. For example, 30% of 200: we calculate 200 × 30 ÷ 100 = 6000 ÷ 100 = 60.',
         exampleAr: 'حقيبة ثمنها 50 دينارا عليها تخفيض 10%. قيمة التخفيض 50 × 10 ÷ 100 = 5 دنانير، فيصبح الثمن الجديد 50 − 5 = 45 دينارا.',
         exampleEn: 'A bag costs 50 dinars with a 10% discount. The discount is 50 × 10 ÷ 100 = 5 dinars, so the new price is 50 − 5 = 45 dinars.',
+      },
+      {
+        headingAr: 'خطوة بخطوة مع بوبي 🦉',
+        headingEn: 'Step by step with Bobby',
+        bodyAr: 'معطف ثمنه 80 دينارا، عليه تخفيض 30%. ما ثمنه بعد التخفيض؟ نحسب مع بوبي. الخطوة 1: نحسب قيمة التخفيض أوّلا، أي 30% من 80، فنضرب العدد في النسبة: 80 × 30 = 2400. الخطوة 2: نقسم على 100: 2400 ÷ 100 = 24، إذن قيمة التخفيض 24 دينارا. الخطوة 3: نطرح التخفيض من الثمن الأصليّ: 80 − 24 = 56. إذن ثمن المعطف بعد التخفيض 56 دينارا. الخطوة 4: نتحقّق بطريقة أخرى: 10% من 80 تساوي 8، و30% هي ثلاثة أمثالها: 8 × 3 = 24، وهي نفس قيمة التخفيض.',
+        bodyEn: 'A coat costs 80 dinars with a 30% discount. What is its price after the discount? We calculate with Bobby. Step 1: first we calculate the discount, that is 30% of 80, so we multiply the number by the percentage: 80 × 30 = 2400. Step 2: we divide by 100: 2400 ÷ 100 = 24, so the discount is 24 dinars. Step 3: we subtract the discount from the original price: 80 − 24 = 56. So the price of the coat after the discount is 56 dinars. Step 4: we check another way: 10% of 80 equals 8, and 30% is three times that: 8 × 3 = 24, which is the same discount.',
+        exampleAr: 'قيمة التخفيض 80 × 30 ÷ 100 = 24 دينارا، والثمن الجديد 80 − 24 = 56 دينارا.',
+        exampleEn: 'The discount is 80 × 30 ÷ 100 = 24 dinars, and the new price is 80 − 24 = 56 dinars.',
       },
     ],
     questions: [

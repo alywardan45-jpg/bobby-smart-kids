@@ -302,9 +302,15 @@ function validLang(value) {
 }
 
 function detectLang(text, fallback = 'ar') {
-  if (/[\u0600-\u06FF]/.test(text ?? '')) return 'ar';
-  if (/[A-Za-z]/.test(text ?? '')) return 'en';
-  return fallback;
+  // Mirror of src/utils/langDetect.ts: the text's script decides. Arabic
+  // text must never be synthesized with language_code=en / the English
+  // fallback voice (Aria), which pronounces Arabic as English.
+  const arCount = (text ?? '').match(/[\u0600-\u06FF]/g)?.length ?? 0;
+  const latinCount = (text ?? '').match(/[A-Za-z]/g)?.length ?? 0;
+  if (arCount === 0 && latinCount === 0) return fallback;
+  if (arCount === 0) return 'en';
+  if (latinCount === 0) return 'ar';
+  return arCount / (arCount + latinCount) >= 0.25 ? 'ar' : 'en';
 }
 
 // -------------------------------------------------------------------- TTS ---
@@ -321,9 +327,11 @@ async function handleTts(req, res, cfg, memoryCache) {
   const text = typeof body.text === 'string' ? body.text.trim() : '';
   if (!text || text.length > cfg.maxTtsChars) return sendError(res, 400, 'invalid_text');
 
-  let lang = body.lang;
-  if (lang === undefined || lang === null || lang === '') lang = detectLang(text);
-  if (!validLang(lang)) return sendError(res, 400, 'invalid_lang');
+  if (body.lang !== undefined && body.lang !== null && body.lang !== '' && !validLang(body.lang)) {
+    return sendError(res, 400, 'invalid_lang');
+  }
+  // Script wins over the claimed/UI lang (see detectLang).
+  const lang = detectLang(text, validLang(body.lang) ? body.lang : 'ar');
 
   let speed = 0.95;
   if (body.speed !== undefined && body.speed !== null) {
