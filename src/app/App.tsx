@@ -346,20 +346,22 @@ function AppShell() {
     );
   }
 
+  // Library & stories first; curriculum stays available near the end.
   const desktopNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
-    { id: 'curriculum', icon: '🏫', labelAr: 'المناهج الدراسية', labelEn: 'Curriculum' },
+    { id: 'stories', icon: '📖', labelAr: 'القصص', labelEn: 'Stories' },
     { id: 'adventures', icon: '🗺️', labelAr: 'مغامرات بوبي', labelEn: "Bobby's Adventures" },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
     { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
+    { id: 'curriculum', icon: '🏫', labelAr: 'المناهج الدراسية', labelEn: 'Curriculum' },
     { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'لوحة الأهل', labelEn: 'Parents' },
   ];
 
-  // Max 4 tabs: Library / Favorites / Achievements / Parents
+  // Max 4 tabs: Library / Stories / Favorites / Parents
   const mobileNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
+    { id: 'stories', icon: '📖', labelAr: 'القصص', labelEn: 'Stories' },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
-    { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
     { id: 'parent', icon: '👨‍👩‍👧', labelAr: 'الأهل', labelEn: 'Parents' },
   ];
 

@@ -20,10 +20,21 @@ export default function DashboardView() {
   const [todaySeconds, setTodaySeconds] = useState(0);
   const [streak, setStreak] = useState(0);
   const [goalToast, setGoalToast] = useState(false);
+  const [continueStory, setContinueStory] = useState<{ story: Story; page: number } | null>(null);
   const teaser = useMemo(() => getDailyTeaser(), []);
 
   useEffect(() => {
-    db.stories.toArray().then(setStories);
+    db.stories.toArray().then(async (all) => {
+      setStories(all);
+      if (activeChild) {
+        const progress = await db.readingProgress.where('childId').equals(activeChild.id).toArray();
+        const latest = progress
+          .filter((r) => r.itemType === 'story' && !r.completed)
+          .sort((a, b) => b.lastReadAt - a.lastReadAt)[0];
+        const story = latest ? all.find((st) => st.id === latest.itemId) : undefined;
+        setContinueStory(story && latest ? { story, page: latest.currentPageIndex + 1 } : null);
+      }
+    });
     db.books.toArray().then(setBooks);
     if (activeChild) {
       db.achievements.where('childId').equals(activeChild.id).toArray().then(setAchievements);
@@ -82,7 +93,10 @@ export default function DashboardView() {
     return stories[dayIndex % stories.length];
   }, [stories]);
 
-  const restStories = stories.filter((s) => s.id !== storyOfTheDay?.id).slice(0, 3);
+  const restStories = stories
+    .filter((s) => s.id !== storyOfTheDay?.id)
+    .sort((a, b) => Number(Boolean(b.coverImage)) - Number(Boolean(a.coverImage)))
+    .slice(0, 3);
 
   return (
     <div className="space-y-6">
@@ -96,10 +110,10 @@ export default function DashboardView() {
             <BobbyMascot mood="happy" size={88} className="shrink-0 animate-float" />
             <div>
               <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">
-                {ar ? `هيا نتعلم شيئًا ممتعًا اليوم يا ${activeChild?.name ?? 'بطل'}!` : `Let’s learn something fun today, ${activeChild?.name ?? 'Hero'}!`}
+                {ar ? `أهلًا بيك في مكتبة بوبي يا ${activeChild?.name ?? 'بطل'}! 📚` : `Welcome to Bobby's Library, ${activeChild?.name ?? 'Hero'}! 📚`}
               </h2>
               <p className="mt-1 text-sm font-medium text-slate-700">
-                {ar ? 'أنا بوبي البومة — قصص مصورة، ألعاب ذكية، ومساعد صوتي تفاعلي!' : 'I am Bobby the Owl — illustrated stories, smart games & interactive voice AI!'}
+                {ar ? 'مكتبة الأطفال الذكية — قصص مصورة تُقرأ بصوت بوبي، وكتب لكل عمر، ومغامرات وألعاب!' : "The smart kids' library — illustrated stories read aloud by Bobby, books for every age, adventures & games!"}
               </p>
               <button
                 type="button"
@@ -109,8 +123,18 @@ export default function DashboardView() {
                 }}
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-extrabold text-slate-900 shadow transition hover:scale-105"
               >
-                <span>{ar ? 'ابدأ القراءة الآن' : 'Start Now'}</span>
+                <span>{ar ? 'ابدأ القراءة الآن' : 'Start Reading'}</span>
                 <span>{ar ? '←' : '→'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playClickSound();
+                  setRoute('library');
+                }}
+                className="mt-4 ms-2 inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2 text-sm font-extrabold text-white shadow transition hover:scale-105"
+              >
+                <span>📚 {ar ? 'تصفح المكتبة' : 'Browse the Library'}</span>
               </button>
             </div>
           </div>
@@ -244,6 +268,74 @@ export default function DashboardView() {
         </section>
       )}
 
+      {/* Continue reading */}
+      {continueStory && (
+        <section>
+          <button
+            type="button"
+            onClick={() => {
+              playClickSound();
+              openStory(continueStory.story.id);
+            }}
+            className="group flex w-full items-center gap-4 overflow-hidden rounded-3xl bg-white p-4 text-start shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            {continueStory.story.coverImage ? (
+              <img
+                src={continueStory.story.coverImage}
+                alt={ar ? continueStory.story.titleAr : continueStory.story.titleEn}
+                className="h-20 w-28 shrink-0 rounded-2xl object-cover"
+              />
+            ) : (
+              <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-4xl">
+                {continueStory.story.coverEmoji}
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-extrabold text-orange-600">🔖 {ar ? 'أكمل القراءة من حيث توقفت' : 'Continue where you left off'}</p>
+              <h4 className="truncate text-lg font-black text-slate-900">
+                {ar ? continueStory.story.titleAr : continueStory.story.titleEn}
+              </h4>
+              <p className="text-xs font-bold text-slate-500">
+                {ar ? `وصلت لصفحة ${localizeDigits(continueStory.page, lang)}` : `You reached page ${continueStory.page}`}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-1.5 text-xs font-extrabold text-white shadow">
+              {ar ? 'كمّل ←' : 'Continue →'}
+            </span>
+          </button>
+        </section>
+      )}
+
+      {/* Age sections of the library */}
+      <section>
+        <h3 className="mb-3 text-lg font-extrabold text-slate-800">📚 {ar ? 'مكتبة بوبي حسب العمر' : "Bobby's Library by Age"}</h3>
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          {[
+            { age: '4-6', icon: '🌱', labelAr: 'من 4 إلى 6 سنوات', labelEn: 'Ages 4-6', bg: 'from-emerald-400 to-teal-500' },
+            { age: '7-9', icon: '🚀', labelAr: 'من 7 إلى 9 سنوات', labelEn: 'Ages 7-9', bg: 'from-sky-400 to-blue-500' },
+            { age: '10-12', icon: '🔭', labelAr: 'من 10 إلى 12 سنة', labelEn: 'Ages 10-12', bg: 'from-purple-500 to-indigo-600' },
+          ].map((item) => (
+            <button
+              key={item.age}
+              type="button"
+              onClick={() => {
+                playClickSound();
+                setRoute('library');
+              }}
+              className={`flex flex-col items-center justify-center gap-1 rounded-3xl bg-gradient-to-br ${item.bg} p-4 text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:p-5`}
+            >
+              <span className="text-3xl drop-shadow sm:text-4xl">{item.icon}</span>
+              <span className="text-sm font-extrabold sm:text-base">{ar ? item.labelAr : item.labelEn}</span>
+              <span className="text-[11px] font-bold text-white/85">
+                {ar
+                  ? `${localizeDigits(books.filter((b) => b.ageGroup === item.age).length, lang)} كتابًا`
+                  : `${books.filter((b) => b.ageGroup === item.age).length} books`}
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Story of the Day */}
       {storyOfTheDay && (
         <section>
@@ -294,14 +386,13 @@ export default function DashboardView() {
 
       <BobbyGuide moment="greeting" />
 
-      {/* Quick-Action Cards */}
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+      {/* Quick-Action Cards — library & stories first */}
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {[
           { route: 'stories' as const, icon: '📖', label: ar ? 'القصص' : 'Stories', bg: 'from-orange-500 to-amber-500' },
           { route: 'library' as const, icon: '📚', label: ar ? 'المكتبة' : 'Library', bg: 'from-teal-500 to-emerald-600' },
-          { route: 'games' as const, icon: '🎮', label: ar ? 'الألعاب' : 'Games', bg: 'from-sky-500 to-blue-600' },
           { route: 'adventures' as const, icon: '🗺️', label: ar ? 'مغامرات بوبي' : "Bobby's Adventures", bg: 'from-amber-500 to-rose-500' },
-          { route: 'curriculum' as const, icon: '🏫', label: ar ? 'المناهج الدراسية' : 'Curriculum', bg: 'from-purple-600 to-indigo-600' },
+          { route: 'games' as const, icon: '🎮', label: ar ? 'الألعاب' : 'Games', bg: 'from-sky-500 to-blue-600' },
           { route: 'quizzes' as const, icon: '❓', label: ar ? 'الاختبارات' : 'Quizzes', bg: 'from-emerald-400 to-teal-600' },
           { route: 'voice' as const, icon: '🎙️', label: ar ? 'المساعد الصوتي' : 'Voice AI', bg: 'from-purple-600 to-pink-500' },
         ].map((item) => (
@@ -318,6 +409,29 @@ export default function DashboardView() {
             <span className="text-base font-extrabold">{item.label}</span>
           </button>
         ))}
+      </section>
+
+      {/* Curriculum — secondary entry for teachers & parents */}
+      <section>
+        <button
+          type="button"
+          onClick={() => {
+            playClickSound();
+            setRoute('curriculum');
+          }}
+          className="flex w-full items-center gap-3 rounded-2xl border border-purple-100 bg-purple-50/60 px-4 py-3 text-start transition hover:bg-purple-50"
+        >
+          <span className="text-2xl">🏫</span>
+          <span className="flex-1">
+            <span className="block text-sm font-extrabold text-purple-900">{ar ? 'المناهج الدراسية' : 'School Curriculum'}</span>
+            <span className="block text-xs font-bold text-purple-700/80">
+              {ar
+                ? 'للمعلم وولي الأمر: دروس KG1 حتى الصف السادس مع دليل المعلم والاختبارات'
+                : 'For teachers & parents: KG1 to Grade 6 lessons with teacher guides & quizzes'}
+            </span>
+          </span>
+          <span className="shrink-0 text-sm font-extrabold text-purple-700">{ar ? 'افتح ←' : 'Open →'}</span>
+        </button>
       </section>
 
       {/* Illustrated Story Cards */}

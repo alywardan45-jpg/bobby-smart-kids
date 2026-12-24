@@ -74,8 +74,11 @@ export function TopBar({
             className="h-9 w-9 lg:h-10 lg:w-10"
             style={{ borderRadius: 'var(--radius-sm)' }}
           />
-          <span className="hidden sm:inline">
-            {ar ? 'Bobby Smart Kids' : 'Bobby Smart Kids'}
+          <span className="hidden flex-col items-start leading-tight sm:flex">
+            <span>Bobby Smart Kids</span>
+            <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--ink-muted)' }}>
+              {ar ? 'مكتبة الأطفال الذكية 📚' : "The smart kids' library 📚"}
+            </span>
           </span>
         </button>
 
