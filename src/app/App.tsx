@@ -21,6 +21,7 @@ const ParentDashboardView = lazy(() => import('../features/parent/ParentDashboar
 const FavoritesView = lazy(() => import('../features/favorites/FavoritesView'));
 const AchievementsView = lazy(() => import('../features/achievements/AchievementsView'));
 const LessonsView = lazy(() => import('../features/lessons/LessonsView'));
+const CurriculumView = lazy(() => import('../features/curriculum/CurriculumView'));
 const AdventuresView = lazy(() => import('../features/adventures/AdventuresView'));
 import WelcomeView from '../features/welcome/WelcomeView';
 
@@ -123,6 +124,7 @@ function AppShell() {
         achievements: 'achievements',
         stories: 'stories',
         lessons: 'lessons',
+        curriculum: 'curriculum',
         adventures: 'adventures',
         games: 'games',
         voice: 'voice',
@@ -347,6 +349,7 @@ function AppShell() {
   const desktopNavItems: NavItem[] = [
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
     { id: 'lessons', icon: '🎓', labelAr: 'الدروس التعليمية', labelEn: 'Lessons' },
+    { id: 'curriculum', icon: '🏫', labelAr: 'المناهج الدراسية', labelEn: 'Curriculum' },
     { id: 'adventures', icon: '🗺️', labelAr: 'مغامرات بوبي', labelEn: "Bobby's Adventures" },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
     { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
@@ -432,6 +435,7 @@ function AppShell() {
               {route === 'achievements' && <AchievementsView />}
               {route === 'stories' && <StoriesView />}
               {route === 'lessons' && <LessonsView />}
+              {route === 'curriculum' && <CurriculumView />}
               {route === 'adventures' && <AdventuresView />}
               {route === 'quizzes' && <QuizzesView />}
               {route === 'games' && <GamesView />}
