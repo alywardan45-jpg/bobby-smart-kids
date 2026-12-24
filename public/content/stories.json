@@ -1649,5 +1649,1007 @@
     ],
     "contentVersion": 1,
     "quizId": "quiz-mishmish-ball"
+  },
+  {
+    "id": "story-bibo-animals",
+    "titleAr": "بيبو الفيل وأصوات الأصدقاء",
+    "titleEn": "Bibo the Elephant and the Animal Sounds",
+    "descriptionAr": "فيل صغير يمشي في المزرعة ويتعلم أصوات أصدقائه الحيوانات واحدًا واحدًا.",
+    "descriptionEn": "A baby elephant walks around the farm and learns his animal friends' sounds, one by one.",
+    "coverEmoji": "🐘",
+    "coverImage": "./assets/illustrations/story-bibo-animals/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "الحيوانات",
+      "أصوات الحيوانات"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1798070400000,
+    "chapters": [
+      {
+        "id": "story-bibo-animals-c1",
+        "titleAr": "الجزء الأول: صوت من هذا؟",
+        "titleEn": "Part 1: Whose Sound Is This?",
+        "pages": [
+          {
+            "id": "story-bibo-animals-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🐘🌞",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-1.jpg",
+            "textAr": "بيبو فيل صغير رمادي. له أذنان كبيرتان وخرطوم صغير. في الصباح، مشى بيبو في المزرعة: دوم دوم دوم! قال بيبو: ما هذا الصوت؟",
+            "textEn": "Bibo is a little grey elephant. He has big ears and a tiny trunk. In the morning, Bibo walked on the farm: stomp, stomp, stomp! Bibo said: What is that sound?"
+          },
+          {
+            "id": "story-bibo-animals-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🐱🎵",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-1.jpg",
+            "textAr": "مياو مياو! جاءت القطة الصغيرة. قالت القطة: أنا القطة! صوتي مياو مياو. قال بيبو وضحك: مياو مياو! أحب صوتك يا قطة!",
+            "textEn": "Meow, meow! The little cat came. The cat said: I am the cat! My sound is meow, meow. Bibo laughed and said: Meow, meow! I love your sound, Cat!"
+          },
+          {
+            "id": "story-bibo-animals-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🐶🎵",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-1.jpg",
+            "textAr": "هوهو هوهو! جاء الكلب الصغير. قال الكلب: أنا الكلب! صوتي هوهو هوهو. قال بيبو: هوهو هوهو! وهز أذنيه الكبيرتين بسعادة.",
+            "textEn": "Woof, woof! The little dog came. The dog said: I am the dog! My sound is woof, woof. Bibo said: Woof, woof! And he wiggled his big ears happily."
+          }
+        ]
+      },
+      {
+        "id": "story-bibo-animals-c2",
+        "titleAr": "الجزء الثاني: أصوات جديدة",
+        "titleEn": "Part 2: New Sounds",
+        "pages": [
+          {
+            "id": "story-bibo-animals-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🐦🎵",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-2.jpg",
+            "textAr": "تويت تويت! طار العصفور الصغير فوق الشجرة. قال العصفور: أنا العصفور! صوتي تويت تويت. قال بيبو: تويت تويت! صوتك جميل يا عصفور!",
+            "textEn": "Tweet, tweet! The little bird flew over the tree. The bird said: I am the bird! My sound is tweet, tweet. Bibo said: Tweet, tweet! Your sound is pretty, Bird!"
+          },
+          {
+            "id": "story-bibo-animals-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🐸💧",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-2.jpg",
+            "textAr": "نقيق نقيق! قفز الضفدع الأخضر قرب الماء. قال الضفدع: أنا الضفدع! صوتي نقيق نقيق. قال بيبو: نقيق نقيق! وقفز قفزة صغيرة: هوب!",
+            "textEn": "Ribbit, ribbit! The green frog jumped near the water. The frog said: I am the frog! My sound is ribbit, ribbit. Bibo said: Ribbit, ribbit! And he did a little jump: hop!"
+          }
+        ]
+      },
+      {
+        "id": "story-bibo-animals-c3",
+        "titleAr": "الجزء الثالث: كلنا نغني",
+        "titleEn": "Part 3: We All Sing",
+        "pages": [
+          {
+            "id": "story-bibo-animals-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🐘🎺",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-3.jpg",
+            "textAr": "ثم قال بيبو: والآن صوتي أنا! رفع خرطومه الصغير: بووو! بووو! ضحك الأصدقاء وقالوا: هذا صوت بيبو! صوت الفيل!",
+            "textEn": "Then Bibo said: And now, my sound! He lifted his tiny trunk: toot! Toot! His friends laughed and said: That is Bibo's sound! The elephant sound!"
+          },
+          {
+            "id": "story-bibo-animals-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "❤️🎵",
+            "illustrationImage": "./assets/illustrations/story-bibo-animals/chapter-3.jpg",
+            "textAr": "غنى الأصدقاء معًا: مياو! هوهو! تويت! نقيق! بووو! قال بيبو بسعادة: كل صوت جميل، وكلنا أصدقاء! النهاية.",
+            "textEn": "The friends sang together: Meow! Woof! Tweet! Ribbit! Toot! Bibo said happily: Every sound is lovely, and we are all friends! The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-bibo-animals"
+  },
+  {
+    "id": "story-lulu-colors",
+    "titleAr": "لولو الفراشة وألوان قوس قزح",
+    "titleEn": "Lulu the Butterfly and the Rainbow Colors",
+    "descriptionAr": "فراشة صغيرة تطير في الحديقة وتتعلم الألوان من الزهور والسماء والشمس.",
+    "descriptionEn": "A little butterfly flies in the garden and learns colors from the flowers, the sky, and the sun.",
+    "coverEmoji": "🦋",
+    "coverImage": "./assets/illustrations/story-lulu-colors/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "الألوان",
+      "الطبيعة"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1798070400000,
+    "chapters": [
+      {
+        "id": "story-lulu-colors-c1",
+        "titleAr": "الجزء الأول: أحمر وأصفر",
+        "titleEn": "Part 1: Red and Yellow",
+        "pages": [
+          {
+            "id": "story-lulu-colors-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🦋🌸",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-1.jpg",
+            "textAr": "لولو فراشة صغيرة. جناحاها أبيضان مثل الثلج. طارت لولو في الحديقة: رف رف رف! قالت لولو: أريد ألوانًا جميلة!",
+            "textEn": "Lulu is a little butterfly. Her wings are white like snow. Lulu flew in the garden: flutter, flutter, flutter! Lulu said: I want pretty colors!"
+          },
+          {
+            "id": "story-lulu-colors-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🌹🔴",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-1.jpg",
+            "textAr": "رأت لولو وردة حمراء. قالت الوردة: أنا حمراء! أحمر، أحمر! لمست لولو الوردة. صار على جناحها لون أحمر. قالت لولو: أحمر! أحمر!",
+            "textEn": "Lulu saw a red rose. The rose said: I am red! Red, red! Lulu touched the rose. A red color came on her wing. Lulu said: Red! Red!"
+          },
+          {
+            "id": "story-lulu-colors-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🌻🟡",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-1.jpg",
+            "textAr": "ثم رأت لولو زهرة صفراء كبيرة. قالت الزهرة: أنا صفراء مثل الشمس! أصفر، أصفر! لمست لولو الزهرة. قالت لولو: أصفر! أصفر!",
+            "textEn": "Then Lulu saw a big yellow flower. The flower said: I am yellow like the sun! Yellow, yellow! Lulu touched the flower. Lulu said: Yellow! Yellow!"
+          }
+        ]
+      },
+      {
+        "id": "story-lulu-colors-c2",
+        "titleAr": "الجزء الثاني: أزرق وأخضر",
+        "titleEn": "Part 2: Blue and Green",
+        "pages": [
+          {
+            "id": "story-lulu-colors-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "☁️🔵",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-2.jpg",
+            "textAr": "طارت لولو عاليًا في السماء. السماء زرقاء! قالت لولو: أزرق، أزرق! لمست سحابة صغيرة. صار على جناحها لون أزرق جميل.",
+            "textEn": "Lulu flew high in the sky. The sky is blue! Lulu said: Blue, blue! She touched a little cloud. A pretty blue color came on her wing."
+          },
+          {
+            "id": "story-lulu-colors-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🍃🟢",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-2.jpg",
+            "textAr": "ثم نزلت لولو إلى ورقة خضراء. قالت الورقة: أنا خضراء! أخضر، أخضر! لمست لولو الورقة. قالت لولو: أخضر! الآن عندي ألوان كثيرة!",
+            "textEn": "Then Lulu went down to a green leaf. The leaf said: I am green! Green, green! Lulu touched the leaf. Lulu said: Green! Now I have lots of colors!"
+          }
+        ]
+      },
+      {
+        "id": "story-lulu-colors-c3",
+        "titleAr": "الجزء الثالث: فراشة قوس قزح",
+        "titleEn": "Part 3: The Rainbow Butterfly",
+        "pages": [
+          {
+            "id": "story-lulu-colors-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🌈🦋",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-3.jpg",
+            "textAr": "بعد المطر، ظهر قوس قزح في السماء. أحمر وأصفر وأزرق وأخضر! طارت لولو تحته وضحكت: أنا مثل قوس قزح!",
+            "textEn": "After the rain, a rainbow appeared in the sky. Red and yellow and blue and green! Lulu flew under it and laughed: I am like a rainbow!"
+          },
+          {
+            "id": "story-lulu-colors-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🦋❤️",
+            "illustrationImage": "./assets/illustrations/story-lulu-colors/chapter-3.jpg",
+            "textAr": "قال أصدقاء لولو: جناحاك جميلان يا لولو! قالت لولو بسعادة: الألوان في كل مكان. أحمر، أصفر، أزرق، أخضر! النهاية.",
+            "textEn": "Lulu's friends said: Your wings are beautiful, Lulu! Lulu said happily: Colors are everywhere. Red, yellow, blue, green! The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-lulu-colors"
+  },
+  {
+    "id": "story-mimo-feelings",
+    "titleAr": "ميمو الدب ومشاعره",
+    "titleEn": "Mimo the Bear and His Feelings",
+    "descriptionAr": "دب صغير يتعلم أن يقول: أنا سعيد، أنا حزين، أنا غاضب، ثم يهدأ مع ماما.",
+    "descriptionEn": "A little bear learns to say: I am happy, I am sad, I am angry, then calms down with Mama.",
+    "coverEmoji": "🐻",
+    "coverImage": "./assets/illustrations/story-mimo-feelings/cover.jpg",
+    "ageGroup": "4-6",
+    "readingLevel": "beginner",
+    "language": "both",
+    "category": "قصص الحيوانات",
+    "tags": [
+      "المشاعر",
+      "العائلة"
+    ],
+    "rewardPoints": 30,
+    "createdAt": 1798070400000,
+    "chapters": [
+      {
+        "id": "story-mimo-feelings-c1",
+        "titleAr": "الجزء الأول: أنا سعيد، أنا حزين",
+        "titleEn": "Part 1: I Am Happy, I Am Sad",
+        "pages": [
+          {
+            "id": "story-mimo-feelings-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🐻🌞",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-1.jpg",
+            "textAr": "ميمو دب صغير بني. في الصباح، لعب ميمو بالكرة: بوم بوم بوم! ضحك ميمو وقال: أنا سعيد! أنا سعيد!",
+            "textEn": "Mimo is a little brown bear. In the morning, Mimo played with his ball: bounce, bounce, bounce! Mimo laughed and said: I am happy! I am happy!"
+          },
+          {
+            "id": "story-mimo-feelings-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🐻💧",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-1.jpg",
+            "textAr": "ثم وقعت الكرة في الماء. بلش! نظر ميمو إلى الكرة. صار وجهه حزينًا. قال ميمو بهدوء: أنا حزين. أنا حزين.",
+            "textEn": "Then the ball fell in the water. Splash! Mimo looked at the ball. His face became sad. Mimo said quietly: I am sad. I am sad."
+          },
+          {
+            "id": "story-mimo-feelings-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🐻🤗",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-1.jpg",
+            "textAr": "جاءت ماما وقالت: أنا هنا يا ميمو. حضنت ماما ميمو حضنًا كبيرًا. قال ميمو: شكرًا ماما. الحضن يجعل قلبي هادئًا.",
+            "textEn": "Mama came and said: I am here, Mimo. Mama gave Mimo a big hug. Mimo said: Thank you, Mama. A hug makes my heart calm."
+          }
+        ]
+      },
+      {
+        "id": "story-mimo-feelings-c2",
+        "titleAr": "الجزء الثاني: أنا غاضب",
+        "titleEn": "Part 2: I Am Angry",
+        "pages": [
+          {
+            "id": "story-mimo-feelings-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🧱🐻",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-2.jpg",
+            "textAr": "بنى ميمو برجًا بالمكعبات: واحد، اثنان، ثلاثة! ثم وقع البرج: بوم! صار وجه ميمو غاضبًا. قال ميمو: أنا غاضب! أنا غاضب!",
+            "textEn": "Mimo built a tower with blocks: one, two, three! Then the tower fell: boom! Mimo's face became angry. Mimo said: I am angry! I am angry!"
+          },
+          {
+            "id": "story-mimo-feelings-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🌬️🐻",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-2.jpg",
+            "textAr": "قالت ماما: تنفس يا ميمو. شهيق… زفير… شهيق… زفير… تنفس ميمو ببطء. صار قلبه هادئًا. قال ميمو: أنا هادئ الآن.",
+            "textEn": "Mama said: Breathe, Mimo. Breathe in… breathe out… breathe in… breathe out… Mimo breathed slowly. His heart became calm. Mimo said: I am calm now."
+          }
+        ]
+      },
+      {
+        "id": "story-mimo-feelings-c3",
+        "titleAr": "الجزء الثالث: مشاعري جميلة",
+        "titleEn": "Part 3: My Feelings Are Okay",
+        "pages": [
+          {
+            "id": "story-mimo-feelings-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🐻🧱",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-3.jpg",
+            "textAr": "بنى ميمو البرج مرة أخرى: واحد، اثنان، ثلاثة! نجح البرج! ضحك ميمو وقال: أنا سعيد! أنا سعيد من جديد!",
+            "textEn": "Mimo built the tower again: one, two, three! The tower stood up! Mimo laughed and said: I am happy! I am happy again!"
+          },
+          {
+            "id": "story-mimo-feelings-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "❤️🐻",
+            "illustrationImage": "./assets/illustrations/story-mimo-feelings/chapter-3.jpg",
+            "textAr": "قالت ماما: سعيد، حزين، غاضب… كل المشاعر تأتي وتذهب. قال ميمو وابتسم: وأنا أقول مشاعري دائمًا. النهاية.",
+            "textEn": "Mama said: Happy, sad, angry… all feelings come and go. Mimo smiled and said: And I always say my feelings. The end."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 1,
+    "quizId": "quiz-mimo-feelings"
+  },
+  {
+    "id": "story-rainbow-bridge",
+    "titleAr": "الأميرة سلمى وجسر قوس قزح",
+    "titleEn": "Princess Salma and the Rainbow Bridge",
+    "descriptionAr": "أميرة تحب الرسم تجمع ألوان قوس قزح مع أصدقائها لتصلح الجسر قبل مهرجان الألوان.",
+    "descriptionEn": "A princess who loves painting gathers the colors of the rainbow with her friends to mend the bridge before the Festival of Colors.",
+    "coverEmoji": "🌈",
+    "coverImage": "./assets/illustrations/story-rainbow-bridge/cover.jpg",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "السحر",
+      "المشاركة"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1798120660356,
+    "chapters": [
+      {
+        "id": "story-rainbow-bridge-c1",
+        "titleAr": "الجزء الأول: جسر بلا ألوان",
+        "titleEn": "Part 1: A Bridge Without Colors",
+        "pages": [
+          {
+            "id": "story-rainbow-bridge-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🌈👑",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-1.jpg",
+            "textAr": "في مملكة التلال الخضراء، عاشت الأميرة سلمى، وكانت تحب الرسم أكثر من أي شيء. وكان جسر قوس قزح يصل قريتها بقرية الأرانب، ويمشي عليه الجميع إلى مهرجان الألوان كل ربيع.",
+            "textEn": "In the Kingdom of Green Hills lived Princess Salma, who loved painting more than anything. The Rainbow Bridge joined her village to the rabbits' village, and everyone crossed it to the Festival of Colors every spring."
+          },
+          {
+            "id": "story-rainbow-bridge-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "⛈️🐰",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-1.jpg",
+            "textAr": "لكن بعد عاصفة كبيرة، غسل المطر ألوان الجسر كلها، فصار رماديًا وباردًا. وقف صديقها الأرنب توتو على الطرف الآخر يلوّح بحزن: لن نستطيع العبور إلى المهرجان يا سلمى!",
+            "textEn": "But after a great storm, the rain washed away all the bridge's colors, and it turned gray and cold. Her friend Tutu the rabbit stood on the far side, waving sadly: We cannot cross to the festival, Salma!"
+          },
+          {
+            "id": "story-rainbow-bridge-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🎨💧",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-1.jpg",
+            "textAr": "أخذت سلمى فرشاتها السحرية وعلب ألوانها وركضت إلى الجسر. رسمت خطًا أحمر كبيرًا، لكنه ذاب واختفى في ثوانٍ. همست الفرشاة: ألواني وحدها لا تكفي… الجسر يحتاج ألوانًا تُعطى من القلب.",
+            "textEn": "Salma took her magic brush and her paint pots and ran to the bridge. She painted a big red stripe, but it melted and vanished in seconds. The brush whispered: My colors alone are not enough… The bridge needs colors given from the heart."
+          }
+        ]
+      },
+      {
+        "id": "story-rainbow-bridge-c2",
+        "titleAr": "الجزء الثاني: ألوان من الأصدقاء",
+        "titleEn": "Part 2: Colors From Friends",
+        "pages": [
+          {
+            "id": "story-rainbow-bridge-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🍓🦊",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-2.jpg",
+            "textAr": "ذهبت سلمى إلى الثعلبة رورو التي تزرع الفراولة. ساعدتها في قطف الثمار الناضجة، فابتسمت رورو وأعطتها أجمل حبة فراولة حمراء. لمستها الفرشاة، فامتلأت بلون أحمر دافئ يلمع كالشمس.",
+            "textEn": "Salma went to Roro the fox, who grew strawberries. She helped her pick the ripe fruit, so Roro smiled and gave her the loveliest red strawberry. The brush touched it and filled with warm red, shining like the sun."
+          },
+          {
+            "id": "story-rainbow-bridge-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🌻🐝",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-2.jpg",
+            "textAr": "ثم ساعدت سلمى النحلة زينة في حمل رحيق عباد الشمس الثقيل إلى خليتها. ضحكت زينة وأهدتها بتلة صفراء ذهبية، فصار في الفرشاة لون أصفر مرح يرقص مثل ضوء الصباح.",
+            "textEn": "Then Salma helped Zina the bee carry heavy sunflower nectar to her hive. Zina laughed and gave her a golden yellow petal, and the brush filled with cheerful yellow that danced like morning light."
+          },
+          {
+            "id": "story-rainbow-bridge-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🐟💙",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-2.jpg",
+            "textAr": "وعند النهر، وجدت سلمى سمكة صغيرة عالقة بين الحجارة، فحررتها بلطف بيديها. قفزت السمكة فرحة وتركت قطرة ماء زرقاء على الفرشاة، زرقاء صافية مثل سماء يوم جميل.",
+            "textEn": "At the river, Salma found a little fish stuck between the stones, and she gently freed it with her hands. The fish jumped with joy and left a blue drop of water on the brush, clear blue like the sky on a beautiful day."
+          }
+        ]
+      },
+      {
+        "id": "story-rainbow-bridge-c3",
+        "titleAr": "الجزء الثالث: مهرجان الألوان",
+        "titleEn": "Part 3: The Festival of Colors",
+        "pages": [
+          {
+            "id": "story-rainbow-bridge-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌈🖌️",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-3.jpg",
+            "textAr": "عادت سلمى إلى الجسر ومعها رورو وزينة والسمكة الصغيرة. رسمت بالفرشاة خطوطًا حمراء وصفراء وزرقاء، وكل صديق أضاف لونه وضحكته، فعاد الجسر يلمع بألوان قوس قزح كلها!",
+            "textEn": "Salma returned to the bridge with Roro, Zina, and the little fish. She painted red, yellow, and blue stripes with the brush, and each friend added a color and a laugh, until the bridge shone with every color of the rainbow!"
+          },
+          {
+            "id": "story-rainbow-bridge-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "🐰🎉",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-3.jpg",
+            "textAr": "ركض توتو والأرانب فوق الجسر الملون وهم يغنون، ووصل الجميع إلى مهرجان الألوان في الوقت المناسب. رقصت سلمى مع أصدقائها تحت الأعلام الملونة، وكان قلبها أخف من فراشة.",
+            "textEn": "Tutu and the rabbits ran across the colorful bridge, singing, and everyone reached the Festival of Colors just in time. Salma danced with her friends under the colored flags, and her heart felt lighter than a butterfly."
+          },
+          {
+            "id": "story-rainbow-bridge-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "💛🌈",
+            "illustrationImage": "./assets/illustrations/story-rainbow-bridge/chapter-3.jpg",
+            "textAr": "وفي نهاية اليوم قالت سلمى: ألواني وحدها ذابت، لكن ألوان أصدقائنا بقيت. وتعلم الجميع أن أجمل الألوان هي التي نتشاركها، وأن الصداقة تصنع أقوى الجسور.",
+            "textEn": "At the end of the day, Salma said: My colors alone melted away, but our friends' colors stayed. And everyone learned that the loveliest colors are the ones we share, and that friendship builds the strongest bridges."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-rainbow-bridge"
+  },
+  {
+    "id": "story-crystal-lake",
+    "titleAr": "الأميرة نورا وبحيرة الكريستال",
+    "titleEn": "Princess Noura and the Crystal Lake",
+    "descriptionAr": "أميرة صغيرة تتعلم قول الحقيقة بشجاعة لتعيد البريق إلى بحيرة الكريستال.",
+    "descriptionEn": "A little princess learns to tell the truth bravely to bring the sparkle back to the Crystal Lake.",
+    "coverEmoji": "💎",
+    "coverImage": "./assets/illustrations/story-crystal-lake/cover.jpg",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "السحر",
+      "الصدق"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1798120660356,
+    "chapters": [
+      {
+        "id": "story-crystal-lake-c1",
+        "titleAr": "الجزء الأول: الجرس المكسور",
+        "titleEn": "Part 1: The Broken Bell",
+        "pages": [
+          {
+            "id": "story-crystal-lake-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "💎👑",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-1.jpg",
+            "textAr": "بجانب قصر الملكة الجدة، كانت بحيرة الكريستال تلمع كالمرآة، وترقص عليها البجعات البيضاء. وفي وسطها جرس كريستالي صغير، إذا رنّ في الصباح، امتلأت البحيرة بنجوم من نور.",
+            "textEn": "Beside the Queen Grandmother's palace, the Crystal Lake shone like a mirror, and white swans danced on it. In its middle stood a small crystal bell; when it rang in the morning, the lake filled with stars of light."
+          },
+          {
+            "id": "story-crystal-lake-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🦋💔",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-1.jpg",
+            "textAr": "في يوم مشمس، ركضت الأميرة نورا خلف فراشة بنفسجية حول البحيرة، فاصطدمت قدمها بالجرس الكريستالي… طق! ظهر شرخ صغير في الجرس، وتوقف رنينه الجميل. خافت نورا كثيرًا.",
+            "textEn": "One sunny day, Princess Noura ran after a purple butterfly around the lake, and her foot bumped the crystal bell… crack! A small crack appeared in the bell, and its beautiful ringing stopped. Noura was very frightened."
+          },
+          {
+            "id": "story-crystal-lake-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🙈🌫️",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-1.jpg",
+            "textAr": "خبأت نورا الجرس تحت أوراق الشجر ولم تخبر أحدًا. وفي الصباح التالي، صارت البحيرة غائمة وباهتة، ولم ترقص البجعات. سألت الملكة الجدة: ماذا حدث لبحيرتنا؟ فأطرقت نورا رأسها وسكتت.",
+            "textEn": "Noura hid the bell under the leaves and told no one. The next morning, the lake turned cloudy and dull, and the swans did not dance. The Queen Grandmother asked: What happened to our lake? Noura lowered her head and said nothing."
+          }
+        ]
+      },
+      {
+        "id": "story-crystal-lake-c2",
+        "titleAr": "الجزء الثاني: سر ثقيل",
+        "titleEn": "Part 2: A Heavy Secret",
+        "pages": [
+          {
+            "id": "story-crystal-lake-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🐢💬",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-2.jpg",
+            "textAr": "لاحظ صديقها السلحفاة طمطم أن نورا حزينة، فقال بلطف: السر الثقيل يجعل القلب بطيئًا مثلي تمامًا. بكت نورا وأخبرته بالحقيقة، فقال: الحقيقة خفيفة، جرّبي أن تقوليها.",
+            "textEn": "Her friend Tamtam the turtle noticed Noura was sad and said gently: A heavy secret makes the heart slow, just like me. Noura cried and told him the truth, and he said: The truth is light; try saying it."
+          },
+          {
+            "id": "story-crystal-lake-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🍃🔧",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-2.jpg",
+            "textAr": "حاولت نورا إصلاح الجرس وحدها بأوراق الشجر والعسل، لكن الشرخ بقي كما هو، ولم يرنّ الجرس. وفي الليل لم تستطع النوم، لأن قلبها كان يفكر في البحيرة الباهتة وفي كذبتها الصغيرة.",
+            "textEn": "Noura tried to fix the bell alone with leaves and honey, but the crack stayed just as it was, and the bell did not ring. At night she could not sleep, because her heart kept thinking of the dull lake and her little lie."
+          },
+          {
+            "id": "story-crystal-lake-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🌅💪",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-2.jpg",
+            "textAr": "عند شروق الشمس، حملت نورا الجرس المكسور بين يديها ومشت إلى الملكة الجدة وقلبها يدق بسرعة. قالت بصوت صغير: جدتي… أنا كسرت الجرس، وأنا آسفة أنني خبأت الحقيقة.",
+            "textEn": "At sunrise, Noura carried the broken bell in her hands and walked to the Queen Grandmother, her heart beating fast. She said in a small voice: Grandmother… I broke the bell, and I am sorry I hid the truth."
+          }
+        ]
+      },
+      {
+        "id": "story-crystal-lake-c3",
+        "titleAr": "الجزء الثالث: رنين الحقيقة",
+        "titleEn": "Part 3: The Ringing of Truth",
+        "pages": [
+          {
+            "id": "story-crystal-lake-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🤗👵",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-3.jpg",
+            "textAr": "ابتسمت الملكة الجدة وحضنت نورا وقالت: الجرس يمكن إصلاحه، أما القلب الصادق فهو أغلى من الكريستال. شكرًا لأنك قلت الحقيقة بشجاعة يا صغيرتي. فشعرت نورا أن قلبها صار خفيفًا.",
+            "textEn": "The Queen Grandmother smiled, hugged Noura, and said: A bell can be mended, but an honest heart is worth more than crystal. Thank you for bravely telling the truth, my little one. And Noura felt her heart grow light."
+          },
+          {
+            "id": "story-crystal-lake-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "🧵🔔",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-3.jpg",
+            "textAr": "جمعت الملكة أهل المملكة، فخاطوا الشرخ بخيط ذهبي رفيع، وصار الجرس أجمل من قبل بخطه الذهبي اللامع. رنّت نورا الجرس بنفسها: رنين… رنين… فامتلأت البحيرة بنجوم من نور!",
+            "textEn": "The Queen gathered the people of the kingdom, and they sewed the crack with a fine golden thread, so the bell became lovelier than before with its shining golden line. Noura rang the bell herself: ding… ding… and the lake filled with stars of light!"
+          },
+          {
+            "id": "story-crystal-lake-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🦢💎",
+            "illustrationImage": "./assets/illustrations/story-crystal-lake/chapter-3.jpg",
+            "textAr": "عادت البجعات ترقص على بحيرة الكريستال، وضحكت نورا مع طمطم. وتعلمت أن قول الحقيقة قد يكون صعبًا في البداية، لكنه يجعل القلب يلمع مثل الكريستال تمامًا.",
+            "textEn": "The swans danced again on the Crystal Lake, and Noura laughed with Tamtam. She learned that telling the truth may be hard at first, but it makes the heart shine just like crystal."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-crystal-lake"
+  },
+  {
+    "id": "story-flying-library",
+    "titleAr": "الأميرة دانة والمكتبة الطائرة",
+    "titleEn": "Princess Dana and the Flying Library",
+    "descriptionAr": "أميرة تحب القراءة تساعد مكتبة طائرة صفحاتها فارغة بأن تجمع الأصدقاء ليرووا الحكايات معًا.",
+    "descriptionEn": "A princess who loves reading helps a flying library with blank pages by gathering friends to tell stories together.",
+    "coverEmoji": "📚",
+    "coverImage": "./assets/illustrations/story-flying-library/cover.jpg",
+    "ageGroup": "7-9",
+    "readingLevel": "intermediate",
+    "language": "both",
+    "category": "قصص الأميرات والسحر",
+    "tags": [
+      "الأميرات",
+      "السحر",
+      "القراءة"
+    ],
+    "rewardPoints": 40,
+    "createdAt": 1798120660356,
+    "chapters": [
+      {
+        "id": "story-flying-library-c1",
+        "titleAr": "الجزء الأول: مكتبة من السماء",
+        "titleEn": "Part 1: A Library From the Sky",
+        "pages": [
+          {
+            "id": "story-flying-library-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "📚👑",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-1.jpg",
+            "textAr": "كانت الأميرة دانة تحب القراءة أكثر من الحلوى، وتقرأ كل يوم تحت شجرة البرتقال. وفي صباح ربيعي، سمعت صوت أجراس صغيرة، فرأت مكتبة خشبية بأجنحة ملونة تهبط ببطء في حديقة القصر!",
+            "textEn": "Princess Dana loved reading more than sweets, and she read every day under the orange tree. One spring morning, she heard tiny bells and saw a wooden library with colorful wings landing slowly in the palace garden!"
+          },
+          {
+            "id": "story-flying-library-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🦉📖",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-1.jpg",
+            "textAr": "فتحت البومة بص بص باب المكتبة وقالت بحزن: أنا أمينة المكتبة الطائرة، لكن صفحات كتبنا صارت فارغة، ولا تستطيع المكتبة الطيران بلا حكايات. فتحت دانة كتابًا… فكانت صفحاته بيضاء تمامًا.",
+            "textEn": "Basbas the owl opened the library door and said sadly: I am the keeper of the Flying Library, but our book pages have become blank, and the library cannot fly without stories. Dana opened a book… and its pages were completely white."
+          },
+          {
+            "id": "story-flying-library-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🔇📄",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-1.jpg",
+            "textAr": "جلست دانة وقرأت بصوت عالٍ أجمل حكاية تعرفها، لكن الصفحات بقيت فارغة. قالت بص بص: الحكايات لا تعود بصوت واحد يا دانة… إنها تنمو عندما نتشاركها مع الأصدقاء.",
+            "textEn": "Dana sat down and read aloud the loveliest story she knew, but the pages stayed blank. Basbas said: Stories do not come back with one voice, Dana… They grow when we share them with friends."
+          }
+        ]
+      },
+      {
+        "id": "story-flying-library-c2",
+        "titleAr": "الجزء الثاني: دعوة الأصدقاء",
+        "titleEn": "Part 2: Inviting the Friends",
+        "pages": [
+          {
+            "id": "story-flying-library-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "✉️🐇",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-2.jpg",
+            "textAr": "كتبت دانة دعوات ملونة وأرسلتها مع العصافير: تعالوا نروي الحكايات معًا في حديقة القصر! جاء الأطفال والأرانب والقطط، وجلسوا في دائرة كبيرة حول المكتبة الطائرة وهم متحمسون.",
+            "textEn": "Dana wrote colorful invitations and sent them with the birds: Come and tell stories together in the palace garden! The children, rabbits, and cats came and sat in a big circle around the Flying Library, full of excitement."
+          },
+          {
+            "id": "story-flying-library-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🐉🙈",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-2.jpg",
+            "textAr": "لكن خلف شجرة البرتقال، كان التنين الصغير زوزو يختبئ ويهمس: أنا خجول، وصوتي صغير، وحكايتي ليست مهمة. جلست دانة بجانبه وقالت: كل حكاية مهمة، حتى الصغيرة منها. ابقَ معنا فقط.",
+            "textEn": "But behind the orange tree, Zuzu the baby dragon was hiding and whispering: I am shy, my voice is small, and my story is not important. Dana sat beside him and said: Every story matters, even a small one. Just stay with us."
+          },
+          {
+            "id": "story-flying-library-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🎤✨",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-2.jpg",
+            "textAr": "بدأ كل صديق يروي حكاية: الأرنب روى عن الجزر الذهبي، والقطة عن القمر واللبن، ودانة عن أميرة تحب الكتب. ومع كل حكاية، كانت الكلمات تظهر على الصفحات وتلمع كالنجوم الصغيرة!",
+            "textEn": "Each friend began to tell a story: the rabbit told of the golden carrot, the cat of the moon and milk, and Dana of a princess who loved books. With every story, words appeared on the pages and sparkled like little stars!"
+          }
+        ]
+      },
+      {
+        "id": "story-flying-library-c3",
+        "titleAr": "الجزء الثالث: حكاية زوزو الصغيرة",
+        "titleEn": "Part 3: Zuzu's Little Story",
+        "pages": [
+          {
+            "id": "story-flying-library-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🐉💛",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-3.jpg",
+            "textAr": "بقي كتاب واحد فارغًا. نظر الجميع إلى زوزو بلطف، فأخذ نفسًا عميقًا وقال بصوت صغير: كان يا ما كان، تنين صغير خجول تعلم أن له أصدقاء يحبونه. فامتلأ الكتاب الأخير بنور ذهبي دافئ!",
+            "textEn": "One book was still blank. Everyone looked kindly at Zuzu, so he took a deep breath and said in a small voice: Once there was a shy baby dragon who learned he had friends who loved him. And the last book filled with warm golden light!"
+          },
+          {
+            "id": "story-flying-library-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "🪽📚",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-3.jpg",
+            "textAr": "رفرفت أجنحة المكتبة الملونة، وارتفعت ببطء فوق الحديقة وهي ترن أجراسها فرحًا. لوّحت بص بص وقالت: شكرًا يا دانة! الحكايات عادت لأنكم تشاركتموها. وأهدتها كتابًا جديدًا اسمه حكايات الأصدقاء.",
+            "textEn": "The library's colorful wings fluttered, and it rose slowly above the garden, ringing its bells with joy. Basbas waved and said: Thank you, Dana! The stories came back because you shared them. And she gave her a new book called Friends' Stories."
+          },
+          {
+            "id": "story-flying-library-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🌙📖",
+            "illustrationImage": "./assets/illustrations/story-flying-library/chapter-3.jpg",
+            "textAr": "ومنذ ذلك اليوم، صارت دانة تجمع أصدقاءها كل أسبوع تحت شجرة البرتقال ليقرأوا ويرووا معًا. وتعلم الجميع أن الحكاية تكبر عندما نشاركها، وأن لكل صوت، حتى الصغير، مكانًا في الكتاب.",
+            "textEn": "From that day, Dana gathered her friends every week under the orange tree to read and tell stories together. And everyone learned that a story grows when we share it, and that every voice, even a small one, has a place in the book."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-flying-library"
+  },
+  {
+    "id": "story-island-seven-winds",
+    "titleAr": "جزيرة الرياح السبع",
+    "titleEn": "The Island of the Seven Winds",
+    "descriptionAr": "مغامرة بحرية مثيرة: فارس ودانة يبحران إلى جزيرة توقفت رياحها، ويصعدان أبراجها السبعة ليعيدا الريح قبل مهرجان الطائرات الورقية.",
+    "descriptionEn": "A thrilling sea adventure: Fares and Dana sail to an island whose winds have stopped, and climb its seven towers to bring the wind back before the kite festival.",
+    "coverEmoji": "🪁",
+    "coverImage": "./assets/illustrations/story-island-seven-winds/cover.jpg",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص المغامرات",
+    "tags": [
+      "المغامرة",
+      "الشجاعة",
+      "الملاحظة"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766800000000,
+    "chapters": [
+      {
+        "id": "story-island-seven-winds-c1",
+        "titleAr": "الجزء الأول: جزيرة بلا ريح",
+        "titleEn": "Part 1: The Island Without Wind",
+        "pages": [
+          {
+            "id": "story-island-seven-winds-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "⛵🏝️",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-1.jpg",
+            "textAr": "وصل فارس ودانة إلى جزيرة الرياح السبع في قارب صغير، فوجدا أعلام الميناء متدلية بلا حراك، وقوارب الصيد نائمة على ماء ساكن كالمرآة. قال الصياد العجوز بحزن: منذ ثلاثة أيام لم تهبّ ريح واحدة، وغدًا مهرجان الطائرات الورقية الذي تنتظره الجزيرة كل عام!",
+            "textEn": "Fares and Dana reached the Island of the Seven Winds in a small boat and found the harbor flags hanging motionless and the fishing boats asleep on water still as a mirror. The old fisherman said sadly: For three days not a single wind has blown, and tomorrow is the kite festival the island waits for all year!"
+          },
+          {
+            "id": "story-island-seven-winds-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🗼🧭",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-1.jpg",
+            "textAr": "أخرجت دانة بوصلة جدتها النحاسية، فدارت إبرتها ببطء ثم توقفت تشير إلى أبراج الجزيرة السبعة فوق التل. قالت: جدتي كانت حارسة الرياح، وكانت تقول إن لكل برج ريحًا تنام فيه، ولا تستيقظ إلا إذا فُتحت أشرعته بالترتيب الصحيح.",
+            "textEn": "Dana took out her grandmother's brass compass. Its needle turned slowly, then stopped, pointing at the island's seven towers on the hill. She said: My grandmother was Keeper of the Winds. She used to say each tower holds a sleeping wind, and it wakes only if its sails are opened in the right order."
+          },
+          {
+            "id": "story-island-seven-winds-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "🎐🔔",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-1.jpg",
+            "textAr": "صعد الصديقان التل، فوجدا عند كل برج أجراسًا هوائية مختلفة الشكل: صدفة، وريشة، وورقة شجرة، وموجة، ونجمة، وقطرة مطر، وشمس. لمس فارس جرس الصدفة فأصدر نغمة عميقة، وقال: ربما تخبرنا الأجراس بالترتيب إذا أصغينا جيدًا.",
+            "textEn": "The friends climbed the hill and found different wind chimes at each tower: a shell, a feather, a leaf, a wave, a star, a raindrop, and a sun. Fares touched the shell chime and it gave a deep note. He said: Maybe the chimes will tell us the order, if we listen carefully."
+          }
+        ]
+      },
+      {
+        "id": "story-island-seven-winds-c2",
+        "titleAr": "الجزء الثاني: أبراج تنام فيها الريح",
+        "titleEn": "Part 2: Towers Where the Wind Sleeps",
+        "pages": [
+          {
+            "id": "story-island-seven-winds-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🌬️🪶",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-2.jpg",
+            "textAr": "فتحا شراع برج الريشة أولًا، فهبّت نسمة خفيفة حرّكت أطراف الأعلام ثم خمدت. قالت دانة وهي تدوّن في دفترها: الريشة أخفّ الرياح، فهي البداية. ثم أصغيا إلى الأجراس: كانت نغماتها تصعد من الأعمق إلى الأعلى، كسلّم موسيقي.",
+            "textEn": "They opened the Feather Tower's sail first, and a light breeze stirred the edges of the flags, then faded. Dana wrote in her notebook: The feather is the lightest wind, so it is the beginning. Then they listened to the chimes: their notes rose from deepest to highest, like a musical scale."
+          },
+          {
+            "id": "story-island-seven-winds-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🧗‍♀️🌊",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-2.jpg",
+            "textAr": "ركضا من برج إلى برج يفتحان الأشرعة بحسب النغمات: الورقة، فقطرة المطر، فالصدفة، فالموجة. ومع كل شراع كانت الريح تقوى، حتى اهتزت حبال برج النجمة العالي، وانزلقت قدم دانة على الدرج الحجري، فأمسك فارس بيدها في اللحظة الأخيرة.",
+            "textEn": "They ran from tower to tower, opening the sails by the notes: the leaf, the raindrop, the shell, the wave. With each sail the wind grew stronger, until the ropes of the tall Star Tower shook and Dana's foot slipped on the stone steps. Fares caught her hand at the last moment."
+          },
+          {
+            "id": "story-island-seven-winds-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "⛈️☀️",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-2.jpg",
+            "textAr": "بقي برجان: النجمة والشمس. قال فارس: الشمس أقوى، فلنفتحها الآن! لكن دانة هزّت رأسها: تذكّر نغمة جرس الشمس، كانت الأعلى والأقوى، فهي الأخيرة. لو عكسنا الترتيب لاصطدمت الرياح وصنعت عاصفة. فتحا شراع النجمة، فدارت الريح حول التل كأنها ترقص.",
+            "textEn": "Two towers remained: the Star and the Sun. Fares said: The sun is strongest, let's open it now! But Dana shook her head: Remember the sun chime's note; it was the highest and strongest, so it comes last. If we reversed the order, the winds would collide and make a storm. They opened the Star sail, and the wind circled the hill as if dancing."
+          }
+        ]
+      },
+      {
+        "id": "story-island-seven-winds-c3",
+        "titleAr": "الجزء الثالث: سماء مليئة بالطائرات",
+        "titleEn": "Part 3: A Sky Full of Kites",
+        "pages": [
+          {
+            "id": "story-island-seven-winds-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌅🗼",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-3.jpg",
+            "textAr": "عند الغروب صعدا برج الشمس، أكبر الأبراج، وشدّا الحبل معًا بكل قوتهما. انفتح الشراع الذهبي العظيم، وانطلقت ريح دافئة قوية حملت رائحة البحر والياسمين، فتمايلت الأشجار ورفرفت الأعلام وعادت قوارب الصيد تتحرك.",
+            "textEn": "At sunset they climbed the Sun Tower, the largest of all, and pulled the rope together with all their strength. The great golden sail opened, and a warm, strong wind rushed out carrying the smell of sea and jasmine. Trees swayed, flags fluttered, and the fishing boats moved again."
+          },
+          {
+            "id": "story-island-seven-winds-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "🪁🎉",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-3.jpg",
+            "textAr": "في صباح المهرجان امتلأت السماء بمئات الطائرات الورقية الملونة، وطائرة فارس على شكل صقر وطائرة دانة على شكل سفينة تطيران جنبًا إلى جنب. ضحك الصياد العجوز وقال: لقد أيقظتما الرياح السبع، فأنتما حارساها الجديدان.",
+            "textEn": "On the festival morning the sky filled with hundreds of colorful kites, and Fares's falcon kite and Dana's ship kite flew side by side. The old fisherman laughed and said: You have woken the seven winds, so you are their new keepers."
+          },
+          {
+            "id": "story-island-seven-winds-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "📓💨",
+            "illustrationImage": "./assets/illustrations/story-island-seven-winds/chapter-3.jpg",
+            "textAr": "دوّنت دانة ترتيب الرياح في دفتر جدتها، وكتب فارس تحتها: «الريح القوية لا تأتي دفعة واحدة؛ تبدأ بنسمة صغيرة لمن يصغي ويلاحظ». ومنذ ذلك اليوم، صار أطفال الجزيرة يتعلمون الإصغاء إلى الأجراس قبل أن يفتحوا أي شراع.",
+            "textEn": "Dana wrote the order of the winds in her grandmother's notebook, and Fares wrote beneath it: “A strong wind does not come all at once; it begins with a small breeze for those who listen and observe.” From that day, the island's children learned to listen to the chimes before opening any sail."
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-island-seven-winds"
+  },
+  {
+    "id": "story-ancient-library-code",
+    "titleAr": "شفرة المكتبة العتيقة",
+    "titleEn": "The Code of the Ancient Library",
+    "descriptionAr": "قصة ذكاء وتفكير: آدم وهنا يفكّان شفرة قديمة في مكتبة عتيقة لإنقاذ مخطوطاتها النادرة قبل أن يصل إليها ماء النهر.",
+    "descriptionEn": "A story of intelligence and thinking: Adam and Hana crack an old code in an ancient library to save its rare manuscripts before the river water reaches them.",
+    "coverEmoji": "📚",
+    "coverImage": "./assets/illustrations/story-ancient-library-code/cover.jpg",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص الحكمة",
+    "tags": [
+      "الذكاء",
+      "حل المشكلات",
+      "حب القراءة"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766800000000,
+    "chapters": [
+      {
+        "id": "story-ancient-library-code-c1",
+        "titleAr": "الجزء الأول: ماء يقترب من الكتب",
+        "titleEn": "Part 1: Water Near the Books",
+        "pages": [
+          {
+            "id": "story-ancient-library-code-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🌧️📚",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-1.jpg",
+            "textAr": "هطل المطر ثلاثة أيام، وارتفع ماء النهر حتى صار يطرق جدران المكتبة العتيقة. قالت أمينة المكتبة بقلق: في القبو مخطوطات عمرها مئات السنين، وبابه الحديدي مقفل بشفرة لا يعرفها إلا الحارس الأول الذي بنى المكتبة.",
+            "textEn": "Rain fell for three days, and the river rose until it knocked against the walls of the ancient library. The librarian said anxiously: In the basement are manuscripts hundreds of years old, and its iron door is locked with a code known only to the first keeper who built the library."
+          },
+          {
+            "id": "story-ancient-library-code-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🔐🔢",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-1.jpg",
+            "textAr": "نظر آدم إلى أقراص الباب الأربعة، على كل قرص حروف عربية. وبجانب الباب لوحة حجرية محفور عليها: «من يقرأ عناوين الرف الأول يجد مفتاحه». قال آدم: إذن الحل ليس التخمين، بل القراءة! ركضت هنا نحو الرف الأول.",
+            "textEn": "Adam looked at the door's four dials, each bearing Arabic letters. Beside the door, a stone plaque was carved: “Whoever reads the titles of the first shelf will find its key.” Adam said: So the answer is not guessing, but reading! Hana ran to the first shelf."
+          },
+          {
+            "id": "story-ancient-library-code-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "📖✏️",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-1.jpg",
+            "textAr": "كانت على الرف الأول أربعة كتب قديمة فقط: «نور الفجر»، و«وادي النجوم»، و«رحلة السندباد الصغير»، و«حديقة الحروف». كتبت هنا الحروف الأولى: ن، و، ر، ح. قالت بدهشة: إنها تكوّن كلمة «نورح»؟ لا، انتظر... ربما الترتيب مختلف!",
+            "textEn": "On the first shelf were only four old books: “Light of Dawn”, “Valley of Stars”, “The Little Sindbad's Journey”, and “Garden of Letters”. Hana wrote the first letters: N, W, R, H. She said in surprise: They make “NWRH”? No, wait... maybe the order is different!"
+          }
+        ]
+      },
+      {
+        "id": "story-ancient-library-code-c2",
+        "titleAr": "الجزء الثاني: حروف تتكلم",
+        "titleEn": "Part 2: Letters That Speak",
+        "pages": [
+          {
+            "id": "story-ancient-library-code-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "🧠💡",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-2.jpg",
+            "textAr": "قال آدم: لاحظي ألوان أغلفة الكتب: أزرق، وأخضر، وأصفر، وأحمر. ألوان قوس قزح تبدأ بالأحمر ثم الأصفر ثم الأخضر ثم الأزرق. رتّبت هنا الحروف بهذا الترتيب: ح، ر، و، ن... صاحت: «حرون»؟ لا. جرّبا العكس: ن، و، ر... «نور»!",
+            "textEn": "Adam said: Notice the book covers' colors: blue, green, yellow, red. Rainbow colors begin with red, then yellow, then green, then blue. Hana arranged the letters that way: H, R, W, N... She cried: “HRWN”? No. They tried the reverse: N, W, R... “Nur — Light!”"
+          },
+          {
+            "id": "story-ancient-library-code-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🗝️🚪",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-2.jpg",
+            "textAr": "قال آدم: الحرف الرابع «ح» ربما يعني أن الكلمة «نور» والحاء أول حرف من كلمة ثانية. لكن الأقراص أربعة فقط. فكّرت هنا: ماذا لو قرأنا الحروف الأخيرة من العناوين؟ ر، م، ر، ف... لا معنى لها. عادا إلى اللوحة الحجرية وقرآها ببطء حرفًا حرفًا.",
+            "textEn": "Adam said: The fourth letter H might mean the word is “Nur” and H begins a second word. But there are only four dials. Hana thought: What if we read the last letters of the titles? R, M, R, F... meaningless. They returned to the stone plaque and read it slowly, letter by letter."
+          },
+          {
+            "id": "story-ancient-library-code-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🔍🪨",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-2.jpg",
+            "textAr": "وفجأة لاحظت هنا أن كلمة «يقرأ» في اللوحة محفورة أعمق من غيرها، وتحتها خط صغير. قالت: الحارس يلمّح إلى أن القراءة نفسها هي المفتاح... «نور» و«ح»... نور الحروف؟ نور الحكمة! جرّب آدم الحروف: ن، و، ر، ح لكن بترتيب ألوان قوس قزح من الأحمر: ح، ر، و، ن. لم يتحرك الباب.",
+            "textEn": "Suddenly Hana noticed that the word “reads” on the plaque was carved deeper than the others, with a small line beneath it. She said: The keeper hints that reading itself is the key... “Nur” and H... Light of Letters? Light of Wisdom! Adam tried the letters N, W, R, H in rainbow order from red: H, R, W, N. The door did not move."
+          }
+        ]
+      },
+      {
+        "id": "story-ancient-library-code-c3",
+        "titleAr": "الجزء الثالث: نور الحكمة",
+        "titleEn": "Part 3: The Light of Wisdom",
+        "pages": [
+          {
+            "id": "story-ancient-library-code-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "💧⏰",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-3.jpg",
+            "textAr": "بدأ الماء يتسرب من تحت باب القبو، وارتفع صوت النهر. تنفّس آدم بعمق وقال: لا نتعجل. الكتب الأربعة على الرف ليست بترتيب ألوانها فقط، بل انظري إلى سماكتها: الأسمك أولًا؟ قاست هنا بيدها: «حديقة الحروف» أسمكها، ثم «رحلة السندباد»، ثم «وادي النجوم»، ثم «نور الفجر».",
+            "textEn": "Water began seeping under the basement door, and the river's roar grew. Adam took a deep breath and said: Let's not rush. The four books are not ordered by color only; look at their thickness: thickest first? Hana measured by hand: “Garden of Letters” was thickest, then “Sindbad's Journey”, then “Valley of Stars”, then “Light of Dawn”."
+          },
+          {
+            "id": "story-ancient-library-code-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "🔓📜",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-3.jpg",
+            "textAr": "ضحكت هنا فجأة وقالت: من الأرقّ إلى الأسمك: «نور الفجر» ثم «وادي النجوم» ثم «رحلة السندباد» ثم «حديقة الحروف»، فالحروف: ن، و، ر، ح... إنها «نور» ثم «ح» بداية كلمة «حكمة»! أدار آدم الأقراص الأربعة بهذا الترتيب، فانفتح الباب الحديدي بصرير عظيم.",
+            "textEn": "Hana suddenly laughed and said: From thinnest to thickest: “Light of Dawn”, then “Valley of Stars”, then “Sindbad's Journey”, then “Garden of Letters”, so the letters are N, W, R, H... That is “Nur” (light), then H, the start of “Hikma” (wisdom)! Adam turned the four dials in that order, and the iron door opened with a great creak."
+          },
+          {
+            "id": "story-ancient-library-code-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🤝📚",
+            "illustrationImage": "./assets/illustrations/story-ancient-library-code/chapter-3.jpg",
+            "textAr": "نقل الجميع المخطوطات في سلسلة بشرية إلى الطابق العلوي قبل وصول الماء. وقالت أمينة المكتبة وهي تبتسم: الحارس الأول لم يخفِ كنزًا، بل اختبر من يفكر بهدوء ويلاحظ التفاصيل. ومنذ ذلك اليوم صار آدم وهنا مساعدَي المكتبة، وكتبا على باب القبو: «الذكاء أن تقرأ جيدًا قبل أن تخمّن».",
+            "textEn": "Everyone passed the manuscripts in a human chain to the upper floor before the water arrived. The librarian smiled and said: The first keeper hid no treasure; he tested who thinks calmly and notices details. From that day Adam and Hana became the library's assistants, and wrote on the basement door: “Intelligence is reading carefully before guessing.”"
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-ancient-library-code"
+  },
+  {
+    "id": "story-silent-mirrors-maze",
+    "titleAr": "متاهة المرايا الصامتة",
+    "titleEn": "The Maze of the Silent Mirrors",
+    "descriptionAr": "قصة ألغاز وتفكير منطقي: جود وسامي يدخلان متاهة مرايا في مرصد قديم، ويستخدمان الضوء والظل والصدى للخروج قبل غروب الشمس.",
+    "descriptionEn": "A puzzle and logic story: Joud and Sami enter a mirror maze in an old observatory, using light, shadow, and echo to escape before sunset.",
+    "coverEmoji": "🪞",
+    "coverImage": "./assets/illustrations/story-silent-mirrors-maze/cover.jpg",
+    "ageGroup": "10-12",
+    "readingLevel": "advanced",
+    "language": "both",
+    "category": "قصص المغامرات",
+    "tags": [
+      "الألغاز",
+      "التفكير المنطقي",
+      "العلوم"
+    ],
+    "rewardPoints": 50,
+    "createdAt": 1766800000000,
+    "chapters": [
+      {
+        "id": "story-silent-mirrors-maze-c1",
+        "titleAr": "الجزء الأول: باب لا يفتح إلا بالنور",
+        "titleEn": "Part 1: A Door That Opens Only with Light",
+        "pages": [
+          {
+            "id": "story-silent-mirrors-maze-p1",
+            "pageNumber": 1,
+            "illustrationEmoji": "🔭🌿",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-1.jpg",
+            "textAr": "في حديقة المرصد القديم، وجدت جود وسامي بابًا حجريًا لا مقبض له، وفوقه بلّورة صغيرة باهتة ولوحة تقول: «حين يلمس النور البلّورة، ينفتح الطريق». خلف الباب كانت متاهة من المرايا الطويلة الصامتة، لا يُسمع فيها إلا صوت خطواتهما.",
+            "textEn": "In the old observatory garden, Joud and Sami found a stone door with no handle, a small dull crystal above it, and a plaque saying: “When light touches the crystal, the way will open.” Behind the door lay a maze of tall, silent mirrors, where only their footsteps could be heard."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p2",
+            "pageNumber": 2,
+            "illustrationEmoji": "🪞😵",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-1.jpg",
+            "textAr": "دخلا المتاهة فانعكست صورتاهما في عشرات المرايا، حتى صار كل ممر يشبه الآخر. رسم سامي علامة بالطباشير على مرآة، لكن حين عادا إليها بعد دقائق وجدا العلامة على مرآة أخرى! قالت جود: المرايا تدور ببطء حين لا ننظر إليها، فالعلامات لا تنفع.",
+            "textEn": "They entered the maze and their reflections multiplied in dozens of mirrors, until every passage looked like the others. Sami drew a chalk mark on a mirror, but when they returned minutes later, the mark was on a different mirror! Joud said: The mirrors turn slowly when we are not looking, so marks are useless."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p3",
+            "pageNumber": 3,
+            "illustrationEmoji": "☀️📐",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-1.jpg",
+            "textAr": "رفعت جود رأسها فرأت شعاع شمس يدخل من فتحة في السقف ويسقط على مرآة واحدة. قالت: الشمس لا تكذب. إذا عرفنا زاوية سقوط الشعاع، عرفنا أين سيذهب انعكاسه. أخرج سامي من حقيبته منقلة مدرسية ومسطرة، وبدأ يقيس.",
+            "textEn": "Joud raised her head and saw a sunbeam entering through an opening in the ceiling, falling on one mirror. She said: The sun does not lie. If we know the angle at which the beam falls, we know where its reflection will go. Sami took a school protractor and ruler from his bag and began to measure."
+          }
+        ]
+      },
+      {
+        "id": "story-silent-mirrors-maze-c2",
+        "titleAr": "الجزء الثاني: حسابات في الصمت",
+        "titleEn": "Part 2: Calculations in the Silence",
+        "pages": [
+          {
+            "id": "story-silent-mirrors-maze-p4",
+            "pageNumber": 4,
+            "illustrationEmoji": "📐✏️",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-2.jpg",
+            "textAr": "رسمت جود في دفترها خط الشعاع الداخل وخط انعكاسه، فوجدت أن زاوية السقوط تساوي زاوية الانعكاس دائمًا. قال سامي: إذن نستطيع التنبؤ بمسار النور كما نتنبأ بمسار كرة ترتد عن حائط! لكن البلّورة بعيدة، وبينها وبين الشعاع ثلاث مرايا يجب تدويرها.",
+            "textEn": "Joud drew the incoming beam and its reflection in her notebook and found that the angle of incidence always equals the angle of reflection. Sami said: Then we can predict the light's path, just like a ball bouncing off a wall! But the crystal was far, and three mirrors between it and the beam had to be turned."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p5",
+            "pageNumber": 5,
+            "illustrationEmoji": "🔔👂",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-2.jpg",
+            "textAr": "كانت المرايا ثقيلة لا تدور باليد، لكن بجانب كل مرآة جرس صغير صامت لا يرن. لاحظ سامي أن الجرس يهتز قليلًا حين يصفق بيديه، فقال: الصدى! صفق في الممرات، فعاد الصدى من جهة واحدة أسرع، فعرفا أن خلفها فراغًا واسعًا هو قلب المتاهة.",
+            "textEn": "The mirrors were heavy and would not turn by hand, but beside each stood a small silent bell that never rang. Sami noticed the bell trembled slightly when he clapped, and said: Echo! He clapped in the passages, and the echo returned faster from one side, so they knew a wide space lay beyond it: the heart of the maze."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p6",
+            "pageNumber": 6,
+            "illustrationEmoji": "🧮🪞",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-2.jpg",
+            "textAr": "في قلب المتاهة وجدا عجلات حجرية تدير المرايا الثلاث، وعلى كل عجلة أرقام. حسبت جود الزوايا اللازمة: الأولى ثلاثون درجة، والثانية خمس وأربعون، والثالثة ستون. قال سامي وهو يدير العجلة الأولى: إذا أخطأنا بدرجة واحدة، ضاع الشعاع في مرآة خاطئة.",
+            "textEn": "At the maze's heart they found stone wheels that turned the three mirrors, with numbers on each wheel. Joud calculated the needed angles: the first thirty degrees, the second forty-five, the third sixty. Sami said as he turned the first wheel: If we err by one degree, the beam will be lost in the wrong mirror."
+          }
+        ]
+      },
+      {
+        "id": "story-silent-mirrors-maze-c3",
+        "titleAr": "الجزء الثالث: شعاع يفتح الباب",
+        "titleEn": "Part 3: A Beam That Opens the Door",
+        "pages": [
+          {
+            "id": "story-silent-mirrors-maze-p7",
+            "pageNumber": 7,
+            "illustrationEmoji": "🌇⏳",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-3.jpg",
+            "textAr": "بدأت الشمس تميل نحو الغروب، وصار الشعاع أضعف وأكثر انحدارًا. أعادت جود الحساب بسرعة: تغيّرت زاوية السقوط، فيجب تعديل المرآة الأخيرة إلى خمسين درجة! أدار سامي العجلة وهو يحبس أنفاسه، وقفز الشعاع من مرآة إلى مرآة كسهم من ذهب.",
+            "textEn": "The sun began sinking toward sunset, and the beam grew weaker and more slanted. Joud recalculated quickly: The angle of incidence has changed, so the last mirror must be adjusted to fifty degrees! Sami turned the wheel holding his breath, and the beam leapt from mirror to mirror like a golden arrow."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p8",
+            "pageNumber": 8,
+            "illustrationEmoji": "💎🚪",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-3.jpg",
+            "textAr": "لمس الشعاع البلّورة فتوهجت كنجمة صغيرة، وسُمع صوت حجري عميق، وانفتح الباب الحجري ببطء على حديقة المرصد. خلف الباب وجدا بومة صغيرة كانت محبوسة في المتاهة، فطارت إلى غصنها وهي تصفق بجناحيها فرحًا.",
+            "textEn": "The beam touched the crystal, which glowed like a small star. A deep stone sound rumbled, and the stone door slowly opened onto the observatory garden. Behind the door they found a baby owl that had been trapped in the maze; it flew to its branch, flapping its wings with joy."
+          },
+          {
+            "id": "story-silent-mirrors-maze-p9",
+            "pageNumber": 9,
+            "illustrationEmoji": "🔭⭐",
+            "illustrationImage": "./assets/illustrations/story-silent-mirrors-maze/chapter-3.jpg",
+            "textAr": "في المساء دعاهما حارس المرصد لمشاهدة النجوم بالتلسكوب الكبير، وقال: المتاهة صُنعت لتعلّم الزوار أن الألغاز تُحل بالملاحظة والحساب لا بالقوة. كتبت جود في دفترها: «حين تتوه في المرايا، اتبع النور، واحسب زواياه».",
+            "textEn": "That evening the observatory keeper invited them to watch the stars through the great telescope and said: The maze was built to teach visitors that puzzles are solved by observation and calculation, not by force. Joud wrote in her notebook: “When you are lost among mirrors, follow the light, and calculate its angles.”"
+          }
+        ]
+      }
+    ],
+    "contentVersion": 2,
+    "quizId": "quiz-silent-mirrors-maze"
   }
 ]

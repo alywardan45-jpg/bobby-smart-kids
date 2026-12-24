@@ -1579,5 +1579,662 @@
         "skill": "reading-comprehension"
       }
     ]
+  },
+  {
+    "id": "quiz-bibo-animals",
+    "titleAr": "اختبار قصة بيبو الفيل وأصوات الأصدقاء",
+    "titleEn": "Bibo the Elephant and the Animal Sounds Quiz",
+    "storyId": "story-bibo-animals",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1798070400000,
+    "questions": [
+      {
+        "id": "q-bibo-animals-1",
+        "type": "mcq",
+        "promptAr": "ما صوت القطة؟",
+        "promptEn": "What sound does the cat make?",
+        "optionsAr": [
+          "🐱 مياو مياو",
+          "🐶 هوهو هوهو",
+          "🐸 نقيق نقيق"
+        ],
+        "optionsEn": [
+          "🐱 Meow, meow",
+          "🐶 Woof, woof",
+          "🐸 Ribbit, ribbit"
+        ],
+        "correctAnswer": "🐱 مياو مياو",
+        "explanationAr": "أحسنت! القطة تقول مياو مياو.",
+        "explanationEn": "Well done! The cat says meow, meow.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-bibo-animals-2",
+        "type": "mcq",
+        "promptAr": "من قال: تويت تويت؟",
+        "promptEn": "Who said: tweet, tweet?",
+        "optionsAr": [
+          "🐦 العصفور",
+          "🐘 بيبو",
+          "🐱 القطة"
+        ],
+        "optionsEn": [
+          "🐦 The bird",
+          "🐘 Bibo",
+          "🐱 The cat"
+        ],
+        "correctAnswer": "🐦 العصفور",
+        "explanationAr": "صحيح! العصفور يقول تويت تويت.",
+        "explanationEn": "Correct! The bird says tweet, tweet.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-bibo-animals-3",
+        "type": "mcq",
+        "promptAr": "ما صوت بيبو الفيل؟",
+        "promptEn": "What sound does Bibo the elephant make?",
+        "optionsAr": [
+          "🐘 بووو",
+          "🐶 هوهو",
+          "🐸 نقيق"
+        ],
+        "optionsEn": [
+          "🐘 Toot",
+          "🐶 Woof",
+          "🐸 Ribbit"
+        ],
+        "correctAnswer": "🐘 بووو",
+        "explanationAr": "رائع! بيبو يقول بووو بخرطومه.",
+        "explanationEn": "Great! Bibo says toot with his trunk.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-lulu-colors",
+    "titleAr": "اختبار قصة لولو الفراشة وألوان قوس قزح",
+    "titleEn": "Lulu the Butterfly and the Rainbow Colors Quiz",
+    "storyId": "story-lulu-colors",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1798070400000,
+    "questions": [
+      {
+        "id": "q-lulu-colors-1",
+        "type": "mcq",
+        "promptAr": "ما لون الوردة؟",
+        "promptEn": "What color is the rose?",
+        "optionsAr": [
+          "🔴 أحمر",
+          "🔵 أزرق",
+          "🟢 أخضر"
+        ],
+        "optionsEn": [
+          "🔴 Red",
+          "🔵 Blue",
+          "🟢 Green"
+        ],
+        "correctAnswer": "🔴 أحمر",
+        "explanationAr": "أحسنت! الوردة حمراء.",
+        "explanationEn": "Well done! The rose is red.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-lulu-colors-2",
+        "type": "mcq",
+        "promptAr": "ما لون السماء؟",
+        "promptEn": "What color is the sky?",
+        "optionsAr": [
+          "🔵 أزرق",
+          "🟡 أصفر",
+          "🔴 أحمر"
+        ],
+        "optionsEn": [
+          "🔵 Blue",
+          "🟡 Yellow",
+          "🔴 Red"
+        ],
+        "correctAnswer": "🔵 أزرق",
+        "explanationAr": "صحيح! السماء زرقاء.",
+        "explanationEn": "Correct! The sky is blue.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-lulu-colors-3",
+        "type": "mcq",
+        "promptAr": "ماذا ظهر في السماء بعد المطر؟",
+        "promptEn": "What appeared in the sky after the rain?",
+        "optionsAr": [
+          "🌈 قوس قزح",
+          "🌙 القمر",
+          "⭐ نجمة"
+        ],
+        "optionsEn": [
+          "🌈 A rainbow",
+          "🌙 The moon",
+          "⭐ A star"
+        ],
+        "correctAnswer": "🌈 قوس قزح",
+        "explanationAr": "رائع! ظهر قوس قزح.",
+        "explanationEn": "Great! A rainbow appeared.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-mimo-feelings",
+    "titleAr": "اختبار قصة ميمو الدب ومشاعره",
+    "titleEn": "Mimo the Bear and His Feelings Quiz",
+    "storyId": "story-mimo-feelings",
+    "ageGroup": "4-6",
+    "difficulty": "easy",
+    "rewardPoints": 20,
+    "contentVersion": 1,
+    "createdAt": 1798070400000,
+    "questions": [
+      {
+        "id": "q-mimo-feelings-1",
+        "type": "mcq",
+        "promptAr": "كيف شعر ميمو وهو يلعب بالكرة؟",
+        "promptEn": "How did Mimo feel while playing with the ball?",
+        "optionsAr": [
+          "😊 سعيد",
+          "😢 حزين",
+          "😠 غاضب"
+        ],
+        "optionsEn": [
+          "😊 Happy",
+          "😢 Sad",
+          "😠 Angry"
+        ],
+        "correctAnswer": "😊 سعيد",
+        "explanationAr": "أحسنت! كان ميمو سعيدًا.",
+        "explanationEn": "Well done! Mimo was happy.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-mimo-feelings-2",
+        "type": "mcq",
+        "promptAr": "لماذا حزن ميمو؟",
+        "promptEn": "Why was Mimo sad?",
+        "optionsAr": [
+          "💧 وقعت الكرة في الماء",
+          "🌧️ نزل المطر",
+          "😴 كان نعسانًا"
+        ],
+        "optionsEn": [
+          "💧 The ball fell in the water",
+          "🌧️ It rained",
+          "😴 He was sleepy"
+        ],
+        "correctAnswer": "💧 وقعت الكرة في الماء",
+        "explanationAr": "صحيح! وقعت الكرة في الماء.",
+        "explanationEn": "Correct! The ball fell in the water.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-mimo-feelings-3",
+        "type": "mcq",
+        "promptAr": "ماذا فعل ميمو عندما غضب؟",
+        "promptEn": "What did Mimo do when he was angry?",
+        "optionsAr": [
+          "🌬️ تنفس ببطء وهدأ",
+          "🏃 ركض بعيدًا",
+          "🧱 كسر المكعبات"
+        ],
+        "optionsEn": [
+          "🌬️ He breathed slowly and calmed down",
+          "🏃 He ran away",
+          "🧱 He broke the blocks"
+        ],
+        "correctAnswer": "🌬️ تنفس ببطء وهدأ",
+        "explanationAr": "رائع! التنفس يساعدنا على الهدوء.",
+        "explanationEn": "Great! Breathing helps us calm down.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-rainbow-bridge",
+    "titleAr": "اختبار قصة الأميرة سلمى وجسر قوس قزح",
+    "titleEn": "Princess Salma and the Rainbow Bridge Quiz",
+    "storyId": "story-rainbow-bridge",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1798120660356,
+    "questions": [
+      {
+        "id": "q-rainbow-bridge-1",
+        "type": "mcq",
+        "promptAr": "لماذا صار جسر قوس قزح رماديًا؟",
+        "promptEn": "Why did the Rainbow Bridge turn gray?",
+        "optionsAr": [
+          "⛈️ لأن العاصفة غسلت ألوانه بالمطر",
+          "🌙 لأن الليل جاء مبكرًا",
+          "🐰 لأن الأرانب أخذت الألوان"
+        ],
+        "optionsEn": [
+          "⛈️ Because the storm washed its colors away with rain",
+          "🌙 Because night came early",
+          "🐰 Because the rabbits took the colors"
+        ],
+        "correctAnswer": "⛈️ لأن العاصفة غسلت ألوانه بالمطر",
+        "explanationAr": "أحسنت! المطر غسل ألوان الجسر كلها.",
+        "explanationEn": "Well done! The rain washed away all the bridge's colors.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-rainbow-bridge-2",
+        "type": "mcq",
+        "promptAr": "كيف حصلت سلمى على اللون الأزرق؟",
+        "promptEn": "How did Salma get the blue color?",
+        "optionsAr": [
+          "🐟 حررت سمكة صغيرة عالقة بين الحجارة",
+          "🎨 اشترته من السوق",
+          "☁️ أخذته من غيمة"
+        ],
+        "optionsEn": [
+          "🐟 She freed a little fish stuck between the stones",
+          "🎨 She bought it at the market",
+          "☁️ She took it from a cloud"
+        ],
+        "correctAnswer": "🐟 حررت سمكة صغيرة عالقة بين الحجارة",
+        "explanationAr": "صحيح! السمكة شكرتها بقطرة زرقاء صافية.",
+        "explanationEn": "Correct! The fish thanked her with a clear blue drop.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-rainbow-bridge-3",
+        "type": "mcq",
+        "promptAr": "ماذا تعلمت سلمى في نهاية القصة؟",
+        "promptEn": "What did Salma learn at the end?",
+        "optionsAr": [
+          "💛 أجمل الألوان هي التي نتشاركها مع الأصدقاء",
+          "🎨 الرسم وحيدًا هو الأفضل دائمًا",
+          "🌧️ المطر يصنع قوس قزح وحده"
+        ],
+        "optionsEn": [
+          "💛 The loveliest colors are the ones we share with friends",
+          "🎨 Painting alone is always best",
+          "🌧️ Rain makes a rainbow all by itself"
+        ],
+        "correctAnswer": "💛 أجمل الألوان هي التي نتشاركها مع الأصدقاء",
+        "explanationAr": "رائع! الصداقة تصنع أقوى الجسور.",
+        "explanationEn": "Great! Friendship builds the strongest bridges.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-crystal-lake",
+    "titleAr": "اختبار قصة الأميرة نورا وبحيرة الكريستال",
+    "titleEn": "Princess Noura and the Crystal Lake Quiz",
+    "storyId": "story-crystal-lake",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1798120660356,
+    "questions": [
+      {
+        "id": "q-crystal-lake-1",
+        "type": "mcq",
+        "promptAr": "ماذا حدث للجرس الكريستالي؟",
+        "promptEn": "What happened to the crystal bell?",
+        "optionsAr": [
+          "💔 اصطدمت قدم نورا به فظهر فيه شرخ",
+          "🌊 سقط في البحيرة وغرق",
+          "🦢 أخذته بجعة وطارت به"
+        ],
+        "optionsEn": [
+          "💔 Noura's foot bumped it and it cracked",
+          "🌊 It fell into the lake and sank",
+          "🦢 A swan took it and flew away"
+        ],
+        "correctAnswer": "💔 اصطدمت قدم نورا به فظهر فيه شرخ",
+        "explanationAr": "أحسنت! نورا كسرت الجرس وهي تركض خلف الفراشة.",
+        "explanationEn": "Well done! Noura cracked the bell while chasing the butterfly.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-crystal-lake-2",
+        "type": "mcq",
+        "promptAr": "ماذا قال طمطم السلحفاة لنورا؟",
+        "promptEn": "What did Tamtam the turtle tell Noura?",
+        "optionsAr": [
+          "🐢 الحقيقة خفيفة، جرّبي أن تقوليها",
+          "🙈 اخفي السر دائمًا",
+          "🍃 أصلحي الجرس بالعسل"
+        ],
+        "optionsEn": [
+          "🐢 The truth is light; try saying it",
+          "🙈 Always hide the secret",
+          "🍃 Fix the bell with honey"
+        ],
+        "correctAnswer": "🐢 الحقيقة خفيفة، جرّبي أن تقوليها",
+        "explanationAr": "صحيح! كلام طمطم شجع نورا على قول الحقيقة.",
+        "explanationEn": "Correct! Tamtam's words encouraged Noura to tell the truth.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-crystal-lake-3",
+        "type": "mcq",
+        "promptAr": "كيف أُصلح الجرس في النهاية؟",
+        "promptEn": "How was the bell mended in the end?",
+        "optionsAr": [
+          "🧵 خاطوا الشرخ بخيط ذهبي رفيع",
+          "🍯 لصقوه بالعسل والأوراق",
+          "✨ اشترت الملكة جرسًا جديدًا"
+        ],
+        "optionsEn": [
+          "🧵 They sewed the crack with a fine golden thread",
+          "🍯 They glued it with honey and leaves",
+          "✨ The Queen bought a new bell"
+        ],
+        "correctAnswer": "🧵 خاطوا الشرخ بخيط ذهبي رفيع",
+        "explanationAr": "رائع! صار الجرس أجمل بخطه الذهبي.",
+        "explanationEn": "Great! The bell became lovelier with its golden line.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-flying-library",
+    "titleAr": "اختبار قصة الأميرة دانة والمكتبة الطائرة",
+    "titleEn": "Princess Dana and the Flying Library Quiz",
+    "storyId": "story-flying-library",
+    "ageGroup": "7-9",
+    "difficulty": "medium",
+    "rewardPoints": 30,
+    "contentVersion": 1,
+    "createdAt": 1798120660356,
+    "questions": [
+      {
+        "id": "q-flying-library-1",
+        "type": "mcq",
+        "promptAr": "لماذا لم تستطع المكتبة الطائرة أن تطير؟",
+        "promptEn": "Why could the Flying Library not fly?",
+        "optionsAr": [
+          "📄 لأن صفحات كتبها صارت فارغة بلا حكايات",
+          "🪽 لأن أجنحتها مكسورة",
+          "🌧️ لأن المطر كان شديدًا"
+        ],
+        "optionsEn": [
+          "📄 Because its book pages were blank, with no stories",
+          "🪽 Because its wings were broken",
+          "🌧️ Because the rain was heavy"
+        ],
+        "correctAnswer": "📄 لأن صفحات كتبها صارت فارغة بلا حكايات",
+        "explanationAr": "أحسنت! المكتبة تحتاج الحكايات لتطير.",
+        "explanationEn": "Well done! The library needs stories to fly.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-flying-library-2",
+        "type": "mcq",
+        "promptAr": "ماذا قالت البومة بص بص لدانة؟",
+        "promptEn": "What did Basbas the owl tell Dana?",
+        "optionsAr": [
+          "🦉 الحكايات تنمو عندما نتشاركها مع الأصدقاء",
+          "📚 اقرئي وحدك كل يوم",
+          "🔇 لا تقرئي بصوت عالٍ أبدًا"
+        ],
+        "optionsEn": [
+          "🦉 Stories grow when we share them with friends",
+          "📚 Read alone every day",
+          "🔇 Never read aloud"
+        ],
+        "correctAnswer": "🦉 الحكايات تنمو عندما نتشاركها مع الأصدقاء",
+        "explanationAr": "صحيح! صوت واحد لم يكن كافيًا.",
+        "explanationEn": "Correct! One voice was not enough.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-flying-library-3",
+        "type": "mcq",
+        "promptAr": "كيف امتلأ الكتاب الأخير الفارغ؟",
+        "promptEn": "How did the last blank book fill up?",
+        "optionsAr": [
+          "🐉 روى زوزو التنين الصغير حكايته الخجولة",
+          "✨ سقط عليه غبار النجوم",
+          "👑 كتبت دانة فيه وحدها"
+        ],
+        "optionsEn": [
+          "🐉 Zuzu the baby dragon told his shy little story",
+          "✨ Stardust fell on it",
+          "👑 Dana wrote in it alone"
+        ],
+        "correctAnswer": "🐉 روى زوزو التنين الصغير حكايته الخجولة",
+        "explanationAr": "رائع! كل صوت له مكان في الكتاب.",
+        "explanationEn": "Great! Every voice has a place in the book.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-island-seven-winds",
+    "titleAr": "اختبار قصة جزيرة الرياح السبع",
+    "titleEn": "The Island of the Seven Winds Quiz",
+    "storyId": "story-island-seven-winds",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766800000000,
+    "questions": [
+      {
+        "id": "q-island-seven-winds-1",
+        "type": "mcq",
+        "promptAr": "كيف عرف فارس ودانة ترتيب فتح أشرعة الأبراج؟",
+        "promptEn": "How did Fares and Dana know the order for opening the tower sails?",
+        "optionsAr": [
+          "🎐 من نغمات الأجراس الهوائية التي تصعد من الأعمق إلى الأعلى",
+          "🧭 من إبرة البوصلة التي أشارت إلى كل برج بالدور",
+          "📖 من خريطة مكتوب عليها الترتيب كاملًا"
+        ],
+        "optionsEn": [
+          "🎐 From the wind chimes' notes rising from deepest to highest",
+          "🧭 From the compass needle pointing at each tower in turn",
+          "📖 From a map with the full order written on it"
+        ],
+        "correctAnswer": "🎐 من نغمات الأجراس الهوائية التي تصعد من الأعمق إلى الأعلى",
+        "explanationAr": "أحسنت! أصغيا إلى الأجراس فكانت نغماتها كسلّم موسيقي يدل على الترتيب.",
+        "explanationEn": "Well done! They listened to the chimes, whose notes formed a musical scale showing the order.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-island-seven-winds-2",
+        "type": "mcq",
+        "promptAr": "لماذا رفضت دانة فتح شراع برج الشمس قبل برج النجمة؟",
+        "promptEn": "Why did Dana refuse to open the Sun Tower sail before the Star Tower?",
+        "optionsAr": [
+          "⛈️ لأن عكس الترتيب يجعل الرياح تصطدم وتصنع عاصفة",
+          "🌙 لأن برج الشمس لا يُفتح إلا في الليل",
+          "🔒 لأن حبل برج الشمس كان مقطوعًا"
+        ],
+        "optionsEn": [
+          "⛈️ Because reversing the order would make the winds collide and create a storm",
+          "🌙 Because the Sun Tower can only be opened at night",
+          "🔒 Because the Sun Tower's rope was cut"
+        ],
+        "correctAnswer": "⛈️ لأن عكس الترتيب يجعل الرياح تصطدم وتصنع عاصفة",
+        "explanationAr": "صحيح! نغمة الشمس كانت الأعلى والأقوى، فهي الأخيرة في الترتيب.",
+        "explanationEn": "Correct! The sun's note was the highest and strongest, so it came last.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-island-seven-winds-3",
+        "type": "mcq",
+        "promptAr": "ما الدرس الذي كتبه فارس في دفتر الجدة؟",
+        "promptEn": "What lesson did Fares write in the grandmother's notebook?",
+        "optionsAr": [
+          "💨 الريح القوية تبدأ بنسمة صغيرة لمن يصغي ويلاحظ",
+          "🪁 الطائرات الورقية تطير وحدها دون ريح",
+          "⛵ القوارب لا تحتاج إلى أشرعة أبدًا"
+        ],
+        "optionsEn": [
+          "💨 A strong wind begins with a small breeze for those who listen and observe",
+          "🪁 Kites fly by themselves without wind",
+          "⛵ Boats never need sails"
+        ],
+        "correctAnswer": "💨 الريح القوية تبدأ بنسمة صغيرة لمن يصغي ويلاحظ",
+        "explanationAr": "رائع! الإصغاء والملاحظة هما بداية كل إنجاز كبير.",
+        "explanationEn": "Great! Listening and observing are the start of every great achievement.",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-ancient-library-code",
+    "titleAr": "اختبار قصة شفرة المكتبة العتيقة",
+    "titleEn": "The Code of the Ancient Library Quiz",
+    "storyId": "story-ancient-library-code",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766800000000,
+    "questions": [
+      {
+        "id": "q-ancient-library-code-1",
+        "type": "mcq",
+        "promptAr": "ما التلميح المحفور على اللوحة الحجرية بجانب باب القبو؟",
+        "promptEn": "What hint was carved on the stone plaque beside the basement door?",
+        "optionsAr": [
+          "📖 من يقرأ عناوين الرف الأول يجد مفتاحه",
+          "🔢 الأرقام السرية مكتوبة تحت الدرج",
+          "🗝️ المفتاح مخبأ داخل أسمك كتاب"
+        ],
+        "optionsEn": [
+          "📖 Whoever reads the titles of the first shelf will find its key",
+          "🔢 The secret numbers are written under the stairs",
+          "🗝️ The key is hidden inside the thickest book"
+        ],
+        "correctAnswer": "📖 من يقرأ عناوين الرف الأول يجد مفتاحه",
+        "explanationAr": "أحسنت! الحل كان في قراءة عناوين الكتب الأربعة على الرف الأول.",
+        "explanationEn": "Well done! The solution was in reading the four book titles on the first shelf.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-ancient-library-code-2",
+        "type": "mcq",
+        "promptAr": "كيف رتّب آدم وهنا الحروف أخيرًا لفتح الباب؟",
+        "promptEn": "How did Adam and Hana finally order the letters to open the door?",
+        "optionsAr": [
+          "📚 بحسب سماكة الكتب من الأرقّ إلى الأسمك",
+          "🌈 بحسب ألوان قوس قزح من الأحمر إلى الأزرق",
+          "🔤 بحسب الترتيب الأبجدي للحروف"
+        ],
+        "optionsEn": [
+          "📚 By the books' thickness, from thinnest to thickest",
+          "🌈 By rainbow colors, from red to blue",
+          "🔤 By the alphabetical order of the letters"
+        ],
+        "correctAnswer": "📚 بحسب سماكة الكتب من الأرقّ إلى الأسمك",
+        "explanationAr": "صحيح! جرّبا الألوان أولًا، ثم اكتشفا أن السماكة هي الترتيب الصحيح.",
+        "explanationEn": "Correct! They tried colors first, then discovered thickness was the right order.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-ancient-library-code-3",
+        "type": "mcq",
+        "promptAr": "ماذا كانت تعني حروف الشفرة «ن، و، ر، ح»؟",
+        "promptEn": "What did the code letters N, W, R, H mean?",
+        "optionsAr": [
+          "💡 نور الحكمة",
+          "🌊 نهر وحيد",
+          "📖 نور الحروف فقط دون معنى آخر"
+        ],
+        "optionsEn": [
+          "💡 The Light of Wisdom (Nur al-Hikma)",
+          "🌊 A lonely river",
+          "📖 Light of letters only, with no other meaning"
+        ],
+        "correctAnswer": "💡 نور الحكمة",
+        "explanationAr": "رائع! «نور» ثم «ح» بداية كلمة «حكمة».",
+        "explanationEn": "Great! “Nur” (light) then H, the start of “Hikma” (wisdom).",
+        "skill": "reading-comprehension"
+      }
+    ]
+  },
+  {
+    "id": "quiz-silent-mirrors-maze",
+    "titleAr": "اختبار قصة متاهة المرايا الصامتة",
+    "titleEn": "The Maze of the Silent Mirrors Quiz",
+    "storyId": "story-silent-mirrors-maze",
+    "ageGroup": "10-12",
+    "difficulty": "hard",
+    "rewardPoints": 40,
+    "contentVersion": 1,
+    "createdAt": 1766800000000,
+    "questions": [
+      {
+        "id": "q-silent-mirrors-maze-1",
+        "type": "mcq",
+        "promptAr": "لماذا لم تنفع علامة الطباشير التي رسمها سامي؟",
+        "promptEn": "Why was Sami's chalk mark useless?",
+        "optionsAr": [
+          "🪞 لأن المرايا تدور ببطء حين لا ينظران إليها",
+          "🌧️ لأن المطر غسل الطباشير",
+          "🦉 لأن البومة مسحت العلامة بجناحها"
+        ],
+        "optionsEn": [
+          "🪞 Because the mirrors turn slowly when they are not looking",
+          "🌧️ Because rain washed the chalk away",
+          "🦉 Because the owl wiped the mark with its wing"
+        ],
+        "correctAnswer": "🪞 لأن المرايا تدور ببطء حين لا ينظران إليها",
+        "explanationAr": "أحسنت! المرايا المتحركة جعلت كل الممرات متشابهة.",
+        "explanationEn": "Well done! The moving mirrors made every passage look the same.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-silent-mirrors-maze-2",
+        "type": "mcq",
+        "promptAr": "ما القاعدة العلمية التي اكتشفتها جود عن انعكاس الضوء؟",
+        "promptEn": "What scientific rule did Joud discover about light reflection?",
+        "optionsAr": [
+          "📐 زاوية السقوط تساوي زاوية الانعكاس دائمًا",
+          "☀️ الضوء يسير في خطوط منحنية داخل المرايا",
+          "🪞 المرآة الكبيرة تعكس ضوءًا أسرع من الصغيرة"
+        ],
+        "optionsEn": [
+          "📐 The angle of incidence always equals the angle of reflection",
+          "☀️ Light travels in curved lines inside mirrors",
+          "🪞 A big mirror reflects light faster than a small one"
+        ],
+        "correctAnswer": "📐 زاوية السقوط تساوي زاوية الانعكاس دائمًا",
+        "explanationAr": "صحيح! بهذه القاعدة تنبآ بمسار الشعاع من مرآة إلى مرآة.",
+        "explanationEn": "Correct! With this rule they predicted the beam's path from mirror to mirror.",
+        "skill": "reading-comprehension"
+      },
+      {
+        "id": "q-silent-mirrors-maze-3",
+        "type": "mcq",
+        "promptAr": "لماذا عدّلت جود زاوية المرآة الأخيرة إلى خمسين درجة؟",
+        "promptEn": "Why did Joud adjust the last mirror's angle to fifty degrees?",
+        "optionsAr": [
+          "🌇 لأن الشمس مالت نحو الغروب فتغيّرت زاوية سقوط الشعاع",
+          "🔔 لأن الجرس الصامت اهتز فحرّك المرآة",
+          "🧮 لأنها أخطأت في الحساب الأول عمدًا"
+        ],
+        "optionsEn": [
+          "🌇 Because the sun sank toward sunset, changing the beam's angle of incidence",
+          "🔔 Because the silent bell trembled and moved the mirror",
+          "🧮 Because she had deliberately made a mistake in her first calculation"
+        ],
+        "correctAnswer": "🌇 لأن الشمس مالت نحو الغروب فتغيّرت زاوية سقوط الشعاع",
+        "explanationAr": "رائع! ملاحظة تغيّر الشمس وإعادة الحساب أنقذتا الشعاع.",
+        "explanationEn": "Great! Noticing the sun's change and recalculating saved the beam.",
+        "skill": "reading-comprehension"
+      }
+    ]
   }
 ]
