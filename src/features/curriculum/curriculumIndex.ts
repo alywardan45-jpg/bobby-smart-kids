@@ -34,10 +34,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 1: Who Am I?",
         "lessons": [
           {
-            "id": "eg-kg1-t1-ar-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-ar-l1",
+            "titleAr": "أنا مميز: حرف الألف",
+            "titleEn": "I Am Special: Letter Alif",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l2",
+            "titleAr": "حرف الميم",
+            "titleEn": "Letter Meem",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l3",
+            "titleAr": "مشاعري وأصدقائي",
+            "titleEn": "My Feelings and Friends",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l4",
+            "titleAr": "أسرتي: حرف الباء",
+            "titleEn": "My Family: Letter Baa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l5",
+            "titleAr": "حرف الفاء",
+            "titleEn": "Letter Faa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l6",
+            "titleAr": "أفراد أسرتي",
+            "titleEn": "My Family Members",
+            "status": "complete"
           }
         ]
       },
@@ -47,16 +77,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 2: The World Around Me",
         "lessons": [
           {
-            "id": "eg-kg1-t1-ar-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-ar-l7",
+            "titleAr": "عالمي الصغير: حرف النون",
+            "titleEn": "My Small World: Letter Noon",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l8",
+            "titleAr": "حرف اللام",
+            "titleEn": "Letter Laam",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l9",
+            "titleAr": "حرف الحاء",
+            "titleEn": "Letter Haa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l10",
+            "titleAr": "عالمي الكبير: حرف الراء",
+            "titleEn": "My Big World: Letter Raa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l11",
+            "titleAr": "حرف التاء",
+            "titleEn": "Letter Taa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ar-l12",
+            "titleAr": "حرف السين",
+            "titleEn": "Letter Seen",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "تواصل — رياض الأطفال (تعليم 2.0) + المكتبة الإلكترونية للوزارة",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -73,10 +133,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 3: How the World Works",
         "lessons": [
           {
-            "id": "eg-kg1-t2-ar-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-ar-l1",
+            "titleAr": "الطبيعة: حرف الجيم",
+            "titleEn": "Nature: Letter Jeem",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l2",
+            "titleAr": "حرف الزاي",
+            "titleEn": "Letter Zay",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l3",
+            "titleAr": "حرف الدال",
+            "titleEn": "Letter Daal",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l4",
+            "titleAr": "حرف القاف",
+            "titleEn": "Letter Qaaf",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l5",
+            "titleAr": "حرف الطاء",
+            "titleEn": "Letter Ṭaa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l6",
+            "titleAr": "حرف الشين",
+            "titleEn": "Letter Sheen",
+            "status": "complete"
           }
         ]
       },
@@ -86,16 +176,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 4: Communication",
         "lessons": [
           {
-            "id": "eg-kg1-t2-ar-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-ar-l7",
+            "titleAr": "أعبر: حرف الذال",
+            "titleEn": "I Express Myself: Letter Thaal",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l8",
+            "titleAr": "حرف العين",
+            "titleEn": "Letter Ain",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l9",
+            "titleAr": "حرف الخاء",
+            "titleEn": "Letter Khaa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l10",
+            "titleAr": "حرفا الصاد والضاد",
+            "titleEn": "Letters Saad and Daad",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l11",
+            "titleAr": "حرفا الكاف والثاء",
+            "titleEn": "Letters Kaaf and Thaa",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ar-l12",
+            "titleAr": "حروف ي هـ غ ظ و",
+            "titleEn": "Letters Yaa, Haa, Ghain, Zaa and Waaw",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "تواصل — رياض الأطفال (تعليم 2.0) + المكتبة الإلكترونية للوزارة",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -112,10 +232,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 1: Who Am I?",
         "lessons": [
           {
-            "id": "eg-kg1-t1-ma-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-ma-l1",
+            "titleAr": "الأعداد 1 و2",
+            "titleEn": "Numbers 1 and 2",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l2",
+            "titleAr": "العدد 3",
+            "titleEn": "Number 3",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l3",
+            "titleAr": "دائرة ومثلث",
+            "titleEn": "Circle and Triangle",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l4",
+            "titleAr": "العدد 4 والمربع",
+            "titleEn": "Number 4 and the Square",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l5",
+            "titleAr": "العدد 5",
+            "titleEn": "Number 5",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l6",
+            "titleAr": "الألوان",
+            "titleEn": "Colors",
+            "status": "complete"
           }
         ]
       },
@@ -125,16 +275,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 2: The World Around Me",
         "lessons": [
           {
-            "id": "eg-kg1-t1-ma-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-ma-l7",
+            "titleAr": "أكبر وأصغر",
+            "titleEn": "Bigger and Smaller",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l8",
+            "titleAr": "أطول وأقصر",
+            "titleEn": "Longer and Shorter",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l9",
+            "titleAr": "فرز حسب اللون",
+            "titleEn": "Sorting by Color",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l10",
+            "titleAr": "فرز حسب الشكل",
+            "titleEn": "Sorting by Shape",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l11",
+            "titleAr": "أنماط جميلة",
+            "titleEn": "Beautiful Patterns",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-ma-l12",
+            "titleAr": "أعدّ من 1 إلى 5 مراجعة",
+            "titleEn": "Counting 1 to 5 Review",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "اكتشف — كراس الرياضيات رياض الأطفال (تعليم 2.0)",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -151,10 +331,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 3: How the World Works",
         "lessons": [
           {
-            "id": "eg-kg1-t2-ma-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-ma-l1",
+            "titleAr": "العدد 6",
+            "titleEn": "Number 6",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l2",
+            "titleAr": "العدد 7",
+            "titleEn": "Number 7",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l3",
+            "titleAr": "العدد 8",
+            "titleEn": "Number 8",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l4",
+            "titleAr": "العدد 9",
+            "titleEn": "Number 9",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l5",
+            "titleAr": "العدد 10",
+            "titleEn": "Number 10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l6",
+            "titleAr": "الصفر",
+            "titleEn": "Zero",
+            "status": "complete"
           }
         ]
       },
@@ -164,16 +374,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 4: Communication",
         "lessons": [
           {
-            "id": "eg-kg1-t2-ma-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-ma-l7",
+            "titleAr": "قبل وبعد",
+            "titleEn": "Before and After",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l8",
+            "titleAr": "أكثر وأقل",
+            "titleEn": "More and Less",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l9",
+            "titleAr": "جمع بالصور حتى 5",
+            "titleEn": "Adding with Pictures up to 5",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l10",
+            "titleAr": "طرح بالصور",
+            "titleEn": "Subtracting with Pictures",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l11",
+            "titleAr": "الميزان: ثقيل وخفيف",
+            "titleEn": "The Scale: Heavy and Light",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-ma-l12",
+            "titleAr": "أيام الأسبوع",
+            "titleEn": "Days of the Week",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "اكتشف — كراس الرياضيات رياض الأطفال (تعليم 2.0)",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -186,33 +426,107 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-kg1-t1-en-u1",
-        "titleAr": "المحور الأول: من أكون؟",
-        "titleEn": "Theme 1: Who Am I?",
+        "titleAr": "هذا أنا!",
+        "titleEn": "It's me!",
         "lessons": [
           {
-            "id": "eg-kg1-t1-en-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-en-l1",
+            "titleAr": "مرحبًا! أنا اسمي...",
+            "titleEn": "Hello! My name is...",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l2",
+            "titleAr": "مشاعري",
+            "titleEn": "My feelings",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l3",
+            "titleAr": "الألوان",
+            "titleEn": "Colors",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-kg1-t1-en-u2",
-        "titleAr": "المحور الثاني: العالم من حولي",
-        "titleEn": "Theme 2: The World Around Me",
+        "titleAr": "جسمي",
+        "titleEn": "My body",
         "lessons": [
           {
-            "id": "eg-kg1-t1-en-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t1-en-l4",
+            "titleAr": "وجهي",
+            "titleEn": "My face",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l5",
+            "titleAr": "جسمي",
+            "titleEn": "My body",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l6",
+            "titleAr": "حواسي",
+            "titleEn": "My senses",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg1-t1-en-u3",
+        "titleAr": "فصلي",
+        "titleEn": "My class",
+        "lessons": [
+          {
+            "id": "eg-kg1-t1-en-l7",
+            "titleAr": "أدوات المدرسة",
+            "titleEn": "School things",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l8",
+            "titleAr": "في فصلي",
+            "titleEn": "In my class",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l9",
+            "titleAr": "الأرقام 1-5",
+            "titleEn": "Numbers 1-5",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg1-t1-en-u4",
+        "titleAr": "عائلتي",
+        "titleEn": "My family",
+        "lessons": [
+          {
+            "id": "eg-kg1-t1-en-l10",
+            "titleAr": "عائلتي",
+            "titleEn": "My family",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l11",
+            "titleAr": "طعام نزهة العائلة",
+            "titleEn": "Family picnic food",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t1-en-l12",
+            "titleAr": "أحب عائلتي (مراجعة)",
+            "titleEn": "I love my family",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "Connect KG (تعليم 2.0) — عناوين الوحدات موثقة؛ كتب الإنجليزية المطوّرة 2025/2026 تحتاج تحققًا من عناوينها",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -225,33 +539,107 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-kg1-t2-en-u1",
-        "titleAr": "المحور الثالث: كيف يعمل العالم؟",
-        "titleEn": "Theme 3: How the World Works",
+        "titleAr": "طعامي",
+        "titleEn": "My food",
         "lessons": [
           {
-            "id": "eg-kg1-t2-en-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-en-l1",
+            "titleAr": "طعام لذيذ",
+            "titleEn": "Yummy food",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l2",
+            "titleAr": "الفواكه",
+            "titleEn": "Fruits",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l3",
+            "titleAr": "الخضروات",
+            "titleEn": "Vegetables",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-kg1-t2-en-u2",
-        "titleAr": "المحور الرابع: التواصل",
-        "titleEn": "Theme 4: Communication",
+        "titleAr": "هيا نزور حديقة الحيوان",
+        "titleEn": "Let's visit the zoo",
         "lessons": [
           {
-            "id": "eg-kg1-t2-en-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg1-t2-en-l4",
+            "titleAr": "حيوانات حديقة الحيوان",
+            "titleEn": "Zoo animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l5",
+            "titleAr": "حيوانات المزرعة",
+            "titleEn": "Farm animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l6",
+            "titleAr": "أصوات الحيوانات",
+            "titleEn": "Animal sounds",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg1-t2-en-u3",
+        "titleAr": "هيا نتسوق",
+        "titleEn": "Let's go shopping",
+        "lessons": [
+          {
+            "id": "eg-kg1-t2-en-l7",
+            "titleAr": "في المتجر",
+            "titleEn": "At the shop",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l8",
+            "titleAr": "الملابس",
+            "titleEn": "Clothes",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l9",
+            "titleAr": "الأرقام 6-10",
+            "titleEn": "Numbers 6-10",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg1-t2-en-u4",
+        "titleAr": "ألعابي",
+        "titleEn": "My toys",
+        "lessons": [
+          {
+            "id": "eg-kg1-t2-en-l10",
+            "titleAr": "ألعابي",
+            "titleEn": "My toys",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l11",
+            "titleAr": "العب معي",
+            "titleEn": "Play with me",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg1-t2-en-l12",
+            "titleAr": "لعبتي المفضلة (مراجعة)",
+            "titleEn": "My favorite toy",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "Connect KG (تعليم 2.0) — عناوين الوحدات موثقة؛ كتب الإنجليزية المطوّرة 2025/2026 تحتاج تحققًا من عناوينها",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -268,10 +656,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 1: Who Am I?",
         "lessons": [
           {
-            "id": "eg-kg2-t1-ar-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-ar-l1",
+            "titleAr": "أنا مميز: حرفا أ وم بالحركات",
+            "titleEn": "I Am Special: أ and م with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l2",
+            "titleAr": "كلمات شائعة: أنا وهو وهي وفي",
+            "titleEn": "Common Words: أنا, هو, هي and في",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l3",
+            "titleAr": "حروف اسمي وأصدقائي",
+            "titleEn": "The Letters of My Name and My Friends",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l4",
+            "titleAr": "أسرتي: حرفا ب وف بالحركات",
+            "titleEn": "My Family: ب and ف with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l5",
+            "titleAr": "المد بالألف",
+            "titleEn": "Long Vowel: المد بالألف",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l6",
+            "titleAr": "كلمات شائعة: أبي وأمي وأخي وأختي",
+            "titleEn": "Common Words: My Dad, Mum, Brother and Sister",
+            "status": "complete"
           }
         ]
       },
@@ -281,16 +699,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 2: The World Around Me",
         "lessons": [
           {
-            "id": "eg-kg2-t1-ar-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-ar-l7",
+            "titleAr": "عالمي الصغير: حروف ن ول وح بالحركات",
+            "titleEn": "My Little World: ن, ل and ح with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l8",
+            "titleAr": "المد بالواو",
+            "titleEn": "Long Vowel: المد بالواو",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l9",
+            "titleAr": "تحليل كلمة من ثلاثة حروف",
+            "titleEn": "Breaking a Three-Letter Word Apart",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l10",
+            "titleAr": "عالمي الكبير: حروف ر وت وس بالحركات",
+            "titleEn": "My Big World: ر, ت and س with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l11",
+            "titleAr": "المد بالياء",
+            "titleEn": "Long Vowel: المد بالياء",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ar-l12",
+            "titleAr": "جملة قصيرة: أنا أحب",
+            "titleEn": "A Short Sentence: أنا أحب",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "تواصل — رياض الأطفال (تعليم 2.0) + المكتبة الإلكترونية للوزارة",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -307,10 +755,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 3: How the World Works",
         "lessons": [
           {
-            "id": "eg-kg2-t2-ar-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-ar-l1",
+            "titleAr": "الطبيعة: حروف ج وز ود بالحركات",
+            "titleEn": "Nature: ج, ز and د with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l2",
+            "titleAr": "حروف ق وط وش بالحركات",
+            "titleEn": "Letters ق, ط and ش with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l3",
+            "titleAr": "التاء المربوطة والتاء المفتوحة",
+            "titleEn": "Tied Ta and Open Ta: ة and ت",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l4",
+            "titleAr": "حروف ذ وع وخ بالحركات",
+            "titleEn": "Letters ذ, ع and خ with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l5",
+            "titleAr": "حروف ص وض وك وث بالحركات",
+            "titleEn": "Letters ص, ض, ك and ث with Short Vowels",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l6",
+            "titleAr": "حروف ي وهـ وغ وظ وو بالحركات",
+            "titleEn": "Letters ي, هـ, غ, ظ and و with Short Vowels",
+            "status": "complete"
           }
         ]
       },
@@ -320,16 +798,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 4: Communication",
         "lessons": [
           {
-            "id": "eg-kg2-t2-ar-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-ar-l7",
+            "titleAr": "أعبر: مشاعري في جملة",
+            "titleEn": "I Express: My Feelings in a Sentence",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l8",
+            "titleAr": "التنوين ببساطة",
+            "titleEn": "Tanween Made Simple",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l9",
+            "titleAr": "كلمات شائعة: هذا وهذه وهنا وهناك",
+            "titleEn": "Common Words: هذا, هذه, هنا and هناك",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l10",
+            "titleAr": "التفاعل: أقرأ كلمات",
+            "titleEn": "Interaction: I Read Words",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l11",
+            "titleAr": "أقرأ جملة قصيرة",
+            "titleEn": "I Read a Short Sentence",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ar-l12",
+            "titleAr": "قصتي الصغيرة مع بوبي",
+            "titleEn": "My Little Story with Bobby",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "تواصل — رياض الأطفال (تعليم 2.0) + المكتبة الإلكترونية للوزارة",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -346,10 +854,40 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 1: Who Am I?",
         "lessons": [
           {
-            "id": "eg-kg2-t1-ma-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-ma-l1",
+            "titleAr": "مراجعة الأعداد 1-10",
+            "titleEn": "Reviewing Numbers 1-10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l2",
+            "titleAr": "الأعداد 11-15",
+            "titleEn": "Numbers 11-15",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l3",
+            "titleAr": "الأعداد 16-20",
+            "titleEn": "Numbers 16-20",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l4",
+            "titleAr": "الأشكال وأضلاعها",
+            "titleEn": "Shapes and Their Sides",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l5",
+            "titleAr": "مقارنة الأعداد: أكبر وأصغر",
+            "titleEn": "Comparing Numbers: Bigger and Smaller",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l6",
+            "titleAr": "ترتيب الأعداد",
+            "titleEn": "Ordering Numbers",
+            "status": "complete"
           }
         ]
       },
@@ -359,16 +897,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 2: The World Around Me",
         "lessons": [
           {
-            "id": "eg-kg2-t1-ma-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-ma-l7",
+            "titleAr": "أنماط أصعب",
+            "titleEn": "Harder Patterns",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l8",
+            "titleAr": "رسم بياني بالصور",
+            "titleEn": "Picture Graph",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l9",
+            "titleAr": "جمع حتى 10",
+            "titleEn": "Adding Up to 10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l10",
+            "titleAr": "طرح حتى 10",
+            "titleEn": "Subtracting Up to 10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l11",
+            "titleAr": "آحاد وعشرات ببساطة",
+            "titleEn": "Ones and Tens Made Simple",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-ma-l12",
+            "titleAr": "النقود والشراء",
+            "titleEn": "Money and Shopping",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "اكتشف — كراس الرياضيات رياض الأطفال (تعليم 2.0)",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -382,13 +950,43 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
       {
         "id": "eg-kg2-t2-ma-u1",
         "titleAr": "المحور الثالث: كيف يعمل العالم؟",
-        "titleEn": "Theme 3: How the World Works",
+        "titleEn": "Theme 3: How Does the World Work?",
         "lessons": [
           {
-            "id": "eg-kg2-t2-ma-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-ma-l1",
+            "titleAr": "جمع بتكوين 10",
+            "titleEn": "Adding by Making 10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l2",
+            "titleAr": "طرح من 10",
+            "titleEn": "Subtracting from 10",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l3",
+            "titleAr": "رموز أكبر وأصغر ويساوي",
+            "titleEn": "Greater Than, Less Than, and Equals Signs",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l4",
+            "titleAr": "قياس الطول",
+            "titleEn": "Measuring Length",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l5",
+            "titleAr": "قياس الوزن بالميزان",
+            "titleEn": "Measuring Weight with a Balance",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l6",
+            "titleAr": "الساعة والوقت",
+            "titleEn": "The Clock and Time",
+            "status": "complete"
           }
         ]
       },
@@ -398,16 +996,46 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
         "titleEn": "Theme 4: Communication",
         "lessons": [
           {
-            "id": "eg-kg2-t2-ma-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-ma-l7",
+            "titleAr": "أيام الأسبوع والشهور",
+            "titleEn": "Days of the Week and Months",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l8",
+            "titleAr": "أشكال ثلاثية الأبعاد",
+            "titleEn": "3D Shapes",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l9",
+            "titleAr": "تصنيف وفرز متقدم",
+            "titleEn": "Advanced Sorting and Classifying",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l10",
+            "titleAr": "مسائل قصصية: جمع",
+            "titleEn": "Story Problems: Adding",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l11",
+            "titleAr": "مسائل قصصية: طرح",
+            "titleEn": "Story Problems: Subtracting",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-ma-l12",
+            "titleAr": "مراجعة بوبي الكبيرة",
+            "titleEn": "Bobby's Big Review",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "اكتشف — كراس الرياضيات رياض الأطفال (تعليم 2.0)",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -420,33 +1048,107 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-kg2-t1-en-u1",
-        "titleAr": "المحور الأول: من أكون؟",
-        "titleEn": "Theme 1: Who Am I?",
+        "titleAr": "هيا نقفز ونلعب!",
+        "titleEn": "Hop, Skip, Jump!",
         "lessons": [
           {
-            "id": "eg-kg2-t1-en-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-en-l1",
+            "titleAr": "أفعال الحركة",
+            "titleEn": "Action verbs",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l2",
+            "titleAr": "أنا أستطيع!",
+            "titleEn": "I can!",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l3",
+            "titleAr": "الأعداد 1-10 مع الحركة",
+            "titleEn": "Numbers 1-10: count and move",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-kg2-t1-en-u2",
-        "titleAr": "المحور الثاني: العالم من حولي",
-        "titleEn": "Theme 2: The World Around Me",
+        "titleAr": "أنا أعزف الموسيقى!",
+        "titleEn": "I play music!",
         "lessons": [
           {
-            "id": "eg-kg2-t1-en-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t1-en-l4",
+            "titleAr": "الآلات الموسيقية",
+            "titleEn": "Instruments",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l5",
+            "titleAr": "أنا أعزف الموسيقى",
+            "titleEn": "I play music",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l6",
+            "titleAr": "أصوات عالية وهادئة",
+            "titleEn": "Loud and quiet sounds",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg2-t1-en-u3",
+        "titleAr": "بيتي",
+        "titleEn": "My home",
+        "lessons": [
+          {
+            "id": "eg-kg2-t1-en-l7",
+            "titleAr": "غرف البيت",
+            "titleEn": "Rooms in my home",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l8",
+            "titleAr": "أثاث البيت",
+            "titleEn": "Furniture",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l9",
+            "titleAr": "أين هو؟",
+            "titleEn": "Where is it?",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg2-t1-en-u4",
+        "titleAr": "يومي",
+        "titleEn": "My day",
+        "lessons": [
+          {
+            "id": "eg-kg2-t1-en-l10",
+            "titleAr": "روتيني في الصباح",
+            "titleEn": "My morning routine",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l11",
+            "titleAr": "روتيني في المساء",
+            "titleEn": "My evening routine",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t1-en-l12",
+            "titleAr": "أيام الأسبوع",
+            "titleEn": "Days of the week",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "Connect KG (تعليم 2.0) — عناوين الوحدات موثقة؛ كتب الإنجليزية المطوّرة 2025/2026 تحتاج تحققًا من عناوينها",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false
@@ -459,33 +1161,107 @@ export const CURRICULUM_INDEX: IndexEntry[] = [
     "units": [
       {
         "id": "eg-kg2-t2-en-u1",
-        "titleAr": "المحور الثالث: كيف يعمل العالم؟",
-        "titleEn": "Theme 3: How the World Works",
+        "titleAr": "حفلتي",
+        "titleEn": "My party",
         "lessons": [
           {
-            "id": "eg-kg2-t2-en-u1-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-en-l1",
+            "titleAr": "طعام الحفلة",
+            "titleEn": "Party food",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l2",
+            "titleAr": "هل يمكنني...؟ من فضلك، شكرًا",
+            "titleEn": "Can I have...? Please and thank you",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l3",
+            "titleAr": "الأعداد 11-20",
+            "titleEn": "Numbers 11-20",
+            "status": "complete"
           }
         ]
       },
       {
         "id": "eg-kg2-t2-en-u2",
-        "titleAr": "المحور الرابع: التواصل",
-        "titleEn": "Theme 4: Communication",
+        "titleAr": "مزرعتي",
+        "titleEn": "My farm",
         "lessons": [
           {
-            "id": "eg-kg2-t2-en-u2-l1",
-            "titleAr": "يحتاج تحقق من الكتاب الرسمي",
-            "titleEn": "Needs verification from the official textbook",
-            "status": "needs-verification"
+            "id": "eg-kg2-t2-en-l4",
+            "titleAr": "حيوانات المزرعة",
+            "titleEn": "Farm animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l5",
+            "titleAr": "صغار الحيوانات",
+            "titleEn": "Baby animals",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l6",
+            "titleAr": "يوجد... في المزرعة",
+            "titleEn": "There is a... on the farm",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg2-t2-en-u3",
+        "titleAr": "وظائف عائلتي",
+        "titleEn": "My family's jobs",
+        "lessons": [
+          {
+            "id": "eg-kg2-t2-en-l7",
+            "titleAr": "الوظائف",
+            "titleEn": "Jobs",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l8",
+            "titleAr": "هو / هي",
+            "titleEn": "He is / She is",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l9",
+            "titleAr": "عندما أكبر",
+            "titleEn": "When I grow up",
+            "status": "complete"
+          }
+        ]
+      },
+      {
+        "id": "eg-kg2-t2-en-u4",
+        "titleAr": "ألعابي الصيفية",
+        "titleEn": "My summer games",
+        "lessons": [
+          {
+            "id": "eg-kg2-t2-en-l10",
+            "titleAr": "ألعاب الصيف",
+            "titleEn": "Summer games",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l11",
+            "titleAr": "على الشاطئ",
+            "titleEn": "At the beach",
+            "status": "complete"
+          },
+          {
+            "id": "eg-kg2-t2-en-l12",
+            "titleAr": "صيفي: مراجعة",
+            "titleEn": "My summer: review",
+            "status": "complete"
           }
         ]
       }
     ],
     "source": {
-      "name": "المكتبة الإلكترونية للوزارة 2025-2026 + دليل منهج رياض الأطفال (اكتشف/تواصل/Connect Plus)",
+      "name": "Connect KG (تعليم 2.0) — عناوين الوحدات موثقة؛ كتب الإنجليزية المطوّرة 2025/2026 تحتاج تحققًا من عناوينها",
       "url": "studentbooks.moe.gov.eg",
       "year": "2025/2026",
       "verified": false

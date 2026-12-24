@@ -2,7 +2,7 @@
 // Child mode by default; teacher/admin behind a local PIN; parent tab shows
 // progress. Content comes from curriculumIndex.ts + grade1Content.ts and is
 // normalised defensively, so shape drift in those files degrades gracefully.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { BobbyMascot } from '../../components/ui';
 import { BobbyCelebration, BobbyGuide } from '../bobby-character/BobbyGuide';
@@ -13,7 +13,6 @@ import { useAppStore } from '../../store/useAppStore';
 import { speakText, stopSpeaking } from '../../utils/speak';
 import { playClickSound, playErrorSound, playSuccessChime } from '../../utils/sound';
 import { CURRICULUM_INDEX } from './curriculumIndex';
-import { ALL_CUMULATIVE_QUIZZES, ALL_GRADE1_LESSONS, ALL_UNIT_QUIZZES } from './grade1All';
 import {
   attemptsToCsv,
   canSeeModelAnswers,
@@ -60,10 +59,34 @@ import {
   type NormalizedQuiz,
 } from './types';
 
-const ALL_LESSONS = normalizeLessons(ALL_GRADE1_LESSONS ?? []);
 const INDEX = normalizeIndex(CURRICULUM_INDEX ?? []);
-const DATA_CUMULATIVE = normalizeQuizzes(ALL_CUMULATIVE_QUIZZES ?? []);
-const DATA_UNIT = normalizeQuizzes(ALL_UNIT_QUIZZES ?? []);
+
+// Lesson content is code-split per grade band and loaded on demand:
+// KG (kg1+kg2) and Grade 1 chunks load only when that grade is opened
+// (both load for teacher/admin views that span grades).
+interface LoadedContent {
+  lessons: NormalizedLesson[];
+  cumulative: NormalizedQuiz[];
+  unit: NormalizedQuiz[];
+}
+const EMPTY_CONTENT: LoadedContent = { lessons: [], cumulative: [], unit: [] };
+
+async function loadGradeContent(band: 'kg' | 'g1'): Promise<LoadedContent> {
+  if (band === 'kg') {
+    const m = await import('./kgAll');
+    return {
+      lessons: normalizeLessons(m.ALL_KG_LESSONS ?? []),
+      cumulative: normalizeQuizzes(m.KG_CUMULATIVE_QUIZZES ?? []),
+      unit: normalizeQuizzes(m.KG_UNIT_QUIZZES ?? []),
+    };
+  }
+  const m = await import('./grade1All');
+  return {
+    lessons: normalizeLessons(m.ALL_GRADE1_LESSONS ?? []),
+    cumulative: normalizeQuizzes(m.ALL_CUMULATIVE_QUIZZES ?? []),
+    unit: normalizeQuizzes(m.ALL_UNIT_QUIZZES ?? []),
+  };
+}
 
 const GRADE_ORDER = ['kg1', 'kg2', 'pre', '1', '2', '3', '4', '5', '6', 'nursery'];
 const SUBJECT_ORDER = ['arabic', 'math', 'english', 'science', 'social', 'religion', 'art'];
@@ -430,6 +453,11 @@ export default function CurriculumView() {
   const [mode, setMode] = useState<CurriculumMode>('child');
   const [teacherUnlocked, setTeacherUnlocked] = useState(false);
   const [grade, setGrade] = useState('1');
+  const [content, setContent] = useState<LoadedContent>(EMPTY_CONTENT);
+  const loadedBands = useRef<Set<string>>(new Set());
+  const ALL_LESSONS = content.lessons;
+  const DATA_CUMULATIVE = content.cumulative;
+  const DATA_UNIT = content.unit;
   const [subject, setSubject] = useState('arabic');
   const [term, setTerm] = useState('1');
   const [state, setState] = useState<CurriculumState>(() => loadCurriculumState(childId));
@@ -451,6 +479,30 @@ export default function CurriculumView() {
   useEffect(() => {
     setState(loadCurriculumState(childId));
   }, [childId]);
+
+  useEffect(() => {
+    const bands: Array<'kg' | 'g1'> =
+      tab === 'teacher' || tab === 'admin'
+        ? ['kg', 'g1']
+        : grade === 'kg1' || grade === 'kg2'
+          ? ['kg']
+          : grade === '1'
+            ? ['g1']
+            : [];
+    for (const band of bands) {
+      if (loadedBands.current.has(band)) continue;
+      loadedBands.current.add(band);
+      loadGradeContent(band)
+        .then((loaded) =>
+          setContent((prev) => ({
+            lessons: [...prev.lessons, ...loaded.lessons.filter((l) => !prev.lessons.some((p) => p.id === l.id))],
+            cumulative: [...prev.cumulative, ...loaded.cumulative.filter((q) => !prev.cumulative.some((p) => p.id === q.id))],
+            unit: [...prev.unit, ...loaded.unit.filter((q) => !prev.unit.some((p) => p.id === q.id))],
+          })),
+        )
+        .catch(() => loadedBands.current.delete(band));
+    }
+  }, [grade, tab]);
 
   useEffect(() => {
     db.children.toArray().then((rows) => setAppChildren(rows.map((c) => ({ id: c.id, name: c.name })))).catch(() => undefined);
@@ -491,15 +543,18 @@ export default function CurriculumView() {
   const gradesPresent = useMemo(() => {
     const set = new Set<string>([...INDEX.map((e) => e.grade), ...ALL_LESSONS.map((l) => l.grade)]);
     return GRADE_ORDER.filter((g) => set.has(g));
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content]);
   const subjectsPresent = useMemo(() => {
     const set = new Set<string>([...INDEX.map((e) => e.subject), ...ALL_LESSONS.map((l) => l.subject)]);
     return SUBJECT_ORDER.filter((s) => set.has(s));
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content]);
 
   const visibleLessons = useMemo(
     () => ALL_LESSONS.filter((l) => isVisibleInMode(l, mode, draftOverrides)),
-    [mode, draftOverrides],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, draftOverrides, content],
   );
   const selectionLessons = visibleLessons.filter(
     (l) => l.grade === grade && l.subject === subject && l.term === term,
@@ -528,7 +583,7 @@ export default function CurriculumView() {
     }
     return [...map.values()];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [grade, subject, term, mode, draftOverrides]);
+  }, [grade, subject, term, mode, draftOverrides, content]);
 
   const cumulativeCards = useMemo(() => {
     const groups = cumulativeGroups(selectionLessons, 3);
@@ -547,7 +602,7 @@ export default function CurriculumView() {
       return { group, quiz, unlocked: isCumulativeUnlocked(group.map((l) => l.id), completedIds, 3) };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [grade, subject, term, mode, draftOverrides, completedIds]);
+  }, [grade, subject, term, mode, draftOverrides, completedIds, content]);
 
   const openLesson = (lesson: NormalizedLesson) => {
     playClickSound();

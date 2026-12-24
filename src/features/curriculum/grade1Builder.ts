@@ -18,6 +18,8 @@ export type SectionSpec = [string, string, string, string, string, string];
 
 export interface LessonSpec {
   id: string;
+  /** Grade key ('g1' default, 'kg1', 'kg2', ...). */
+  grade?: string;
   term: 1 | 2;
   subject: "arabic" | "math" | "english";
   unitId: string;
@@ -69,7 +71,7 @@ const buildQuestion = (lessonId: string, kind: "ex" | "q", q: QSpec, i: number):
 export function buildLesson(spec: LessonSpec): CurriculumLesson {
   return {
     id: spec.id,
-    grade: "g1",
+    grade: spec.grade ?? "g1",
     term: spec.term,
     subject: spec.subject,
     unitId: spec.unitId,
@@ -149,16 +151,17 @@ export function buildCumulativeQuizzes(
   term: 1 | 2,
   groups: CurriculumLesson[][],
   offset = 0,
+  grade = "g1",
 ): CurriculumQuiz[] {
   return groups.map((group, gi) => {
     const i = gi + offset;
     const questions = pickRoundRobin(group, 12, "exercises").map((q, qi) => ({
       ...q,
-      id: `eg-g1-t${term}-${subject.slice(0, 2)}-cum${i + 1}-q${qi + 1}`,
+      id: `eg-${grade}-t${term}-${subject.slice(0, 2)}-cum${i + 1}-q${qi + 1}`,
     }));
     return {
-      id: `eg-g1-t${term}-${subject.slice(0, 2)}-cumulative-${i + 1}`,
-      grade: "g1",
+      id: `eg-${grade}-t${term}-${subject.slice(0, 2)}-cumulative-${i + 1}`,
+      grade,
       term,
       subject,
       unitId: group[0]?.unitId as string,
@@ -181,6 +184,7 @@ export function buildUnitQuiz(
   term: 1 | 2,
   subject: LessonSpec["subject"],
   lessons: CurriculumLesson[],
+  grade = "g1",
 ): CurriculumQuiz {
   const questions = pickRoundRobin(lessons, 10, "both").map((q, qi) => ({
     ...q,
@@ -188,7 +192,7 @@ export function buildUnitQuiz(
   }));
   return {
     id: `${unitId}-unit-quiz`,
-    grade: "g1",
+    grade,
     term,
     subject,
     unitId,
