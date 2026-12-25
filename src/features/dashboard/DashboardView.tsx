@@ -411,6 +411,29 @@ export default function DashboardView() {
         ))}
       </section>
 
+      {/* Bobby episodes — standalone educational videos */}
+      <section>
+        <button
+          type="button"
+          onClick={() => {
+            playClickSound();
+            setRoute('episodes');
+          }}
+          className="flex w-full items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50/60 px-4 py-3 text-start transition hover:bg-orange-50"
+        >
+          <span className="text-2xl">🎬</span>
+          <span className="flex-1">
+            <span className="block text-sm font-extrabold text-orange-900">{ar ? 'حلقات بوبي التعليمية' : "Bobby's Educational Episodes"}</span>
+            <span className="block text-xs font-bold text-orange-700/80">
+              {ar
+                ? 'كل حلقة حكاية مستقلة حوالي ٥ دقائق، اختار وشاهد بحرية'
+                : 'Each episode is a standalone 5-minute story — pick and watch freely'}
+            </span>
+          </span>
+          <span className="shrink-0 text-sm font-extrabold text-orange-700">{ar ? 'افتح ←' : 'Open →'}</span>
+        </button>
+      </section>
+
       {/* Curriculum — secondary entry for teachers & parents */}
       <section>
         <button

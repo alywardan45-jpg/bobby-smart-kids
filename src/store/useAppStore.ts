@@ -71,6 +71,7 @@ export type AppRoute =
   | 'lessons'
   | 'curriculum'
   | 'adventures'
+  | 'episodes'
   | 'quizzes'
   | 'games'
   | 'bobby'

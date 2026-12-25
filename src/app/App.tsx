@@ -22,6 +22,7 @@ const FavoritesView = lazy(() => import('../features/favorites/FavoritesView'));
 const AchievementsView = lazy(() => import('../features/achievements/AchievementsView'));
 const CurriculumView = lazy(() => import('../features/curriculum/CurriculumView'));
 const AdventuresView = lazy(() => import('../features/adventures/AdventuresView'));
+const EpisodesView = lazy(() => import('../features/episodes/EpisodesView'));
 import WelcomeView from '../features/welcome/WelcomeView';
 
 function AmbientBackground() {
@@ -126,6 +127,7 @@ function AppShell() {
         lessons: 'curriculum',
         curriculum: 'curriculum',
         adventures: 'adventures',
+        episodes: 'episodes',
         games: 'games',
         voice: 'voice',
         parent: 'parent',
@@ -351,6 +353,7 @@ function AppShell() {
     { id: 'library', icon: '📚', labelAr: 'المكتبة', labelEn: 'Library' },
     { id: 'stories', icon: '📖', labelAr: 'القصص', labelEn: 'Stories' },
     { id: 'adventures', icon: '🗺️', labelAr: 'مغامرات بوبي', labelEn: "Bobby's Adventures" },
+    { id: 'episodes', icon: '🎬', labelAr: 'حلقات بوبي', labelEn: "Bobby's Episodes" },
     { id: 'favorites', icon: '❤️', labelAr: 'مفضلتي', labelEn: 'Favorites' },
     { id: 'achievements', icon: '🏅', labelAr: 'إنجازاتي', labelEn: 'Achievements' },
     { id: 'curriculum', icon: '🏫', labelAr: 'المناهج الدراسية', labelEn: 'Curriculum' },
@@ -437,6 +440,7 @@ function AppShell() {
               {route === 'stories' && <StoriesView />}
               {route === 'curriculum' && <CurriculumView />}
               {route === 'adventures' && <AdventuresView />}
+              {route === 'episodes' && <EpisodesView />}
               {route === 'quizzes' && <QuizzesView />}
               {route === 'games' && <GamesView />}
               {route === 'bobby' && <BobbyLocalView />}
