@@ -12,6 +12,8 @@ export type NarratorState = 'idle' | 'loading' | 'playing' | 'paused' | 'error' 
 
 export interface NarrationPage {
   text: string;
+  /** Pre-generated narration file for the whole page; preferred over TTS. */
+  audioUrl?: string;
 }
 
 export interface NarratorHandlers {
@@ -53,6 +55,7 @@ export class Narrator {
   private audio: HTMLAudioElement | null = null;
   private objectUrl = '';
   private wordTimer: number | null = null;
+  private wholePageFile = false;
   private lastPlay: { pages: NarrationPage[]; startPage: number; mode: 'page' | 'all' } | null = null;
   private readonly handlers: NarratorHandlers;
 
@@ -165,7 +168,9 @@ export class Narrator {
 
   private startWordTimer(gen: number): void {
     this.clearWordTimer();
-    const sentence = this.sentences[this.sentenceIdx];
+    const sentence = this.wholePageFile
+      ? { text: this.pages[this.pageIdx]?.text ?? '', offset: 0 }
+      : this.sentences[this.sentenceIdx];
     if (!sentence || !this.audio) return;
     const words: { start: number }[] = [];
     const re = /\S+/g;
@@ -195,6 +200,7 @@ export class Narrator {
     }
     if (this.mode === 'all') {
       const nextPage = this.pages[this.pageIdx + 1];
+      if (nextPage?.audioUrl) return;
       if (nextPage) {
         const first = splitSentences(nextPage.text)[0];
         if (first) prefetchSpeech(first.text, detectTextLang(first.text, this.lang), this.speed());
@@ -217,6 +223,9 @@ export class Narrator {
       }
       return;
     }
+    const pageFile = this.sentenceIdx === 0 ? this.pages[this.pageIdx]?.audioUrl : undefined;
+    if (pageFile && (await this.playPageFile(gen, pageFile))) return;
+    if (gen !== this.generation) return;
     const sentence = this.sentences[this.sentenceIdx];
     this.setState('loading');
     let blob: Blob;
@@ -232,6 +241,7 @@ export class Narrator {
     if (gen !== this.generation) return;
     this.prefetchNext();
     this.teardownAudio();
+    this.wholePageFile = false;
     this.objectUrl = URL.createObjectURL(blob);
     const audio = new Audio(this.objectUrl);
     audio.volume = this.volume;
@@ -263,5 +273,44 @@ export class Narrator {
     if (gen !== this.generation) return;
     this.setState('playing');
     this.startWordTimer(gen);
+  }
+
+  /** Play a pre-generated whole-page file. Returns false to fall back to TTS. */
+  private async playPageFile(gen: number, url: string): Promise<boolean> {
+    this.setState('loading');
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return false;
+      const blob = await res.blob();
+      if (gen !== this.generation) return true;
+      if (!blob.type.startsWith('audio') && blob.size < 10000) return false;
+      this.teardownAudio();
+      this.wholePageFile = true;
+      this.objectUrl = URL.createObjectURL(blob);
+      const audio = new Audio(this.objectUrl);
+      audio.volume = this.volume;
+      audio.playbackRate = Math.min(1.2, Math.max(0.7, this.rate));
+      this.audio = audio;
+      audio.onended = () => {
+        if (gen !== this.generation) return;
+        this.clearWordTimer();
+        this.wholePageFile = false;
+        this.sentenceIdx = this.sentences.length;
+        void this.speakCurrent(gen);
+      };
+      audio.onerror = () => {
+        if (gen !== this.generation) return;
+        this.clearWordTimer();
+        this.wholePageFile = false;
+        void this.speakCurrent(gen);
+      };
+      await audio.play();
+      if (gen !== this.generation) return true;
+      this.setState('playing');
+      this.startWordTimer(gen);
+      return true;
+    } catch {
+      return gen !== this.generation;
+    }
   }
 }

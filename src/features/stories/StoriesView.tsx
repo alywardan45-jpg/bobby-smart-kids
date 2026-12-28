@@ -15,11 +15,13 @@ import { useAppStore } from '../../store/useAppStore';
 import { localizeDigits } from '../../utils/digits';
 import { playClickSound, playPageTurnSound, playSuccessChime } from '../../utils/sound';
 import type { Story } from '../../types/models';
+import { OWNER_VOICE_STORIES_AR, ownerVoiceAudioUrl } from './storyAudioManifest';
 
 interface FlatPage {
   chIdx: number;
   pgIdx: number;
   text: string;
+  audioUrl?: string;
 }
 
 interface WordToken {
@@ -122,7 +124,7 @@ export default function StoriesView() {
     const out: FlatPage[] = [];
     activeStory.chapters.forEach((ch, ci) => {
       ch.pages.forEach((pg, pi) => {
-        out.push({ chIdx: ci, pgIdx: pi, text: ar ? pg.textAr : pg.textEn });
+        out.push({ chIdx: ci, pgIdx: pi, text: ar ? pg.textAr : pg.textEn, audioUrl: ar && OWNER_VOICE_STORIES_AR.has(activeStory.id) ? ownerVoiceAudioUrl(activeStory.id, pg.pageNumber) : undefined });
       });
     });
     return out;
@@ -329,7 +331,7 @@ export default function StoriesView() {
       if (!story) return;
       const pages: FlatPage[] = [];
       story.chapters.forEach((ch, ci) => ch.pages.forEach((pg, pi) =>
-        pages.push({ chIdx: ci, pgIdx: pi, text: next === 'ar' ? pg.textAr : pg.textEn })));
+        pages.push({ chIdx: ci, pgIdx: pi, text: next === 'ar' ? pg.textAr : pg.textEn, audioUrl: next === 'ar' && OWNER_VOICE_STORIES_AR.has(story.id) ? ownerVoiceAudioUrl(story.id, pg.pageNumber) : undefined })));
       const idx = Math.max(0, pages.findIndex((pg) => pg.chIdx === chapterIdx && pg.pgIdx === pageIdx));
       const narrator = ensureNarrator();
       narrator.setRate(speed);

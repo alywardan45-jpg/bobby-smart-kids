@@ -1,0 +1,11 @@
+// Stories with pre-generated Arabic narration in the project owner's cloned
+// voice. Files live at public/assets/audio/<story-id>/ar/page-<n>.mp3.
+// Add a story id here only after ALL its Arabic page files are uploaded;
+// the reader falls back to TTS (Sarah/Hamed) for anything not listed.
+export const OWNER_VOICE_STORIES_AR: ReadonlySet<string> = new Set([
+  'story-moon-garden',
+]);
+
+export function ownerVoiceAudioUrl(storyId: string, pageNumber: number): string {
+  return `./assets/audio/${storyId}/ar/page-${pageNumber}.mp3`;
+}
