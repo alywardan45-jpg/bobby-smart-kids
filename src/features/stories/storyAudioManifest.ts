@@ -4,6 +4,8 @@
 // the reader falls back to TTS (Sarah/Hamed) for anything not listed.
 export const OWNER_VOICE_STORIES_AR: ReadonlySet<string> = new Set([
   'story-moon-garden',
+  'story-pink-cloud-crown',
+  'story-wishing-star',
 ]);
 
 export function ownerVoiceAudioUrl(storyId: string, pageNumber: number): string {
