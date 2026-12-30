@@ -10,6 +10,7 @@ export const OWNER_VOICE_STORIES_AR: ReadonlySet<string> = new Set([
   'story-crystal-lake',
   'story-flying-library',
   'story-nono-carrots',
+  'story-soso-swim',
 ]);
 
 export function ownerVoiceAudioUrl(storyId: string, pageNumber: number): string {
