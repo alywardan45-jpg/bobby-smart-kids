@@ -247,7 +247,7 @@ function applyCors(req, res, cfg) {
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Lang, X-Language');
-  res.setHeader('Access-Control-Expose-Headers', 'X-Cache, X-Voice-Provider');
+  res.setHeader('Access-Control-Expose-Headers', 'X-Cache, X-Voice-Provider, X-Voice-Name');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
@@ -333,6 +333,15 @@ async function handleTts(req, res, cfg, memoryCache) {
   // Script wins over the claimed/UI lang (see detectLang).
   const lang = detectLang(text, validLang(body.lang) ? body.lang : 'ar');
 
+  // Explicit free-voice request (Abu Shahd assistant): voice:"hamed" goes
+  // straight to the free Edge Hamed voice, never ElevenLabs/Sarah and
+  // never spends credits. Absent voice keeps Bobby's behaviour unchanged.
+  if (body.voice !== undefined && body.voice !== null && body.voice !== '' && body.voice !== 'hamed') {
+    return sendError(res, 400, 'invalid_request');
+  }
+  const wantsHamed = body.voice === 'hamed';
+  const HAMED_VOICE = 'ar-SA-HamedNeural';
+
   let speed = 0.95;
   if (body.speed !== undefined && body.speed !== null) {
     if (typeof body.speed !== 'number' || !Number.isFinite(body.speed)) {
@@ -349,6 +358,9 @@ async function handleTts(req, res, cfg, memoryCache) {
       'Cache-Control': 'private, max-age=86400',
       'X-Cache': cacheState,
       'X-Voice-Provider': provider,
+      ...(provider === 'fallback'
+        ? { 'X-Voice-Name': wantsHamed ? HAMED_VOICE : cfg.fallbackVoices[lang] }
+        : {}),
     });
     res.end(buffer);
   };
@@ -360,7 +372,7 @@ async function handleTts(req, res, cfg, memoryCache) {
         JSON.stringify(
           provider === 'elevenlabs'
             ? [provider, text, lang, cfg.voiceId, cfg.ttsModel, speed]
-            : [provider, text, lang, cfg.fallbackVoices[lang], speed],
+            : [provider, text, lang, wantsHamed ? HAMED_VOICE : cfg.fallbackVoices[lang], speed],
         ),
       )
       .digest('hex');
@@ -405,7 +417,9 @@ async function handleTts(req, res, cfg, memoryCache) {
     try {
       const audio = await cfg.fallbackTtsImpl(text, lang, {
         speed,
-        voices: cfg.fallbackVoices,
+        // Hamed for both langs so an explicit hamed request can never
+        // come back in another (e.g. female English) voice.
+        voices: wantsHamed ? { ar: HAMED_VOICE, en: HAMED_VOICE } : cfg.fallbackVoices,
         timeoutMs: cfg.fallbackTimeoutMs,
       });
       if (!audio?.length) return false;
@@ -416,6 +430,12 @@ async function handleTts(req, res, cfg, memoryCache) {
       return false;
     }
   };
+
+  if (wantsHamed) {
+    if (await tryFallback()) return;
+    // Never fall through to ElevenLabs for an explicit Hamed request.
+    return sendError(res, 502, 'upstream_error');
+  }
 
   if (!cfg.apiKey || !cfg.voiceId) {
     if (await tryFallback()) return;

@@ -33,6 +33,7 @@ interface MockCall {
 }
 
 const mockCalls: MockCall[] = [];
+const fallbackCalls: any[] = [];
 let mock: http.Server;
 let mockBaseUrl = '';
 
@@ -102,7 +103,10 @@ beforeAll(async () => {
   fs.mkdirSync(path.join(distDir, 'assets'));
   fs.writeFileSync(path.join(distDir, 'assets', 'app.js'), 'console.log(1)');
 
-  const fallbackTtsImpl = async () => FALLBACK_MP3;
+  const fallbackTtsImpl = async (_text: string, _lang: string, opts: any) => {
+    fallbackCalls.push(opts);
+    return FALLBACK_MP3;
+  };
   configured = createServer({
     env: {},
     apiKey: 'test-key-not-real',
@@ -230,6 +234,37 @@ describe('POST /api/tts', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('x-voice-provider')).toBe('fallback');
     expect(Buffer.from(await res.arrayBuffer()).equals(FALLBACK_MP3)).toBe(true);
+  });
+
+  it('voice:"hamed" goes straight to free Hamed, never ElevenLabs', async () => {
+    const beforeMock = mockCalls.length;
+    const beforeFallback = fallbackCalls.length;
+    const res = await fetch(`${configuredUrl}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://alywardan45-jpg.github.io' },
+      body: JSON.stringify({ text: 'أهلًا بيك في معرض أبو شهد وأمان', lang: 'ar', voice: 'hamed' }),
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('audio/mpeg');
+    expect(res.headers.get('x-voice-provider')).toBe('fallback');
+    expect(res.headers.get('x-voice-name')).toBe('ar-SA-HamedNeural');
+    expect(Buffer.from(await res.arrayBuffer()).equals(FALLBACK_MP3)).toBe(true);
+    // No ElevenLabs call at all, and Hamed forced for both languages.
+    expect(mockCalls.length).toBe(beforeMock);
+    expect(fallbackCalls.length).toBe(beforeFallback + 1);
+    expect(fallbackCalls[beforeFallback].voices).toEqual({
+      ar: 'ar-SA-HamedNeural',
+      en: 'ar-SA-HamedNeural',
+    });
+  });
+
+  it('rejects an unknown voice value', async () => {
+    const res = await fetch(`${configuredUrl}/api/tts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: 'مرحبا', lang: 'ar', voice: 'sarah' }),
+    });
+    expect(res.status).toBe(400);
   });
 
   it('serves free fallback audio when ElevenLabs quota is exhausted (429)', async () => {
