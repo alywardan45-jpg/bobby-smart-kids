@@ -172,24 +172,37 @@ export class Narrator {
       ? { text: this.pages[this.pageIdx]?.text ?? '', offset: 0 }
       : this.sentences[this.sentenceIdx];
     if (!sentence || !this.audio) return;
-    const words: { start: number }[] = [];
+    // Weight each word by its spoken length plus the pause that follows it,
+    // so the highlight tracks the voice through commas and sentence ends
+    // instead of drifting behind on a plain character count.
+    const words: { start: number; weightStart: number }[] = [];
     const re = /\S+/g;
     let m: RegExpExecArray | null;
-    while ((m = re.exec(sentence.text)) !== null) words.push({ start: m.index });
-    if (words.length === 0) return;
-    const totalChars = sentence.text.length || 1;
+    let totalWeight = 0;
+    while ((m = re.exec(sentence.text)) !== null) {
+      const token = m[0];
+      const letters = token.replace(/[^\p{L}\p{N}]/gu, '').length;
+      let weight = Math.max(1.6, letters);
+      if (/[،,;:؛:]$/.test(token)) weight += 2.2;
+      if (/[.!?؟…۔]$/.test(token)) weight += 4.5;
+      words.push({ start: m.index, weightStart: totalWeight });
+      totalWeight += weight;
+    }
+    if (words.length === 0 || totalWeight <= 0) return;
     this.wordTimer = window.setInterval(() => {
       if (gen !== this.generation || !this.audio || this.state !== 'playing') return;
       const dur = this.audio.duration;
       if (!dur || !Number.isFinite(dur)) return;
-      const charPos = (this.audio.currentTime / dur) * totalChars;
+      // Small lead so the highlight is never visibly behind the voice.
+      const progress = Math.min(1, (this.audio.currentTime + 0.15) / dur);
+      const weightPos = progress * totalWeight;
       let current = words[0];
       for (const w of words) {
-        if (charPos >= w.start) current = w;
+        if (weightPos >= w.weightStart) current = w;
         else break;
       }
       this.handlers.onWord?.(this.pageIdx, sentence.offset + current.start);
-    }, 120);
+    }, 100);
   }
 
   private prefetchNext(): void {
@@ -289,7 +302,9 @@ export class Narrator {
       this.objectUrl = URL.createObjectURL(blob);
       const audio = new Audio(this.objectUrl);
       audio.volume = this.volume;
-      audio.playbackRate = Math.min(1.2, Math.max(0.7, this.rate));
+      // Pre-generated page files play a touch slower than TTS so the
+      // owner's voice reading stays calm for children.
+      audio.playbackRate = Math.min(1.15, Math.max(0.65, 0.9 * this.rate));
       this.audio = audio;
       audio.onended = () => {
         if (gen !== this.generation) return;
