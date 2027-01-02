@@ -24,6 +24,8 @@ export const OWNER_VOICE_STORIES_AR: ReadonlySet<string> = new Set([
   'story-lighthouse-key',
   'story-clockmaker-apprentice',
   'story-desert-star-map',
+  'story-island-seven-winds',
+  'story-ancient-library-code',
 ]);
 
 export function ownerVoiceAudioUrl(storyId: string, pageNumber: number): string {
